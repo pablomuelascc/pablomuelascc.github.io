@@ -117,7 +117,7 @@ footer a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <div class="wrap" id="app"><p>Cargando la guía…</p></div>
-<script type="application/json" id="reportes">{"lista":[{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Garmin Edge 530","nota":"LibreLinkUp en el móvil + CGM Connect en el Garmin","fecha":"2026-08-21","quien":"seguidor"},{"sensor":"libre2","equipo":"karoo","ok":true,"modelo":"Hammerhead Karoo 2","nota":"xDrip + Nightscout + app en el Karoo, con Android","fecha":"2026-08-19","quien":"Pablo"},{"sensor":"libre3","equipo":"karoo","ok":true,"modelo":"Hammerhead karoo 2","nota":"Glukamoon","fecha":"2026-11-25","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 520","nota":"Cgm Connect","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"wearos","ok":true,"modelo":"Samsung","nota":"Glucodatahandler","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 1040","nota":"Gglance","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Reloj Garmin Explore 2","nota":"Jugglocu","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"amazfit","ok":true,"modelo":"Amazfit BP6","nota":"GlucosaX","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Garmin 55 reloj","nota":"","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"sibionics","equipo":"garmin","ok":true,"modelo":"Forerunner 55","nota":"Sibionics GS1","fecha":"2026-11-28","quien":"seguidor"}]}</script>
+<script type="application/json" id="reportes">{"lista":[{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Garmin Edge 530","nota":"LibreLinkUp en el móvil + CGM Connect en el Garmin","fecha":"2026-08-21","quien":"seguidor"},{"sensor":"libre2","equipo":"karoo","ok":true,"modelo":"Hammerhead Karoo 2","nota":"xDrip + Nightscout + app en el Karoo, con Android","fecha":"2026-08-19","quien":"Pablo"},{"sensor":"libre3","equipo":"karoo","ok":true,"modelo":"Hammerhead karoo 2","nota":"Glukamoon","fecha":"2026-11-25","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 520","nota":"Cgm Connect","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"wearos","ok":true,"modelo":"Samsung","nota":"Glucodatahandler","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 1040","nota":"Gglance","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Reloj Garmin Explore 2","nota":"Jugglocu","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"amazfit","ok":true,"modelo":"Amazfit BP6","nota":"GlucosaX","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Garmin 55 reloj","nota":"","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"sibionics","equipo":"garmin","ok":true,"modelo":"Forerunner 55","nota":"Sibionics GS1","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"medtronic","equipo":"garmin","ok":true,"modelo":"Garmin con iPhone","nota":"Simplera: Guardian Monitor → Nightscout → app de Connect IQ","fecha":"2026-12-01","quien":"seguidor"}]}</script>
 <script id="main">
 (function () {
 "use strict";
@@ -153,6 +153,7 @@ const F = {
   x4iGarmin: { t: "xDrip4iOS: Garmin y otros relojes", u: "https://xdrip4ios.readthedocs.io/en/latest/configure/smartwatches/" },
   glukamon: { t: "GluKaMon (Gluroo): fuentes y modo sin Internet", u: "https://gluroo.com/blog/life-with-diabetes/announcing-glukamon-compatible-with-gluroo/" },
   eversense: { t: "Eversense: Apple Watch y apps compatibles", u: "https://www.eversensecgm.com/partners/" },
+  guardianMon: { t: "Guardian Monitor (App Store)", u: "https://apps.apple.com/app/guardian-monitor/id1546989938" },
   dexcomD2W: { t: "Dexcom España: qué relojes tienen «Directo al reloj»", u: "https://www.dexcom.com/es-es/faqs/que-relojes-inteligentes-tienen-compatibilidad-con-el-modo-directo-al-reloj" },
 };
 const PREG = "https://pablomuelas.cc/preguntas/";
@@ -169,6 +170,7 @@ const TIENDA = {
   gwatch: ["GlucoWatch (en la App Store del Apple Watch)", "https://apps.apple.com/es/search?term=GlucoWatch"],
   hh: ["Extensiones de Hammerhead", "https://support.hammerhead.io/hc/en-us/articles/51862101013019-Native-Hammerhead-Extensions"],
   enh: ["Enhance-d Club Glucose", "https://github.com/haspden/Enhance_d_Club_Glucose_Karoo/releases"],
+  gmon: ["Guardian Monitor (App Store)", "https://apps.apple.com/app/guardian-monitor/id1546989938"],
   kerf: ["Kerfstok (Garmin)", "https://github.com/j-kaltes/Kerfstok"],
 };
 function tiendas(r) {
@@ -181,7 +183,7 @@ function tiendas(r) {
     wear_dexcom: [T.dexA], wear_gdh: libre ? [T.gdh, T.lluA] : (sel.s === "medtronic" ? [T.gdh, T.xdrip] : [T.gdh]),
     pulsera: (sel.s === "libre3" || sel.s === "sibionics") ? [T.jug, T.xdrip] : [T.xdrip], pulsera_no: [T.xdrip],
     wahoo_xdrip: [T.xdrip], kerfstok: [T.jug, T.kerf], ios_ns: [T.shug, T.ciq],
-    med: [T.xdrip, T.ciq], sibi_jug: [T.jug, T.ciq],
+    med: [T.xdrip, T.ciq], med_ios: [T.gmon, T.ciq], sibi_jug: [T.jug, T.ciq],
   };
   const l = M[r.id]; if (!l) return null;
   const p = h("p", { class: "apps" }, h("span", {}, "Descargar: "));
@@ -296,6 +298,16 @@ function rutas(s, e) {
               "En el Garmin, instala CGM+ con fuente «xDrip+ (local)» o «Nightscout».", sitio(e, "CGM+")],
       retraso: "Va por la nube de CareLink: suele llegar con menos de 10 minutos de retraso y necesita cobertura.",
       nota: "No es oficial y CareLink cambia a veces su acceso. Si te funciona, cuéntamelo.", f: [F.carelink, F.cgmplus, F.medtronic] });
+    if (s === "medtronic") L.push({ id: "med_ios", nivel: "mid", iphone: true, internet: true,
+      t: "Con iPhone: Guardian Monitor → Nightscout → Garmin",
+      pasos: ["En tu app de Medtronic (Simplera o MiniMed), añade un «compañero» o seguidor de CareLink.",
+              "En el iPhone, instala Guardian Monitor y entra con esa cuenta de CareLink.",
+              "En Guardian Monitor, activa la sincronización con tu Nightscout.",
+              "En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).", sitio(e, "la app")],
+      retraso: "Va por la nube de CareLink y por Nightscout: necesita cobertura en el móvil.",
+      cita: "Se puede atravesar de Guardian Monitor a Nightscout y a su vez a un Garmin Connect IQ.",
+      nota: "Me lo ha pasado un seguidor que lo usa con su Simplera y su iPhone.",
+      f: [F.guardianMon, F.cgmplus, F.medtronic] });
   }
   if (e === "karoo") {
     const fuente = libre ? "LibreLinkUp" : s === "dexcom" ? "Dexcom Share" : "Nightscout o xDrip/Juggluco";
