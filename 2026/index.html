@@ -106,6 +106,43 @@ select#orden { font: 600 .85rem var(--body); padding: 6px 10px; border-radius: 8
 footer { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px }
 footer a { color: var(--accent) }
 </style>
+<!-- auto:tema -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style id="tema-sport">/* Hallmark · theme: sport · anio */
+html,body{overflow-x:clip}
+::selection{background:#c8e928;color:#00082e}
+html{scrollbar-color:#273e5c #ebeff2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root:not(#_){color-scheme:light;
+  --bg:#f6f9fc;--fg:#00082e;--muted:#545d68;--line:#d3d8de;--card:#ffffff;--empty:#dfe3e7;--accent:#00082e;
+  --r1:#3fcf7c;--r2:#a5d65a;--r3:#f0b429;--r4:#ff7b5c;--nod:#8592a0;
+  --display:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;--body:"Albert Sans", system-ui, -apple-system, sans-serif;--mono:"JetBrains Mono", ui-monospace, Menlo, monospace}
+h1,h2,h3{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+h1 .y{color:#00082e}
+.who a{color:inherit}
+.tiles{border-radius:4px;border-top:2px solid #273e5c}
+.tile b{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800}
+.tile.ok b{color:#157a43}
+/* paneles de tinta: aquí van las gráficas de glucosa con sus colores de siempre */
+.cal-box,.det,.chart{--card:#071a36;--fg:#eef2f7;--muted:#a3b3c8;--line:#24395a;--empty:#1a2c4a;--accent:#5aa2ff;--nod:#5b6672;
+  background:#071a36;color:#eef2f7;border:0;border-top:4px solid #c8e928;border-radius:4px}
+.det a,.det a.st{color:#eef2f7;text-decoration:underline;text-decoration-color:#c8e928;text-underline-offset:3px}
+.mapa-box{border-radius:4px;border:0;border-top:4px solid #c8e928}
+.rec{border-top:2px solid #273e5c;border-radius:4px}
+.rec b{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800}
+.chip,select#orden{border-radius:4px}
+.chip[aria-pressed="true"]{background:#c8e928;border-color:#00082e;color:#00082e}
+.play{background:#c8e928;color:#00082e;border-radius:4px;font-weight:700}
+.chip:focus-visible,.play:focus-visible,a:focus-visible,select:focus-visible,.d.sal:focus-visible{outline:2px solid #678802;outline-offset:2px}
+.d.sal.sel{outline:2px solid #c8e928}
+.tbl{border-radius:4px;border-top:2px solid #273e5c}
+.pill{border-radius:4px;color:#00082e}
+tr.sel td{background:#eef8c8}
+a.st,footer a{color:#00082e;text-decoration:underline;text-decoration-color:#678802;text-underline-offset:3px}
+</style>
+<!-- /auto:tema -->
+
 
 <div class="wrap">
   <header>
@@ -192,7 +229,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   const n1 = v => v.toLocaleString("es-ES", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
   const fecha = f => { const d = new Date(f + "T12:00:00"); return `${DIA[d.getDay()]} ${d.getDate()} de ${MESL[d.getMonth()]}`; };
-  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const css = v => getComputedStyle(document.querySelector(".chart") || document.documentElement).getPropertyValue(v).trim();  // los colores del panel de las gráficas
   const tono = r => r == null ? "--nod" : r >= 90 ? "--r1" : r >= 75 ? "--r2" : r >= 60 ? "--r3" : "--r4";
   const año = D.año;
   const S = Object.values(D.salidas).sort((a, b) => (a.f + a.h).localeCompare(b.f + b.h));
