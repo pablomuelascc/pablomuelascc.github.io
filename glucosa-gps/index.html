@@ -548,7 +548,7 @@ function reporteForm() {
   const ve = h("select", { id: "mr-ve", "aria-label": "¿Qué ves en la pantalla?" }, h("option", { value: "" }, "Elige una opción"),
     ["El número", "El número y la flecha", "Una gráfica", "Solo avisos o notificaciones"].map(t => h("option", { value: t }, t)));
   const contacto = h("input", { id: "mr-contacto", maxlength: "80", autocomplete: "off", placeholder: "@tuinstagram o tu email" });
-  const conContacto = !!(FORM && FORM.e && FORM.e.contacto);
+  const conContacto = !!FORM;   // si el formulario no tiene pregunta propia, va dentro de «App» y el minipc lo separa (nunca se publica)
   const campoVe = h("label", { class: "campo" }, h("span", {}, "¿Qué ves en la pantalla?"), ve);
   const pintaOk = () => { campoVe.hidden = ok.value !== "1"; };
   ok.addEventListener("change", pintaOk);
@@ -560,8 +560,10 @@ function reporteForm() {
     const funciona = ok.value === "1", visto = funciona ? ve.value : "";
     let app = como.value.trim();
     if (visto && !(FORM && FORM.e && FORM.e.ve)) app += (app ? " · " : "") + "ve: " + visto;   // sin pregunta propia en el formulario, va con la app
+    const cto = conContacto ? contacto.value.trim() : "";
+    if (cto && !FORM.e.contacto) app += (app ? " · " : "") + "contacto: " + cto;
     return { sensor: sen.value || senOtro.value.trim() || "otro sensor", modelo: m, ok: funciona ? "funciona" : "no funciona", app, ve: visto,
-      contacto: conContacto ? contacto.value.trim() : "" };
+      contacto: FORM && FORM.e.contacto ? cto : "" };
   };
   const copiar = async () => {
     if (!revisa()) return;
