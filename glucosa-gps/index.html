@@ -531,7 +531,7 @@ function tagsDe(r) {
     r.nivel !== "no" ? h("span", { class: "tag" }, r.android ? "solo Android" : r.iphone ? "solo iPhone" : "iPhone o Android") : null,
     r.nivel !== "no" ? h("span", { class: "tag" }, r.internet ? "necesita cobertura" : "funciona sin cobertura") : null);
 }
-// En la web, el minipc mete aquí el formulario de Google de Pablo ({url, e: {sensor, modelo, ok, app}}); sin él, «Copiar».
+// En la web, el minipc mete aquí el formulario de Google de Pablo ({url, e: {sensor, modelo, ok, app, ve?, contacto?}}); sin él, «Copiar».
 const FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScFBKkM44WvJ5UhWHWuy4QMLGbwJVffXJYrPt8Nmcumi_RNcA/formResponse", "e": {"sensor": "entry.1026453143", "modelo": "entry.1618550381", "ok": "entry.363465425", "app": "entry.762181683"}};
 function reporteForm() {
   const S = SENSORES.find(x => x.id === sel.s), E = EQUIPOS.find(x => x.id === sel.e);
@@ -545,14 +545,26 @@ function reporteForm() {
   sen.addEventListener("change", () => { senOtro.hidden = sen.value !== ""; if (!senOtro.hidden) senOtro.focus(); });
   const mod = h("input", { id: "mr-modelo", maxlength: "60", placeholder: "Tu GPS o reloj: Edge 840, Fenix 7, Karoo 2…" });
   const como = h("input", { id: "mr-como", maxlength: "100", placeholder: "CGM Connect, xDrip+, GluKaMon…" });
+  const ve = h("select", { id: "mr-ve", "aria-label": "¿Qué ves en la pantalla?" }, h("option", { value: "" }, "Elige una opción"),
+    ["El número", "El número y la flecha", "Una gráfica", "Solo avisos o notificaciones"].map(t => h("option", { value: t }, t)));
+  const contacto = h("input", { id: "mr-contacto", maxlength: "80", autocomplete: "off", placeholder: "@tuinstagram o tu email" });
+  const conContacto = !!(FORM && FORM.e && FORM.e.contacto);
+  const campoVe = h("label", { class: "campo" }, h("span", {}, "¿Qué ves en la pantalla?"), ve);
+  const pintaOk = () => { campoVe.hidden = ok.value !== "1"; };
+  ok.addEventListener("change", pintaOk);
   const trampa = h("input", { id: "mr-web", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", class: "trampa" });  // solo la rellenan robots
   const msg = h("p", { class: "msg", role: "status" });
   const datos = () => {
     let m = mod.value.trim();
     if (!m || equipoDe(m) !== sel.e) m = (E ? E.n.split(/[,(]/)[0].trim() : "") + (m ? " " + m : "");
-    return { sensor: sen.value || senOtro.value.trim() || "otro sensor", modelo: m, ok: ok.value === "1" ? "funciona" : "no funciona", app: como.value.trim() };
+    const funciona = ok.value === "1", visto = funciona ? ve.value : "";
+    let app = como.value.trim();
+    if (visto && !(FORM && FORM.e && FORM.e.ve)) app += (app ? " · " : "") + "ve: " + visto;   // sin pregunta propia en el formulario, va con la app
+    return { sensor: sen.value || senOtro.value.trim() || "otro sensor", modelo: m, ok: funciona ? "funciona" : "no funciona", app, ve: visto,
+      contacto: conContacto ? contacto.value.trim() : "" };
   };
   const copiar = async () => {
+    if (!revisa()) return;
     const d = datos(), txt = `REPORTE ${d.sensor} + ${d.modelo}: ${d.ok}${d.app ? " con " + d.app : ""}`;
     let copiado = false;
     try { await navigator.clipboard.writeText(txt); copiado = true; } catch (_) {}
@@ -560,19 +572,25 @@ function reporteForm() {
       h("a", { href: "https://ig.me/m/pablomuelascc", target: "_blank", rel: "noopener" }, "@pablomuelascc"), " y lo añado aquí:",
       h("code", {}, txt));
   };
+  const revisa = () => {
+    if (!mod.value.trim()) { msg.textContent = "Escribe tu modelo, por ejemplo «Edge 840» o «Fenix 7»."; mod.focus(); return false; }
+    if (ok.value === "1" && !como.value.trim()) { msg.textContent = "Si te funciona, dime con qué app (CGM Connect, xDrip+, la app de Dexcom…): así puedo explicarlo en la guía."; como.focus(); return false; }
+    if (ok.value === "1" && !ve.value) { msg.textContent = "Dime qué ves en la pantalla: el número, la flecha, una gráfica o solo avisos."; ve.focus(); return false; }
+    return true;
+  };
   const enviar = async () => {
     if (trampa.value) return;
-    if (!mod.value.trim()) { msg.textContent = "Escribe tu modelo, por ejemplo «Edge 840» o «Fenix 7»."; mod.focus(); return; }
+    if (!revisa()) return;
     let n = 0; try { n = +(localStorage.getItem("guia-envios") || 0); } catch (_) {}
     if (n >= 5) { msg.textContent = "Ya me has mandado varios reportes. ¡Gracias! Si quieres contarme más, escríbeme por Instagram."; return; }
     const d = datos(), cuerpo = new URLSearchParams();
-    for (const k of ["sensor", "modelo", "ok", "app"]) if (FORM.e[k]) cuerpo.append(FORM.e[k], d[k]);
+    for (const k of ["sensor", "modelo", "ok", "app", "ve", "contacto"]) if (FORM.e[k] && d[k]) cuerpo.append(FORM.e[k], d[k]);
     btn.disabled = true; msg.textContent = "Enviando…";
     try {
       await fetch(FORM.url, { method: "POST", mode: "no-cors", body: cuerpo });
       try { localStorage.setItem("guia-envios", String(n + 1)); } catch (_) {}
       msg.textContent = "¡Gracias! Me llega a mí, lo reviso y, si encaja, sale aquí en unos días.";
-      mod.value = ""; como.value = "";
+      mod.value = ""; como.value = ""; ve.value = ""; contacto.value = "";
     } catch (_) {
       msg.textContent = "No se ha podido enviar. Prueba a copiarlo y mandármelo por Instagram:"; await copiar();
     } finally { btn.disabled = false; }
@@ -582,16 +600,22 @@ function reporteForm() {
   const etq = (t, el) => h("label", { class: "campo" }, h("span", {}, t), el);
   return h("div", { class: "mireporte" }, h("h4", {}, "¿La has probado? Cuéntamelo"),
     h("div", { class: "fila" }, etq("Sensor", sen), etq("GPS o reloj", mod)), senOtro,
-    h("div", { class: "fila" }, etq("¿Te funciona?", ok), etq("Con qué app (opcional)", como)), trampa, btn, msg,
-    FORM ? h("p", { class: "msg" }, "Solo guardo el sensor, el modelo, si te funciona y la app. Lo reviso yo antes de publicarlo.") : null);
+    h("div", { class: "fila" }, etq("¿Te funciona?", ok), etq("Con qué app", como)), h("div", { class: "fila" }, campoVe),
+    conContacto ? etq("Tu contacto (opcional): por si tengo una duda sobre tu reporte", contacto) : null, trampa, btn, msg,
+    FORM ? h("p", { class: "msg" }, conContacto
+      ? "En la guía solo sale el sensor, el modelo, si te funciona y cómo. Tu contacto no se publica: solo lo veo yo. Lo reviso todo antes de publicarlo."
+      : "Solo guardo el sensor, el modelo, si te funciona y la app. Lo reviso yo antes de publicarlo.") : null);
 }
 function seguidores() {
   const mios = REP.lista.filter(x => x.sensor === sel.s && x.equipo === sel.e);
-  const si = mios.filter(x => x.ok).length, no = mios.length - si;
+  const conf = mios.filter(x => !x.dudoso), dudas = mios.length - conf.length;
+  const si = conf.filter(x => x.ok).length, no = conf.length - si;
   const caja = h("section", { class: "card seg", "aria-labelledby": "seg-t" },
     h("h3", { id: "seg-t" }, "Lo que dicen los seguidores"),
-    h("p", { class: "cuenta" }, mios.length ? `✔ ${si} le funciona · ✖ ${no} no le funciona` : "Todavía nadie me ha contado esta combinación."),
-    mios.length ? h("ul", {}, mios.slice().reverse().map(x => h("li", {}, (x.ok ? "✔ " : "✖ ") + x.modelo, h("span", {}, (x.nota ? " · " + x.nota : "") + " · " + x.fecha.split("-").reverse().join("/"))))) : null,
+    h("p", { class: "cuenta" }, mios.length ? `✔ ${si} le funciona · ✖ ${no} no le funciona` + (dudas ? ` · ${dudas} sin confirmar` : "") : "Todavía nadie me ha contado esta combinación."),
+    mios.length ? h("ul", {}, mios.slice().reverse().map(x => h("li", {}, (x.dudoso ? "🟡 " : x.ok ? "✔ " : "✖ ") + x.modelo,
+      h("span", {}, (x.dudoso ? " · sin confirmar: " + (x.ok ? "dice que le funciona" : "dice que no le funciona") : "") + (x.nota ? " · " + x.nota : "") + " · " + x.fecha.split("-").reverse().join("/"))))) : null,
+    dudas ? h("p", { class: "fuentes" }, "🟡 Me lo ha contado una persona y aún no lo he podido comprobar. ¿Lo usas así? Cuéntamelo aquí abajo.") : null,
     reporteForm());
   if (puedeEscribir) {
     const f = h("form", { class: "nuevo", "aria-label": "Añadir lo que te ha contado un seguidor" },
