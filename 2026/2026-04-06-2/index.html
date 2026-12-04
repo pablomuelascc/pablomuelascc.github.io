@@ -54,9 +54,13 @@ ul.com li p{margin:2px 0 0;font-size:.92rem;color:#071a36}
 .d30{flex:none;min-width:84px;text-align:center;background:#071a36;color:var(--c);border-radius:4px;padding:6px 8px;font:800 1.6rem/1 "Saira Condensed",sans-serif}
 .d30 small{display:block;font:500 .66rem/1.2 "Albert Sans",sans-serif;color:#a3b3c8;margin-top:2px}
 .nota{font-size:.82rem;color:#545d68;margin:8px 0 0}.nota a{color:#00082e}
-.mapa{border-top:4px solid #c8e928;border-radius:4px;overflow:hidden;background:#0b0d13}
+.mapa{position:relative;border-top:4px solid #c8e928;border-radius:4px;overflow:hidden;background:#0b0d13}
 .mapa img{display:block;width:100%;height:auto}
-.att{font:500 .7rem "JetBrains Mono",monospace;color:#545d68;margin:4px 0 0;text-align:right}
+.mapa canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.play{font:800 .95rem "Saira Condensed",sans-serif;text-transform:uppercase;border:0;background:#c8e928;color:#00082e;border-radius:4px;padding:8px 14px;cursor:pointer}
+.play:focus-visible{outline:2px solid #678802;outline-offset:2px}
+.att{font:500 .7rem "JetBrains Mono",monospace;color:#545d68}
 .priv{margin:0;background:#c8e928;color:#00082e;padding:8px 12px;border-radius:4px;font-weight:600}
 .acc{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid #00082e;color:#00082e;text-decoration:none;font:800 1rem "Saira Condensed",sans-serif;text-transform:uppercase}
@@ -74,7 +78,50 @@ footer a{color:#00082e}
   <section class="cifras" aria-label="La salida en cifras"><div><b>6,0</b><span>kilómetros</span></div><div><b>29 m</b><span>de desnivel</span></div><div><b>0 h 17 min</b><span>en bici</span></div><div><b><span class="pill" style="background:#3fcf7c">100 %</span></b><span>en rango (70–180)</span></div><div><b>149</b><span>glucosa media (mg/dL)</span></div><div><b>160 → 124</b><span>al salir y al llegar</span></div><div><b>140–155</b><span>mínima y máxima</span></div></section>
   <section><h2>Mi glucosa</h2><p class="sub">Con el perfil de la ruta debajo y lo que comí encima.</p><div class="panel"><svg viewBox="0 0 680 288" role="img" aria-label="Glucosa durante la salida: de 155 a 140 mg/dL"><rect x="44" y="77.5" width="620" height="93.5" fill="#3fcf7c" fill-opacity=".1"/><line x1="44" x2="664" y1="171.0" y2="171.0" stroke="#3fcf7c" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="38" y="175.0" text-anchor="end" class="ax">70</text><line x1="44" x2="664" y1="77.5" y2="77.5" stroke="#3fcf7c" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="38" y="81.5" text-anchor="end" class="ax">180</text><text x="44.0" y="282" text-anchor="middle" class="ax">0 min</text><text x="578.5" y="282" text-anchor="middle" class="ax">15 min</text><line x1="44" x2="664" y1="188" y2="188" stroke="#24395a"/><polygon points="44.0,260 44.0,198.0 61.8,198.0 79.6,198.0 97.4,198.0 115.3,200.0 133.1,202.0 150.9,204.0 168.7,204.0 186.5,208.0 207.9,208.0 225.7,210.0 243.5,210.0 261.4,214.0 279.2,214.0 297.0,218.0 314.8,218.0 332.6,224.0 350.4,240.0 368.3,250.0 386.1,254.0 403.9,252.0 421.7,254.0 439.5,256.0 457.3,252.0 475.1,246.0 493.0,244.0 510.8,252.0 528.6,250.0 546.4,254.0 564.2,256.0 582.0,258.0 599.9,260.0 617.7,260.0 635.5,250.0 653.3,242.0 671.1,230.0 688.9,226.0 688.9,260" fill="#3a5378" fill-opacity=".85"/><polyline points="44.0,198.0 61.8,198.0 79.6,198.0 97.4,198.0 115.3,200.0 133.1,202.0 150.9,204.0 168.7,204.0 186.5,208.0 207.9,208.0 225.7,210.0 243.5,210.0 261.4,214.0 279.2,214.0 297.0,218.0 314.8,218.0 332.6,224.0 350.4,240.0 368.3,250.0 386.1,254.0 403.9,252.0 421.7,254.0 439.5,256.0 457.3,252.0 475.1,246.0 493.0,244.0 510.8,252.0 528.6,250.0 546.4,254.0 564.2,256.0 582.0,258.0 599.9,260.0 617.7,260.0 635.5,250.0 653.3,242.0 671.1,230.0 688.9,226.0" fill="none" stroke="#a3b3c8" stroke-width="1.5"/><text x="38" y="202.0" text-anchor="end" class="ax">48 m</text><text x="38" y="260.0" text-anchor="end" class="ax">17 m</text><line x1="179.4" y1="98.8" x2="361.1" y2="102.2" stroke="#6ed084" stroke-width="3.5" stroke-linecap="round"/><line x1="361.1" y1="102.2" x2="539.3" y2="111.5" stroke="#60d770" stroke-width="3.5" stroke-linecap="round"/><text x="179.4" y="89.8" class="vl">155</text><text x="539.3" y="102.5" text-anchor="end" class="vl">140</text></svg></div><div class="ley"><span><i style="background:#f0463c"></i>54 o menos</span><span><i style="background:#ff8c3c"></i>70</span><span><i style="background:#ffcd50"></i>85</span><span><i style="background:#5cd96b"></i>110–150</span><span><i style="background:#c8a5ff"></i>180</span><span><i style="background:#a855f7"></i>220</span><span><i style="background:#7e22ce"></i>260 o más</span></div></section>
   
-  <section><h2>El recorrido</h2><p class="sub">Pintado con mi glucosa en cada punto. Sin el principio ni el final, que quedan cerca de casa.</p><div class="mapa"><img src="mapa.jpg" width="1360" height="1496" alt="Mapa del recorrido pintado con mi glucosa" loading="lazy"></div><p class="att">Mapa: Esri, HERE, Garmin, © OpenStreetMap</p></section>
+  <section><h2>El recorrido</h2><p class="sub">Se va pintando con mi glucosa en cada punto. Sin el principio ni el final, que quedan cerca de casa.</p><div class="mapa" id="mapa-box"><img src="mapa.jpg" width="680" height="748.0" alt="Mapa de la zona del recorrido"><canvas id="mapa-cv" aria-label="Recorrido pintado con mi glucosa"></canvas><canvas id="mapa-et" aria-hidden="true"></canvas></div><div class="barra"><button class="play" id="play" type="button">▶ Dibujar otra vez</button><span class="att">Mapa: Esri, HERE, Garmin, © OpenStreetMap</span></div><script type="application/json" id="mapa-datos">{"w":680,"h":748.0,"p":[[319.1,133.6,155],[335.6,140.0,155],[353.3,138.4,155],[368.6,130.4,155],[380.0,141.6,155],[385.1,157.6,155],[388.9,175.3,155],[393.9,194.5,155],[399.0,212.1,155],[402.8,229.8,155],[405.4,247.4,151],[407.9,266.6,151],[410.4,284.3,151],[413.0,301.9,151],[414.3,321.1,151],[409.2,338.8,151],[411.7,356.4,151],[409.2,374.0,151],[407.9,391.7,151],[410.4,410.9,151],[413.0,430.1,151],[409.2,447.8,151],[397.8,462.2,151],[390.1,479.8,151],[383.8,494.2,151],[367.3,502.2,140],[353.3,513.5,140],[338.1,524.7,140],[321.6,534.3,140],[306.4,543.9,140],[291.1,555.1,140],[278.4,567.9,140],[265.7,580.8,140],[282.2,588.8,140],[294.9,603.2,140],[303.8,617.6,140]],"pueblos":[["Cartagena",491.7,491.0,1],["Murcia",-1210.5,-5397.3,1],["Mazarrón",-3548.6,918.9,0],["La Manga",3901.1,-139.0,0],["La Azohía",-1683.9,1607.6,0],["La Unión",2009.8,598.4,0],["Cabo de Palos",4320.0,374.0,0],["Fuente Álamo",-1709.3,-1069.4,0],["Torre-Pacheco",1045.1,-1390.4,0],["San Javier",2517.5,-2402.1,0],["Los Alcázares",2339.8,-1406.4,0],["Portmán",2352.5,1143.1,0],["Isla Plana",-2140.9,1271.3,0],["Puerto de Mazarrón",-2839.0,1479.5,0],["Balsicas",1019.7,-2578.8,0],["Alhama",-4946.1,-3125.3,0],["Totana",-5898.1,-1807.8,0],["Lorca",-8436.8,-331.4,0],["Águilas",-6951.7,4006.9,0],["Molina de Segura",-2179.0,-6393.1,0]],"paradas":[[54,[240,70,60]],[70,[255,140,60]],[85,[255,205,80]],[110,[92,217,107]],[150,[92,217,107]],[180,[200,165,255]],[220,[168,85,247]],[260,[126,34,206]]]}</script><script>
+(function () {
+  const D = JSON.parse(document.getElementById("mapa-datos").textContent), box = document.getElementById("mapa-box");
+  const cv = document.getElementById("mapa-cv"), ec = document.getElementById("mapa-et"), cx = cv.getContext("2d");
+  const PAR = D.paradas;
+  const colG = g => { if (g == null) return "rgb(120,128,138)"; if (g <= PAR[0][0]) return `rgb(${PAR[0][1]})`;
+    for (let i = 1; i < PAR.length; i++) if (g <= PAR[i][0]) { const [a, ca] = PAR[i - 1], [b, cb] = PAR[i], u = (g - a) / (b - a);
+      return `rgb(${ca.map((x, k) => Math.round(x + (cb[k] - x) * u)).join(",")})`; }
+    return `rgb(${PAR[PAR.length - 1][1]})`; };
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  [cv, ec].forEach(c => { c.width = D.w * dpr; c.height = D.h * dpr; c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); });
+  // pueblos encima, sin pisarse (como en la página del año)
+  const c = ec.getContext("2d"), puestos = [];
+  D.pueblos.slice().sort((a, b) => b[3] - a[3]).forEach(([nom, x, y, gr]) => {
+    if (x < 16 || x > D.w - 16 || y < 16 || y > D.h - 16) return;
+    const size = gr ? 17 : 13.5; c.font = `${gr ? 700 : 600} ${size}px "Albert Sans", system-ui, sans-serif`;
+    const w = c.measureText(nom).width, h2 = size * .62, dy = size * 1.15;
+    const ops = [[x + 8, y, "left", [x - 5, y - h2, x + 10 + w, y + h2]], [x - 8, y, "right", [x - 10 - w, y - h2, x + 5, y + h2]],
+                 [x, y - dy, "center", [x - w / 2 - 3, y - dy - h2, x + w / 2 + 3, y - dy + h2]], [x, y + dy, "center", [x - w / 2 - 3, y + dy - h2, x + w / 2 + 3, y + dy + h2]]];
+    const pisa = (b, q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3];
+    const op = ops.find(([, , , b]) => b[0] > 6 && b[2] < D.w - 6 && !puestos.some(q => pisa(b, q)));
+    if (!op) return;
+    puestos.push(op[3]); c.textAlign = op[2]; c.textBaseline = "middle";
+    c.lineWidth = 3.5; c.strokeStyle = "rgba(8,10,14,.85)"; c.strokeText(nom, op[0], op[1]);
+    c.fillStyle = "#fff"; c.fillText(nom, op[0], op[1]);
+    c.beginPath(); c.arc(x, y, gr ? 4 : 3, 0, 7); c.fill();
+  });
+  let anim = 0;
+  const P = D.p;
+  function dibuja(animar) {
+    cancelAnimationFrame(anim); cx.clearRect(0, 0, D.w, D.h); cx.lineCap = "round"; cx.lineWidth = 3;
+    const seg = (i) => { cx.beginPath(); cx.moveTo(P[i][0], P[i][1]); cx.lineTo(P[i + 1][0], P[i + 1][1]); cx.strokeStyle = colG(P[i][2]); cx.stroke(); };
+    if (!animar || matchMedia("(prefers-reduced-motion: reduce)").matches) { for (let i = 0; i < P.length - 1; i++) seg(i); return; }
+    const dur = Math.min(6000, 1800 + P.length * 6), t0 = performance.now(); let hecho = 0;
+    const paso = now => { const k = Math.ceil(Math.min(1, (now - t0) / dur) * (P.length - 1));
+      for (let i = hecho; i < k; i++) seg(i); hecho = k; if (k < P.length - 1) anim = requestAnimationFrame(paso); };
+    anim = requestAnimationFrame(paso);
+  }
+  document.getElementById("play").addEventListener("click", () => dibuja(true));
+  dibuja(false);
+  let visto = false;
+  try { new IntersectionObserver(es => { if (!visto && es[0].isIntersecting) { visto = true; dibuja(true); } }, { threshold: .4 }).observe(box); } catch (e) {}
+})();
+</script></section>
   <div class="acc"><a class="btn pri" href="https://www.strava.com/activities/18003084880" target="_blank" rel="noopener">Ver en Strava ↗</a><a class="btn" href="/2026/">Todas mis salidas de 2026</a></div>
   <div class="nav"><a href="../2026-04-06/">← Lunes 6 de abril</a><a href="../2026-04-08/">Miércoles 8 de abril →</a></div>
   <footer><span>La glucosa es la de mi sensor durante la salida. Son mis datos, no un consejo médico.</span>
