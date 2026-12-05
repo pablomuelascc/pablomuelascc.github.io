@@ -315,6 +315,46 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
       if (s.slug) { const a = document.createElement("a"); a.href = s.slug + "/"; a.className = "st"; a.textContent = "Ver la ficha →"; p.append(a, " "); }
       if (stravaUrl(s)) p.append(enlace(s, "Ver en Strava ↗")); det.append(p); const c = curva(s); if (c) det.append(c); });
   }
+  // etiquetas de comida en el hueco vacío más cercano a su toma (la misma lógica que coloca_etiquetas de anio_fichas.py)
+  function colocaEtiquetas(L, curvaP, perfilP, puntos, fijas, X0, X1, top, bottom, h) {
+    const occ = new Map(), ptop = new Map();
+    for (let i = 0; i < curvaP.length - 1; i++) { let [xa, ya] = curvaP[i], [xb, yb] = curvaP[i + 1]; if (xb < xa) [xa, ya, xb, yb] = [xb, yb, xa, ya];
+      for (let c = Math.floor(xa); c <= Math.ceil(xb); c++) { const u = xb === xa ? 0 : Math.max(0, Math.min(1, (c - xa) / (xb - xa))), yy = ya + (yb - ya) * u, r = occ.get(c);
+        if (r) { r[0] = Math.min(r[0], yy); r[1] = Math.max(r[1], yy); } else occ.set(c, [yy, yy]); } }
+    for (let i = 0; i < perfilP.length - 1; i++) { const [xa, ya] = perfilP[i], [xb, yb] = perfilP[i + 1];
+      for (let c = Math.floor(Math.min(xa, xb)); c <= Math.ceil(Math.max(xa, xb)); c++) { const u = xb === xa ? 0 : Math.max(0, Math.min(1, (c - xa) / (xb - xa)));
+        ptop.set(c, Math.min(ptop.has(c) ? ptop.get(c) : 1e9, ya + (yb - ya) * u)); } }
+    const cajas = fijas.map(b => b.slice()), lineas = []; let total = 0;
+    const d3 = (a, b, c) => (c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0]);
+    const corta = (p1, p2, p3, p4) => d3(p3, p4, p1) * d3(p3, p4, p2) < 0 && d3(p1, p2, p3) * d3(p1, p2, p4) < 0;
+    const chocaCurva = (a, b, w) => { for (let c = Math.floor(a) - 3; c <= Math.ceil(a + w) + 3; c++) { const r = occ.get(c); if (r && !(b + h + 5 < r[0] || b - 5 > r[1])) return true; } return false; };
+    const chocaCaja = (a, b, w) => cajas.some(q => a < q[0] + q[2] + 4 && q[0] < a + w + 4 && b < q[1] + q[3] + 4 && q[1] < b + h + 4);
+    const chocaPunto = (a, b, w) => puntos.some(([qx, qy]) => a - 7 < qx && qx < a + w + 7 && b - 7 < qy && qy < b + h + 7);
+    const ancla = (a, b, w, px, py) => py >= b + h ? [Math.max(a + 8, Math.min(a + w - 8, px)), b + h] : py <= b ? [Math.max(a + 8, Math.min(a + w - 8, px)), b] : [px < a ? a : a + w, b + h / 2];
+    const cruza = (xa, ya, px, py) => { const n = Math.max(4, Math.floor(Math.hypot(px - xa, py - ya) / 5));
+      for (let k = 0; k < n; k++) { const u = k / n, sx = xa + (px - xa) * u, sy = ya + (py - ya) * u; if (Math.hypot(px - sx, py - sy) < 10) break;
+        const r = occ.get(Math.round(sx)); if (r && r[0] - 3 <= sy && sy <= r[1] + 3) return true;
+        if (cajas.some(q => q[0] < sx && sx < q[0] + q[2] && q[1] < sy && sy < q[1] + q[3])) return true; } return false; };
+    for (const e of L) {
+      const { w, px, py } = e; let mejor = null;
+      for (let b = top; b + h <= bottom; b += 6) for (let a = X0; a + w <= X1; a += 6) {
+        if (chocaCurva(a, b, w) || chocaCaja(a, b, w) || chocaPunto(a, b, w)) continue;
+        const cx = a + w / 2, cy = b + h / 2;
+        let coste = Math.hypot((cx - px) * 1.6, (cy - py) * .7) + Math.max(0, Math.abs(cx - px) - w * .6) * 4;
+        if (b > py) coste += 30;
+        if (ptop.size) { let dentro = 0; for (let c = Math.floor(a); c < Math.ceil(a + w); c++) if (b + h > (ptop.has(c) ? ptop.get(c) : 1e9)) dentro++; coste += 90 * dentro / w; }
+        if (mejor && coste >= mejor[0]) continue;
+        const [xa, ya] = ancla(a, b, w, px, py);
+        if (cruza(xa, ya, px, py)) coste += 400;
+        if (lineas.some(([q1, q2]) => corta([xa, ya], [px, py], q1, q2))) coste += 400;
+        if (!mejor || coste < mejor[0]) mejor = [coste, a, b];
+      }
+      if (!mejor) return null;
+      total += mejor[0]; e.a = mejor[1]; e.b = mejor[2]; [e.lx, e.ly] = ancla(e.a, e.b, w, px, py);
+      cajas.push([e.a, e.b, w, h]); lineas.push([[e.lx, e.ly], [px, py]]);
+    }
+    return total;
+  }
   function curva(s) {              // la glucosa de la salida con el perfil de la ruta detrás y lo que comí (como la tarjeta de los reels)
     const C = s.cur; if (!C || C.length < 2) return null;
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
@@ -326,26 +366,37 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     const minDe = k => { for (let i = 0; i < K.length - 1; i++) if (K[i + 1][1] >= k) return K[i][0] + (K[i + 1][0] - K[i][0]) * (k - K[i][1]) / ((K[i + 1][1] - K[i][1]) || 1); return K[K.length - 1][0]; };
     const kmax = conKm ? Math.max(kmDe(dur), K[K.length - 1][1]) : 0;
     const x = m => { m = Math.max(0, Math.min(dur, m)); return X0 + (X1 - X0) * (conKm ? kmDe(m) / kmax : m / dur); };
-    // tomas en píldoras por filas: cada una encima de su toma; si choca con otra, sube a la fila de arriba
-    const TO = (s.tomas || []).filter(t => typeof t === "object" && t.m != null);
-    const FILA = 19, filas = [];
-    TO.forEach(t => {
-      const w = 6.6 * String(t.txt).length + 14, a = Math.min(Math.max(X0, x(t.m) - w / 2), X1 - w);
-      let f = filas.findIndex(F => F.every(([p, q]) => a + w + 5 <= p || a >= q + 5));
-      if (f < 0) { filas.push([]); f = filas.length - 1; }          // no cabe: fila nueva, nunca se pisan
-      filas[f].push([a, a + w]); t._a = a; t._w = w; t._f = f; });
-    const nf = TO.length ? Math.max(...TO.map(t => t._f)) + 1 : 0;
-    const Y0 = 10 + nf * FILA + 6, Y1 = Y0 + 160, H = Y1 + (conKm ? 38 : 24);
+    const TO = (s.tomas || []).filter(t => typeof t === "object" && t.m != null).sort((p, q) => p.m - q.m);
+    const lo = Math.min(60, ...C.map(c => c[1])), hi = Math.max(192, ...C.map(c => c[1]));
+    const gEn = m => { for (let i = 0; i < C.length - 1; i++) if (C[i + 1][0] >= m) { const u = (m - C[i][0]) / ((C[i + 1][0] - C[i][0]) || 1); return C[i][1] + (C[i + 1][1] - C[i][1]) * Math.max(0, Math.min(1, u)); } return C[C.length - 1][1]; };
+    const F = C[C.length - 1], HE = 15;
+    const geo = extra => {             // la gráfica con «extra» px de sitio arriba para las etiquetas
+      const Y0 = 12 + extra, Y1 = Y0 + 160, y = g => Y1 - (Y1 - Y0) * (g - lo) / (hi - lo);
+      let ya = null;
+      if (PF.length > 1) { const a0 = Math.min(...PF.map(q => q[1])), a1 = Math.max(...PF.map(q => q[1])), techo = y(185); ya = a => Y1 - (Y1 - techo) * (a - a0) / Math.max(a1 - a0, 120); }
+      const L = TO.map(t => ({ t, w: 6.6 * String(t.txt).length + 14, px: x(t.m), py: y(gEn(t.m)) }));
+      const puntos = TO.flatMap(t => (t.ms_m || [t.m]).map(m => [x(m), y(gEn(m))])).concat([[x(F[0]), y(F[1])]]);
+      const fijas = [[x(C[0][0]) - 2, y(C[0][1]) - 21, 28, 15], [x(F[0]) - 38, y(F[1]) - 22, 30, 15]];
+      return { Y0, Y1, y, ya, L, puntos, fijas, curvaP: C.map(c => [x(c[0]), y(c[1])]), perfilP: ya ? PF.map(q => [x(q[0]), ya(q[1])]) : [] };
+    };
+    let mejor = null;
+    for (let extra = 0; extra < 600; extra += 20) {
+      if (mejor && extra >= 80) break;
+      const G = geo(extra);
+      for (const orden of [1, -1]) {
+        const tot = colocaEtiquetas(orden > 0 ? G.L : G.L.slice().reverse(), G.curvaP, G.perfilP, G.puntos, G.fijas, X0, X1, 2, G.Y1 - 6, HE);
+        if (tot != null && (!mejor || tot + extra * 1.5 * Math.max(1, G.L.length) < mejor[0])) mejor = [tot + extra * 1.5 * Math.max(1, G.L.length), extra, orden];
+      }
+    }
+    const G = geo(mejor ? mejor[1] : 0);
+    colocaEtiquetas(mejor && mejor[2] < 0 ? G.L.slice().reverse() : G.L, G.curvaP, G.perfilP, G.puntos, G.fijas, X0, X1, 2, G.Y1 - 6, HE);
+    const { Y0, Y1, y, ya } = G, H = Y1 + (conKm ? 38 : 24);
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("class", "curva"); svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", `Glucosa durante la salida: de ${C[0][1]} a ${C[C.length - 1][1]} mg/dL, con el perfil de la ruta detrás`);
     const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
-    const lo = Math.min(60, ...C.map(c => c[1])), hi = Math.max(192, ...C.map(c => c[1]));
-    const y = g => Y1 - (Y1 - Y0) * (g - lo) / (hi - lo);
     const mu = css("--muted"), li = css("--line"), fg = css("--fg"), ok = css("--r1"), MONO = "JetBrains Mono, monospace";
     el("rect", { x: X0, y: y(180), width: X1 - X0, height: y(70) - y(180), fill: ok, "fill-opacity": .08 });
     if (PF.length > 1) {              // el perfil de la ruta, detrás de la curva y con el mismo eje
-      const a0 = Math.min(...PF.map(q => q[1])), a1 = Math.max(...PF.map(q => q[1])), techo = y(185);
-      const ya = a => Y1 - (Y1 - techo) * (a - a0) / Math.max(a1 - a0, 120);
       const pts = PF.map(q => `${x(q[0]).toFixed(1)},${ya(q[1]).toFixed(1)}`);
       el("polygon", { points: `${x(PF[0][0]).toFixed(1)},${Y1} ${pts.join(" ")} ${x(PF[PF.length - 1][0]).toFixed(1)},${Y1}`, fill: "#c9d6e6", "fill-opacity": .2 });
       el("polyline", { points: pts.join(" "), fill: "none", stroke: "#c9d6e6", "stroke-opacity": .55, "stroke-width": 1 });
@@ -368,15 +419,11 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
       for (let m = 0; m <= dur + .1; m += paso) el("text", { x: x(m), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: mu, "font-family": MONO },
         m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) : ""}` : `${m} min`);
     }
+    G.L.forEach(e => (e.t.ms_m || [e.t.m]).forEach(m => el("line", { x1: e.lx, y1: e.ly, x2: x(m), y2: y(gEn(m)), stroke: e.t.c || fg, "stroke-width": 1.3, "stroke-dasharray": "3 3" })));
     for (let i = 0; i < C.length - 1; i++) el("line", { x1: x(C[i][0]), y1: y(C[i][1]), x2: x(C[i + 1][0]), y2: y(C[i + 1][1]), stroke: colG(C[i][1]), "stroke-width": 3, "stroke-linecap": "round" });
-    const gEn = m => { for (let i = 0; i < C.length - 1; i++) if (C[i + 1][0] >= m) { const u = (m - C[i][0]) / ((C[i + 1][0] - C[i][0]) || 1); return C[i][1] + (C[i + 1][1] - C[i][1]) * Math.max(0, Math.min(1, u)); } return C[C.length - 1][1]; };
-    const lyDe = t => 4 + (nf - 1 - t._f) * FILA;      // fila 0 = la más cercana a la curva
-    TO.forEach(t => { const ly = lyDe(t);
-      (t.ms_m || [t.m]).forEach(m => el("line", { x1: x(m), x2: x(m), y1: ly + 15, y2: y(gEn(m)), stroke: t.c || fg, "stroke-width": 1.3, "stroke-dasharray": "3 3" })); });
-    TO.forEach(t => { (t.ms_m || [t.m]).forEach(m => el("circle", { cx: x(m), cy: y(gEn(m)), r: 5, fill: t.c || fg, stroke: "#ffffff", "stroke-width": 2 }));
-      el("rect", { x: t._a, y: lyDe(t), width: t._w, height: 15, rx: 7.5, fill: t.c || fg });
-      el("text", { x: t._a + t._w / 2, y: lyDe(t) + 11.3, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: "#00082e", "font-family": "Albert Sans, Inter, sans-serif" }, t.txt); });
-    const F = C[C.length - 1];
+    G.L.forEach(e => { (e.t.ms_m || [e.t.m]).forEach(m => el("circle", { cx: x(m), cy: y(gEn(m)), r: 5, fill: e.t.c || fg, stroke: "#ffffff", "stroke-width": 2 }));
+      el("rect", { x: e.a, y: e.b, width: e.w, height: HE, rx: 7.5, fill: e.t.c || fg });
+      el("text", { x: e.a + e.w / 2, y: e.b + 11.3, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: "#00082e", "font-family": "Albert Sans, Inter, sans-serif" }, e.t.txt); });
     el("text", { x: x(C[0][0]), y: y(C[0][1]) - 8, "font-size": 11, "font-weight": 700, fill: fg, "font-family": MONO }, C[0][1]);
     el("circle", { cx: x(F[0]), cy: y(F[1]), r: 5.5, fill: colG(F[1]), stroke: "#ffffff", "stroke-width": 2 });
     el("text", { x: x(F[0]) - 8, y: y(F[1]) - 9, "text-anchor": "end", "font-size": 11, "font-weight": 700, fill: fg, "font-family": MONO }, F[1]);
