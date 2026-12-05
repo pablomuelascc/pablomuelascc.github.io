@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"><style>
+<meta http-equiv="refresh" content="300"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"><style>
 :root{color-scheme:light}*{box-sizing:border-box}html,body{overflow-x:clip}
 body{margin:0;background:#f6f9fc;color:#00082e;font:16px/1.55 "Albert Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:24px}
@@ -40,6 +40,20 @@ footer{font-size:.82rem;color:#545d68;border-top:1px solid #d3d8de;padding-top:1
 </style>
 </head>
 <body>
-<div class="wrap"><p class="who"><a href="/">← @pablomuelascc</a> · diabetes tipo 1 + ciclismo</p><header><h1>Mi glucosa en directo</h1><p class="sub">Solo mientras ruedo. Sin mapa ni ubicación: solo la glucosa.</p></header><div class="off"><h2 style="margin:0;font:800 1.6rem/1.05 'Saira Condensed',sans-serif;text-transform:uppercase">Ahora no estoy en bici</h2><p style="margin:0">Cuando salga a rodar, aquí verás mi glucosa en directo: el valor, la flecha y la curva desde que salí. Se enciende sola al empezar la salida y se apaga al volver.</p><a class="btn pri" href="/2026/2026-11-29/">Mi última salida: domingo 29 de noviembre</a><a class="btn" href="/">Ir a pablomuelas.cc</a></div><footer>© 2026 Pablo Muelas (@pablomuelascc)<br>Los textos, los datos y las fotos de esta web son míos: no se pueden copiar ni reutilizar sin mi permiso.</footer></div>
+<div class="wrap"><p class="who"><a href="/">← @pablomuelascc</a> · diabetes tipo 1 + ciclismo</p><header><h1>Mi glucosa en directo</h1><p class="sub">Solo mientras ruedo. Sin mapa ni ubicación: solo la glucosa.</p></header><!-- auto:directo -->
+<style>
+.dl { background:#1c1c1c; border:1px solid #333; border-radius:14px; padding:14px 16px; margin:0 0 22px; text-align:left }
+.dl .k { font-size:.72rem; letter-spacing:1.2px; text-transform:uppercase; color:#ff5c5c; display:flex; align-items:center; gap:7px }
+.dl .pt { width:9px; height:9px; border-radius:50%; background:#ff3b3b; animation:lat 1.4s infinite }
+@keyframes lat { 50% { opacity:.25 } }
+.dl .v { font-size:2.4rem; font-weight:800; margin:4px 0 0; line-height:1.1 }
+.dl .v small { font-size:.9rem; font-weight:500; color:#9aa3ad }
+.dl .s { font-size:.85rem; color:#9aa3ad; margin:2px 0 8px }
+.dl svg { width:100%; height:auto; display:block }
+.dl .av { font-size:.72rem; color:#7d858e; margin-top:6px }
+</style>
+<div class="dl"><div class="k"><span class="pt"></span>En directo · rodando ahora</div><div class="v" style="color:#5cd96b">125 ⇈ <small>mg/dL</small></div><div class="s">hace 1 min · llevo 0 h 03 min en bici · 1,8 km</div><div class="av">Mi glucosa en directo: si ves que sube o baja mucho, ¡avisa a alguien! 😅</div></div>
+<!-- /auto:directo -->
+<p class="sub">La página se actualiza sola cada pocos minutos.</p><footer>© 2026 Pablo Muelas (@pablomuelascc)<br>Los textos, los datos y las fotos de esta web son míos: no se pueden copiar ni reutilizar sin mi permiso.</footer></div>
 </body>
 </html>
