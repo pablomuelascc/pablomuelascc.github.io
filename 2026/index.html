@@ -328,12 +328,11 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     const x = m => { m = Math.max(0, Math.min(dur, m)); return X0 + (X1 - X0) * (conKm ? kmDe(m) / kmax : m / dur); };
     // tomas en píldoras por filas: cada una encima de su toma; si choca con otra, sube a la fila de arriba
     const TO = (s.tomas || []).filter(t => typeof t === "object" && t.m != null);
-    const FILA = 19, filas = [[], [], [], []];
+    const FILA = 19, filas = [];
     TO.forEach(t => {
       const w = 6.6 * String(t.txt).length + 14, a = Math.min(Math.max(X0, x(t.m) - w / 2), X1 - w);
       let f = filas.findIndex(F => F.every(([p, q]) => a + w + 5 <= p || a >= q + 5));
-      if (f < 0) f = filas.map(F => F.reduce((s2, [p, q]) => s2 + Math.max(0, Math.min(a + w, q) - Math.max(a, p)), 0))
-        .reduce((b, v, i, A) => v < A[b] ? i : b, 0);
+      if (f < 0) { filas.push([]); f = filas.length - 1; }          // no cabe: fila nueva, nunca se pisan
       filas[f].push([a, a + w]); t._a = a; t._w = w; t._f = f; });
     const nf = TO.length ? Math.max(...TO.map(t => t._f)) + 1 : 0;
     const Y0 = 10 + nf * FILA + 6, Y1 = Y0 + 160, H = Y1 + (conKm ? 38 : 24);
@@ -355,13 +354,15 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     [70, 125, 180].forEach(v => el("text", { x: X0 - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: mu, "font-family": MONO }, v));
     el("line", { x1: X0, x2: X1, y1: Y1, y2: Y1, stroke: li });
     if (conKm) {
-      const paso = kmax > 60 ? 20 : kmax > 25 ? 10 : 5;
-      for (let k = 0; k <= kmax + .01; k += paso) {
-        const xx = X0 + (X1 - X0) * k / kmax, m = k ? Math.round(minDe(k)) : 0, anc = k === 0 ? "start" : xx > X1 - 30 ? "end" : "middle";
+      const paso = [5, 10, 20, 25, 40, 50, 100, 200].find(p => (X1 - X0) * p / kmax >= 52 || p === 200);
+      const ks = []; for (let k = 0; k <= kmax + .01; k += paso) ks.push(k);
+      if (ks.length > 2 && (X1 - X0) * (kmax - ks[ks.length - 1]) / kmax < 26 && (X1 - X0) * paso / kmax < 70) ks.pop();   // la última, pegada al final: fuera
+      ks.forEach((k, i) => {
+        const xx = X0 + (X1 - X0) * k / kmax, m = k ? Math.round(minDe(k)) : 0, anc = k === 0 ? "start" : xx > X1 - 14 ? "end" : "middle";
         el("line", { x1: xx, x2: xx, y1: Y1, y2: Y1 + 4, stroke: mu });
-        el("text", { x: xx, y: Y1 + 16, "text-anchor": anc, "font-size": 11, fill: mu, "font-family": MONO }, k + paso > kmax ? `${k} km` : k);
+        el("text", { x: xx, y: Y1 + 16, "text-anchor": anc, "font-size": 11, fill: mu, "font-family": MONO }, i === ks.length - 1 ? `${k} km` : k);
         el("text", { x: xx, y: Y1 + 31, "text-anchor": anc, "font-size": 11, fill: "#5aa2ff", "font-family": MONO }, `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`);
-      }
+      });
     } else {
       const paso = dur > 240 ? 60 : dur > 90 ? 30 : 15;
       for (let m = 0; m <= dur + .1; m += paso) el("text", { x: x(m), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: mu, "font-family": MONO },
