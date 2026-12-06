@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glucose Dash: tu glucosa en el Karoo y en el Garmin | @pablomuelascc</title>
+<meta name="description" content="Cómo funciona Glucose Dash, la app de @pablomuelascc para ver tu glucosa y apuntar lo que comes en un Hammerhead Karoo o un Garmin Edge.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:#111}
+main{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:2rem;margin:0 0 6px}
+.sub{color:#545d68;margin:0 0 20px;font-size:1.05rem}
+h2{font-size:1.35rem;margin:40px 0 8px;padding-top:8px;border-top:2px solid #d3d8de}
+h3{font-size:1.05rem;margin:22px 0 4px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:5px 0}
+a{color:#0a58ca}
+img{display:block;width:100%;height:auto;border-radius:6px;margin:12px 0 4px;background:#000}
+.pie{font-size:.85rem;color:#545d68;margin:0 0 14px}
+.aviso{background:#fff4d6;border-left:4px solid #e0a800;padding:10px 14px;border-radius:4px;margin:16px 0}
+.beta{display:inline-block;background:#c8e928;color:#00082e;font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.indice a{display:block;padding:6px 12px;border:1.5px solid #00082e;border-radius:4px;text-decoration:none;color:#00082e;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #d3d8de;vertical-align:top}
+th{font-size:.85rem;text-transform:uppercase;color:#545d68}
+footer{margin-top:44px;font-size:.92rem;color:#545d68}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+</style>
+<!-- auto:tema -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style id="tema-sport">/* Hallmark · theme: sport · privacidad */
+html,body{overflow-x:clip}
+.who{position:relative;z-index:2}   /* el «← @pablomuelascc» por encima del título grande, que lo tapaba */
+::selection{background:#c8e928;color:#00082e}
+html{scrollbar-color:#273e5c #ebeff2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:#f6f9fc;color:#00082e;font-family:"Albert Sans", system-ui, -apple-system, sans-serif}
+h1,h2,h3{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #678802;outline-offset:2px}
+</style>
+<!-- /auto:tema -->
+</head>
+<body>
+<main>
+<p class="who"><a href="/">← @pablomuelascc</a></p>
+<h1>Glucose Dash <span class="beta">BETA</span></h1>
+<p class="sub">Tu glucosa, potencia, pulso y velocidad a todo color en el ciclocomputador, y un toque para apuntar lo que comes. Para Hammerhead Karoo y Garmin Edge.</p>
+
+<p>Soy Pablo, hago ciclismo con diabetes tipo 1. Quería ver mi glucosa en el GPS sin sacar el móvil y apuntar cada gel sin parar, así que me hice esta app. Ahora la puede usar cualquiera.</p>
+
+<div class="aviso"><b>No es un producto sanitario.</b> Enseña los datos de tu sensor solo como información. No tomes decisiones de tratamiento con ella: mira siempre tu sensor, tu glucómetro o la app oficial.</div>
+
+<ul class="indice">
+  <li><a href="#que-hace">Qué hace</a></li>
+  <li><a href="#fuentes">De dónde saca la glucosa</a></li>
+  <li><a href="#karoo">Karoo</a></li>
+  <li><a href="#garmin">Garmin</a></li>
+  <li><a href="#comidas">Comidas</a></li>
+  <li><a href="#movil">App del móvil</a></li>
+  <li><a href="#dudas">Dudas</a></li>
+</ul>
+
+<h2 id="que-hace">Qué hace</h2>
+<ul>
+  <li><b>Número grande</b> a elegir: potencia, velocidad, pulso o glucosa. Con glucosa, el fondo se pone del color de tu nivel: verde en rango, amarillo alto, naranja y rojo bajo. Al lado, la flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</li>
+  <li><b>Paneles</b> debajo: salida, glucosa (mínima, máxima, media, % en rango y gráfica de 3 horas), esfuerzo, tiempo y análisis.</li>
+  <li><b>Avisos con pitido</b> si estás bajo, alto, bajando rápido o te quedas sin lecturas.</li>
+  <li><b>12 botones de comida</b> con tus alimentos (nombre, ración y gramos), deshacer e historial de lo que llevas comido.</li>
+</ul>
+
+<p><b>Y no es solo glucosa.</b> Con potencia, pulso o velocidad, toda la parte de arriba se tiñe del color de tu zona, con un número enorme que se lee de un vistazo aunque vayas a tope y con el sol de cara. Al lado, una escalera de zonas que se va encendiendo a medida que aprietas: sabes en qué zona vas sin leer nada. Pasar de Z2 a Z5 se nota en la pantalla antes que en las piernas.</p>
+
+<h2 id="fuentes">De dónde saca la glucosa</h2>
+<table>
+  <tr><th>Fuente</th><th>Qué necesitas</th></tr>
+  <tr><td><b>Nightscout</b> (o Gluroo)</td><td>La dirección de tu Nightscout y tu API secret o un token. Es la que recomiendo: además guarda tus comidas.</td></tr>
+  <tr><td><b>LibreLinkUp</b> (FreeStyle Libre)</td><td>El email y la contraseña de una cuenta <b>seguidora</b> de LibreLinkUp que haya aceptado la invitación del dueño del sensor.</td></tr>
+  <tr><td><b>Dexcom Share</b> (G6, G7, ONE+)</td><td>Tu usuario, contraseña y región de Dexcom, con Compartir activado y al menos un seguidor.</td></tr>
+  <tr><td><b>xDrip+ o Juggluco</b> en el móvil</td><td>Activar el servidor web en la app. No hace falta internet: va del móvil al aparato.</td></tr>
+</table>
+<p>LibreLinkUp y Dexcom Share no son oficiales para esto y solo dejan leer: sus dueños pueden cambiarlos. Tus contraseñas solo se mandan al servicio que elijas, nunca a mí. Más en <a href="privacidad/">privacidad</a>.</p>
+
+<h2 id="karoo">En el Hammerhead Karoo</h2>
+<img src="img/karoo_heroes.jpg" alt="Campo principal de Glucose Dash en el Karoo con potencia, velocidad, pulso y glucosa como número grande" loading="lazy">
+<p class="pie">El campo principal: toca arriba para cambiar el número grande.</p>
+
+<h3>Instalarla</h3>
+<ol>
+  <li>Descarga la app (enlace próximamente; mientras, pídemela por Instagram).</li>
+  <li>Instálala en el Karoo desde la app Hammerhead Companion del móvil, con <i>Sideload</i>.</li>
+  <li>Abre <b>Glucose Dash</b> en el Karoo. En <b>Glucosa</b> elige tu fuente y rellena la cuenta: en «Ahora» verás tu última lectura si todo va bien. En <b>Comidas</b> pon tus alimentos.</li>
+  <li>Edita tu perfil de bici y añade los campos de Glucose Dash a sus páginas. Yo lo llevo así:
+    <ul>
+      <li>Página 1: el campo principal a pantalla completa.</li>
+      <li>Páginas 2 y 3: comidas 1-6 y comidas 7-12.</li>
+      <li>Página 4: el historial de comidas.</li>
+    </ul>
+  </li>
+</ol>
+<img src="img/karoo_panels.jpg" alt="Los cinco paneles del Karoo: glucosa, esfuerzo, tiempo, análisis y salida" loading="lazy">
+<p class="pie">Los paneles de abajo se pasan con las flechas.</p>
+<img style="max-width:460px" src="img/karoo_comida.jpg" alt="Páginas de comida y el historial en el Karoo" loading="lazy">
+<p class="pie">Las dos páginas de comida y el historial.</p>
+<p>Si el Karoo pierde cobertura, la glucosa y las comidas se ponen al día solas al volver. Con la app del móvil (abajo), la glucosa también le llega por Bluetooth, sin internet.</p>
+
+<h2 id="garmin">En un Garmin Edge</h2>
+<p>En Garmin son <b>dos campos de datos</b> de la tienda Connect IQ: <b>Glucose Dash</b> (el campo principal) y <b>Glucose Dash Comida</b> (comidas e historial). Funcionan en los Edge con pantalla táctil: <b>1040, 1050, 1060, 840, 850 y Explore 2</b>. El 540 y el 550 no, porque se manejan con botones y un campo de datos de Garmin no los recibe.</p>
+<img src="img/garmin_dash.jpg" alt="Campo Glucose Dash en un Garmin Edge con el número grande y los cinco paneles" loading="lazy">
+<p class="pie">Glucose Dash en un Edge 1040: el número grande y los cinco paneles.</p>
+
+<h3>Instalarla</h3>
+<ol>
+  <li>En el móvil, abre <b>Connect IQ</b> (o la tienda dentro de Garmin Connect), busca «Glucose Dash» e instala los dos campos.</li>
+  <li>En la tienda, entra en <b>Ajustes</b> de cada campo y elige tu fuente de glucosa y tu cuenta. En «Glucose Dash Comida» pon también tus alimentos.</li>
+  <li>En el Edge, edita tu perfil de bici: pon <b>Glucose Dash</b> en una página con un solo campo y <b>Glucose Dash Comida</b> en otra. El mapa y ClimbPro siguen en sus páginas de siempre.</li>
+  <li>Lleva el móvil con Garmin Connect encima: es por donde el Edge lee la glucosa.</li>
+</ol>
+<img src="img/garmin_comida.jpg" alt="Campo Glucose Dash Comida en un Garmin Edge: comidas e historial" loading="lazy">
+<p class="pie">Glucose Dash Comida: toca la pestaña de arriba a la derecha para pasar de página.</p>
+<p>Los datos de glucosa y comidas también quedan en el archivo de la salida (FIT), así que los ves luego en intervals.icu.</p>
+
+<h2 id="comidas">Cómo se apuntan las comidas</h2>
+<ul>
+  <li>Un toque en el botón suma esos gramos a la salida. <b>Deshacer</b> quita el último.</li>
+  <li>Durante 1,5 s después de cambiar de página no hace caso a los toques, para no apuntar nada sin querer.</li>
+  <li>En el historial, toca dos veces una fila para borrar una toma equivocada.</li>
+  <li>Cada toma se guarda en el archivo de la salida y, si usas Nightscout, también allí.</li>
+  <li><b>Si no usas Nightscout</b> (por ejemplo, con LibreLinkUp, que no deja escribir nada), tus comidas llegan a la app Glucose Dash del móvil y quedan junto a cada salida.</li>
+</ul>
+
+<h2 id="movil">App del móvil (Android)</h2>
+<p>Es opcional. Recoge cada salida del Karoo (por la WiFi de casa) o del Garmin (por Garmin Connect) y la guarda solo en tu móvil, sin cuentas ni servidores:</p>
+<ul>
+  <li>Cifras de la salida, glucosa por km con las comidas y el mapa coloreado por glucosa.</li>
+  <li>Qué te hizo cada alimento y «Lo que como en bici» con todas tus salidas juntas.</li>
+  <li>Una imagen para compartir que oculta el principio y el final de la ruta.</li>
+</ul>
+
+<h2 id="dudas">Dudas</h2>
+<h3>No me sale la glucosa</h3>
+<p>Mira primero que tu fuente funciona en el móvil (que tu Nightscout, LibreLinkUp o Dexcom tengan lecturas recientes). En el Garmin, que el móvil esté cerca con Garmin Connect abierto en segundo plano. Si pasan 10 minutos sin lecturas, la app te avisa.</p>
+<h3>¿Gasta mucha batería?</h3>
+<p>Pide una lectura por minuto, como cualquier campo de datos con internet.</p>
+<h3>¿Cuánto cuesta?</h3>
+<p>Nada. Está en fase beta: si algo falla, cuéntamelo y lo arreglo.</p>
+
+<footer>
+<p>Hecha por Pablo Muelas, @pablomuelascc: ciclismo siendo diabético tipo 1.</p>
+<p>La app del Karoo está basada en <a href="https://github.com/mschache/pangu-dash">Pangu Dash</a>, de código abierto (licencia Apache 2.0). Glucose Dash no es una app oficial de Pangu Dash.</p>
+<ul>
+  <li><a href="https://www.instagram.com/pablomuelascc/">Instagram</a></li>
+  <li><a href="https://www.youtube.com/@pablomuelascc">YouTube</a></li>
+  <li><a href="https://www.tiktok.com/@pablomuelascc">TikTok</a></li>
+  <li><a href="https://www.strava.com/athletes/92446924">Strava</a></li>
+  <li><a href="privacidad/">Privacidad de la app</a></li>
+  <li><a href="/">pablomuelas.cc</a></li>
+</ul>
+</footer>
+</main>
+</body>
+</html>
