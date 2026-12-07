@@ -4,175 +4,1161 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glucose Dash: tu glucosa en el Karoo y en el Garmin | @pablomuelascc</title>
-<meta name="description" content="Cómo funciona Glucose Dash, la app de @pablomuelascc para ver tu glucosa y apuntar lo que comes en un Hammerhead Karoo o un Garmin Edge.">
+<meta name="description" content="Glucose Dash, la app de @pablomuelascc: tu glucosa, potencia, pulso y velocidad a todo color en un Hammerhead Karoo o un Garmin Edge, y un toque para apuntar lo que comes.">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:#111}
-main{max-width:760px;margin:0 auto;padding:28px 16px 56px}
-h1{font-size:2rem;margin:0 0 6px}
-.sub{color:#545d68;margin:0 0 20px;font-size:1.05rem}
-h2{font-size:1.35rem;margin:40px 0 8px;padding-top:8px;border-top:2px solid #d3d8de}
-h3{font-size:1.05rem;margin:22px 0 4px}
-ul,ol{padding-left:22px;margin:6px 0}
-li{margin:5px 0}
-a{color:#0a58ca}
-img{display:block;width:100%;height:auto;border-radius:6px;margin:12px 0 4px;background:#000}
-.capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
-.capturas img{margin:0;border:1px solid #d3d8de;background:#f6f9fc}
-@media (max-width:560px){.capturas{grid-template-columns:repeat(2,1fr)}}
-.pie{font-size:.85rem;color:#545d68;margin:0 0 14px}
-.aviso{background:#fff4d6;border-left:4px solid #e0a800;padding:10px 14px;border-radius:4px;margin:16px 0}
-.beta{display:inline-block;background:#c8e928;color:#00082e;font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
-.indice{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.indice a{display:block;padding:6px 12px;border:1.5px solid #00082e;border-radius:4px;text-decoration:none;color:#00082e;font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #d3d8de;vertical-align:top}
-th{font-size:.85rem;text-transform:uppercase;color:#545d68}
-footer{margin-top:44px;font-size:.92rem;color:#545d68}
-footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
-</style>
-<!-- auto:tema -->
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<style id="tema-sport">/* Hallmark · theme: sport · privacidad */
+/* Tema Sport de pablomuelas.cc, siempre en claro. Una columna; franjas azul tinta para lo que pasa en el aparato, claro para leer. */
+:root{
+  --tinta:#00082e;      /* azul tinta: fondos de las franjas oscuras y texto */
+  --tinta2:#0d1a44;     /* paneles dentro de las franjas */
+  --lima:#c8e928;       /* acento */
+  --lima-txt:#678802;   /* acento legible sobre claro */
+  --fondo:#f6f9fc;
+  --blanco:#ffffff;
+  --gris:#545d68;
+  --linea:#d3d8de;
+  --suave:#9fb0c8;      /* texto secundario sobre tinta */
+  --ok:#00c46a; --alto:#ffd400; --bajo:#ff5a3c; --naranja:#ff8a3d; --azul:#4aa3ff;
+  --f-tit:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-txt:"Albert Sans",system-ui,-apple-system,sans-serif;
+  --f-dat:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
 html,body{overflow-x:clip}
-.who{position:relative;z-index:2}   /* el «← @pablomuelascc» por encima del título grande, que lo tapaba */
-::selection{background:#c8e928;color:#00082e}
-html{scrollbar-color:#273e5c #ebeff2}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 var(--f-txt)}
+::selection{background:var(--lima);color:var(--tinta)}
+a{color:var(--tinta);text-decoration-color:var(--lima-txt);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lima-txt);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-tit);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,6vw,3rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.envol{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ceja{font:600 .78rem/1 var(--f-dat);letter-spacing:.08em;text-transform:uppercase;color:var(--lima-txt)}
+.oscuro .ceja{color:var(--lima)}
+.entra{color:var(--gris);max-width:62ch;font-size:1.08rem}
+.oscuro .entra{color:var(--suave)}
+section{padding-block:72px}
+.cab{display:grid;gap:12px;margin-bottom:32px}
 
-body{background:#f6f9fc;color:#00082e;font-family:"Albert Sans", system-ui, -apple-system, sans-serif}
-h1,h2,h3{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
-a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}
-a:focus-visible{outline:2px solid #678802;outline-offset:2px}
+/* barra de arriba */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--tinta)}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--tinta);color:#fff;border-bottom:1px solid #1c2b57}
+.barra .envol{display:flex;align-items:center;gap:20px;min-height:58px}
+.marca{font:800 1.35rem/1 var(--f-tit);text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
+.marca b{color:var(--lima)}
+.barra nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
+.barra nav a{color:#dfe6f1;text-decoration:none}
+.barra nav a:hover{color:var(--lima)}
+.boton{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--tinta);font:700 .95rem/1 var(--f-txt);padding:12px 18px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.boton:hover{background:#d8f545}
+.boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.barra .boton{padding:9px 14px;font-size:.88rem}
+@media (max-width:860px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+
+/* portada */
+.oscuro{background:var(--tinta);color:#fff}
+.portada{padding-block:56px 72px}
+.portada .envol{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.portada h1{font-size:clamp(3rem,9vw,5.6rem);margin:14px 0 18px}
+.portada h1 em{font-style:normal;color:var(--lima)}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.precio{font:500 .88rem/1.4 var(--f-dat);color:var(--suave)}
+.precio b{color:#fff}
+.quien{font-size:.95rem;color:var(--suave);margin-top:22px;max-width:52ch}
+.quien a{color:#fff}
+@media (max-width:860px){.portada .envol{grid-template-columns:1fr;gap:36px}}
+
+/* el Karoo dibujado en código: todo en cqw (1cqw = 1% del ancho de la pantalla) */
+.demo{display:grid;justify-items:center;gap:14px;min-width:0}
+.karoo{position:relative;width:min(100%,380px);background:#1d1f24;border-radius:30px;padding:16px 14px 30px;box-shadow:0 0 0 2px #33363d,0 30px 60px -20px rgba(0,0,0,.6)}
+.karoo::after{content:"";position:absolute;left:50%;bottom:11px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#33363d}
+.scr{container-type:inline-size;position:relative;aspect-ratio:478/700;max-width:100%;background:#000;color:#fff;border-radius:6px;overflow:hidden;font-family:var(--f-tit);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--zc:#00c46a}
+.scr button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.scr .vista[hidden]{display:none}
+.scr .vista{position:absolute;inset:0}
+.top{position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
+.st{position:absolute;right:3cqw;top:1.8cqw;font:600 3.6cqw/1 var(--f-tit);color:#e6e9ee;display:flex;gap:3cqw}
+.chips{position:absolute;left:2.4cqw;top:7.5cqw;display:flex;gap:1.3cqw}
+.chip{font:700 3.7cqw/1 var(--f-tit)!important;padding:1.7cqw 2.4cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
+.chip.on{background:var(--zc)!important;color:#000!important}
+.cap{position:absolute;right:3cqw;top:7cqw;text-align:right;line-height:1}
+.cap small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.cap b{font:800 7.4cqw/1 var(--f-tit)}
+.big{position:absolute;left:3cqw;right:20cqw;top:16.5cqw;height:30cqw;display:flex;align-items:flex-end;gap:1.4cqw;text-align:left}
+.big b{font:800 33cqw/.8 var(--f-tit);color:var(--zc);letter-spacing:-.02em;transition:color .5s}
+.big small{font:600 6.4cqw/1 var(--f-tit);color:#cfd3da;margin-bottom:1cqw}
+.ztag{position:absolute;right:4cqw;top:17cqw;background:var(--zc);color:#000;font:800 5.6cqw/1 var(--f-tit);padding:1.2cqw 2.6cqw;border-radius:1.6cqw}
+.ladder{position:absolute;right:5cqw;top:26.5cqw;width:11cqw;display:grid;gap:.9cqw}
+.ladder i{display:block;height:1.9cqw;border-radius:1cqw;background:#3a3d44}
+.flecha{position:absolute;right:5cqw;top:22cqw;width:14cqw;height:14cqw;color:var(--zc);transition:transform .6s}
+.tiles{position:absolute;left:2cqw;right:2cqw;top:47cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
+.tile{background:#1a1b1f;border-radius:2cqw;padding:1.8cqw 2.4cqw;height:17cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden}
+.tile small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.tile b{font:800 9.6cqw/1.1 var(--f-tit)}
+.tile em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.banda{position:absolute;left:0;right:0;top:66cqw;height:9cqw;display:flex;align-items:center;justify-content:space-between;padding:0 2cqw}
+.banda button{width:12cqw;height:9cqw;font:600 7cqw/1 var(--f-tit)!important;color:#cfd3da!important}
+.banda div{text-align:center;line-height:1}
+.banda div b{font:800 5cqw/1 var(--f-tit)}
+.banda div small{display:block;font:500 2.6cqw/1.3 var(--f-tit);color:#9aa2ad}
+.pan{position:absolute;left:2cqw;right:2cqw;top:76cqw;bottom:2cqw}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:100%}
+.pt{background:#16171b;border-radius:2cqw;padding:2cqw 2.6cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden;position:relative}
+.pt small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.pt b{font:800 10cqw/1.15 var(--f-tit)}
+.pt em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.barrita{height:1.4cqw;border-radius:1cqw;background:#33363d;margin-top:1.4cqw;overflow:hidden}
+.barrita i{display:block;height:100%;background:var(--tc)}
+.fila4{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;line-height:1}
+.fila4 small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fila4 b{font:800 8cqw/1.15 var(--f-tit)}
+.caja{background:#16171b;border-radius:2cqw;margin-top:1.6cqw;padding:1.6cqw}
+.caja svg{display:block;width:100%;height:auto}
+.zonas{display:grid;gap:.8cqw;margin-top:1.4cqw}
+.zonas div{display:grid;grid-template-columns:5cqw 1fr 7cqw;align-items:center;gap:1cqw;font:600 2.6cqw/1 var(--f-tit);color:#cfd3da}
+.zonas i{display:block;height:1.8cqw;border-radius:1cqw}
+.zonas span:last-child{text-align:right}
+/* comidas */
+.fcab{position:absolute;left:0;right:0;top:0;height:16cqw;background:color-mix(in srgb,var(--zc) 20%,#000);display:flex;align-items:center;justify-content:space-between;padding:0 3cqw}
+.fcab .gl{display:flex;align-items:baseline;gap:1.2cqw}
+.fcab .gl b{font:800 12cqw/1 var(--f-tit);color:var(--zc)}
+.fcab .gl small{font:600 3.6cqw/1 var(--f-tit);color:#cfd3da}
+.fcab .gl svg{width:8cqw;height:8cqw;color:var(--zc);align-self:center;transition:transform .6s}
+.fcab .hc{text-align:right;line-height:1}
+.fcab .hc small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fcab .hc b{font:800 9cqw/1.05 var(--f-tit)}
+.fcab .hc b em{font-size:4cqw;font-style:normal}
+.fcab .hc span{display:block;font:500 2.6cqw/1 var(--f-tit);color:#9aa2ad}
+.botonera{position:absolute;left:2cqw;right:2cqw;top:18cqw;bottom:11cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.8cqw}
+.comida{position:relative;background:#1a1b1f!important;border-radius:2.2cqw;border-left:1cqw solid var(--c)!important;text-align:left;padding:2.2cqw 2.6cqw!important;overflow:hidden;transition:transform .08s}
+.comida:active{transform:scale(.97)}
+.comida .nom{font:800 5cqw/1 var(--f-tit);text-transform:uppercase}
+.comida .rac{position:absolute;right:2.6cqw;top:2.6cqw;font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.comida .gr{position:absolute;left:2.6cqw;bottom:2.2cqw;font:800 13cqw/1 var(--f-tit);color:var(--c)}
+.comida .gr em{font-size:4cqw;font-style:normal;color:#9aa2ad;margin-left:.6cqw}
+.comida .x{position:absolute;right:2.4cqw;bottom:2.4cqw;background:var(--c);color:#000;font:800 3.8cqw/1 var(--f-tit);padding:1cqw 2cqw;border-radius:3cqw}
+.comida.flash::after{content:"";position:absolute;inset:0;background:var(--c);opacity:.35;animation:fl .5s forwards}
+@keyframes fl{to{opacity:0}}
+.deshacer{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;height:7.5cqw;border-radius:1.8cqw;background:#3a3d44!important;font:700 3.6cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.deshacer:disabled{opacity:.4;cursor:default}
+/* historial */
+.htit{position:absolute;left:3cqw;right:3cqw;top:18.5cqw;display:flex;justify-content:space-between;font:700 3.6cqw/1 var(--f-tit);text-transform:uppercase}
+.htit span{color:#9aa2ad;font-weight:500}
+.hlista{position:absolute;left:2cqw;right:2cqw;top:25cqw;bottom:2cqw;display:grid;grid-auto-rows:23cqw;gap:1.8cqw;align-content:start;overflow:hidden}
+.hfila{position:relative;background:#1a1b1f;border-radius:2.2cqw;border-left:1cqw solid var(--c);padding:0 3cqw;display:flex;align-items:center;gap:2cqw}
+.hfila .q{flex:1;min-width:0;line-height:1.2}
+.hfila .q b{display:block;font:700 5cqw/1.1 var(--f-tit)}
+.hfila .q small{font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.hfila .g{font:800 12cqw/1 var(--f-tit);color:var(--c)}
+.hfila .g em{font-size:4cqw;font-style:normal;color:#9aa2ad}
+.hfila .del{border:.4cqw solid #8a2a2a!important;background:#2a0f0f!important;color:#ff6b6b!important;font:700 3.6cqw/1 var(--f-tit)!important;padding:3.4cqw 2.6cqw!important;border-radius:1.8cqw;text-transform:uppercase}
+.hfila.borrar{background:#3a0f12;border:.4cqw solid #ff6b6b}
+.hfila.borrar .q b{color:#ff6b6b}
+.hvacio{position:absolute;left:4cqw;right:4cqw;top:40cqw;text-align:center;font:600 4.4cqw/1.3 var(--f-tit);color:#9aa2ad}
+/* aviso dentro de la pantalla */
+.alerta{position:absolute;left:3cqw;right:3cqw;top:14cqw;z-index:5;background:var(--ac);color:#000;border-radius:3cqw;padding:4cqw;text-align:left;box-shadow:0 2cqw 6cqw rgba(0,0,0,.6);animation:entra .25s ease-out}
+.alerta[hidden]{display:none}
+.alerta b{display:block;font:800 8.4cqw/1 var(--f-tit);text-transform:uppercase}
+.alerta span{display:block;font:600 4.2cqw/1.25 var(--f-tit);margin-top:1.6cqw}
+.alerta small{display:block;font:500 3cqw/1 var(--f-tit);margin-top:2.4cqw;opacity:.7}
+@keyframes entra{from{transform:translateY(-4cqw);opacity:0}}
+.punto{position:absolute;z-index:4;width:7cqw;height:7cqw;border-radius:50%;background:var(--lima);color:var(--tinta);font:800 4.4cqw/7cqw var(--f-tit);text-align:center;box-shadow:0 0 0 1cqw rgba(200,233,40,.3);pointer-events:none;animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 2.6cqw rgba(200,233,40,0)}}
+.p1{left:40cqw;top:28cqw}.p2{right:14cqw;top:67cqw}.p3{left:40cqw;top:40cqw}
+.yatocado .punto{display:none}
+.estado{font:500 .82rem/1.35 var(--f-dat);color:var(--suave);text-align:center;max-width:36ch;min-height:2.7em}
+.estado b{color:var(--lima)}
+.pestanas{display:flex;gap:6px;background:#0d1a44;padding:4px;border-radius:8px;flex-wrap:wrap;justify-content:center}
+.pestanas button{border:0;background:transparent;color:#dfe6f1;font:600 .85rem/1 var(--f-txt);padding:9px 12px;border-radius:6px;cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--lima);color:var(--tinta)}
+.prueba{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.prueba span{font:600 .72rem/1 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);width:100%;text-align:center}
+.prueba button{border:1.5px solid #34467a;background:transparent;color:#fff;font:600 .82rem/1 var(--f-txt);padding:8px 11px;border-radius:999px;cursor:pointer}
+.prueba button:hover{border-color:var(--lima);color:var(--lima)}
+.prueba label{font:500 .8rem var(--f-txt);color:var(--suave);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* el móvil dibujado en código (1cqw = 1% del ancho de la pantalla) */
+.movil-dos{display:grid;grid-template-columns:1fr minmax(0,340px);gap:48px;align-items:start}
+.movil-txt{display:grid;gap:14px;min-width:0}
+.m-lista{display:grid;gap:10px;margin-top:10px}
+.m-lista button{font:inherit;text-align:left;background:var(--blanco);border:1px solid var(--linea);border-left:5px solid var(--linea);border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--tinta);display:grid;gap:4px}
+.m-lista button b{font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.m-lista button span{color:var(--gris);font-size:.94rem}
+.m-lista button:hover{border-color:var(--tinta)}
+.m-lista button[aria-selected="true"]{border-color:var(--tinta);border-left-color:var(--lima);box-shadow:0 6px 18px -10px rgba(0,8,46,.35)}
+.movil-demo{display:grid;justify-items:center;gap:12px;position:sticky;top:80px}
+.m-estado{color:var(--gris)!important}
+.m-estado b{color:var(--lima-txt)!important}
+@media (max-width:860px){.movil-dos{grid-template-columns:1fr;gap:32px}.movil-demo{position:static}}
+.tel{width:min(100%,320px);background:#111;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #2a2d33,0 30px 60px -24px rgba(0,8,46,.55)}
+.msc{container-type:inline-size;position:relative;aspect-ratio:9/18.5;border-radius:30px;overflow:hidden;background:#f6f9fc;color:#00082e;font-family:var(--f-txt)}
+.msc button{font:inherit;color:inherit;cursor:pointer}
+.m-bar{position:absolute;left:0;right:0;top:0;height:8cqw;display:flex;justify-content:space-between;align-items:center;padding:0 7cqw;font:600 3.4cqw/1 var(--f-txt);color:#3b4250;z-index:2;background:#f6f9fc}
+.m-cuerpo{position:absolute;left:0;right:0;top:8cqw;bottom:15cqw;overflow-y:auto;overscroll-behavior:contain;padding:3cqw 5cqw 6cqw;scrollbar-width:none}
+.m-cuerpo::-webkit-scrollbar{display:none}
+.m-nav{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:#fff;border-top:1px solid #d3d8de;display:grid;grid-template-columns:repeat(4,1fr)}
+.m-nav button{border:0;background:none;font:600 3cqw/1.2 var(--f-txt)!important;color:#7a8494!important;display:grid;place-items:center;align-content:center;gap:.6cqw}
+.m-nav button i{font-style:normal;font-size:5cqw;line-height:1}
+.m-nav button.on{color:#00082e!important}
+.m-nav button.on i{background:#c8e928;border-radius:4cqw;padding:.4cqw 3.6cqw}
+.m-back{font:500 3.4cqw/1 var(--f-dat);color:#545d68;border:0;background:none;padding:0}
+.m-h{font:800 10cqw/1 var(--f-tit);text-transform:uppercase;margin:3cqw 0 1.6cqw}
+.m-h2{font:800 7cqw/1.02 var(--f-tit);text-transform:uppercase;margin:6cqw 0 2cqw}
+.m-sub{font-size:3.5cqw;color:#545d68;margin:0 0 3cqw;line-height:1.35}
+.m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.m-tile{background:#fff;border:1px solid #d3d8de;padding:2.2cqw 2.4cqw}
+.m-tile small{display:block;font-size:2.9cqw;color:#545d68}
+.m-tile b{font:800 6cqw/1.15 var(--f-tit)}
+.m-panel{background:#00082e;color:#fff;margin-top:4cqw;padding:3cqw 2.6cqw 2cqw;border-top:1cqw solid #c8e928}
+.m-panel .t{display:flex;justify-content:space-between;font:800 3.8cqw/1 var(--f-tit);text-transform:uppercase}
+.m-panel .t span{font:400 2.8cqw var(--f-dat);color:#9fb0c8;text-transform:none}
+.m-panel svg{display:block;width:100%;height:auto;margin-top:2cqw}
+.m-panel .bola{cursor:pointer}
+.m-hint{font:500 3cqw/1.3 var(--f-dat);color:#678802;margin:2.4cqw 0 0}
+.m-toma{background:#fff;border:1px solid #d3d8de;margin-top:3cqw;padding:3.4cqw;animation:mEntra .25s ease-out}
+@keyframes mEntra{from{opacity:0;transform:translateY(2cqw)}}
+.m-toma .cab2{display:flex;align-items:center;gap:2cqw;font:800 5.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-toma .cab2 em{font-style:normal;background:#c8e928;width:6cqw;height:6cqw;border-radius:50%;display:grid;place-items:center;font-size:3.6cqw}
+.m-toma .cab2 span{margin-left:auto;font:600 3.6cqw var(--f-tit)}
+.m-toma .cu{font:400 3cqw var(--f-dat);color:#545d68;margin:1.6cqw 0 2.4cqw}
+.m-cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.m-cajas div{background:#eef1f5;padding:1.8cqw}
+.m-cajas div.ya{background:#c8e928}
+.m-cajas small{display:block;font-size:2.6cqw;color:#545d68}
+.m-cajas b{font:800 5cqw/1.2 var(--f-tit)}
+.m-toma p{font-size:3.3cqw;line-height:1.4;margin:2.6cqw 0 0;color:#2a3140}
+.m-boton{display:block;width:100%;margin-top:4cqw;background:#c8e928!important;border:0;padding:3.4cqw!important;font:800 4.2cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.m-boton.sec{background:#fff!important;border:1.5px solid #00082e}
+.m-mapa{background:#1f2328;margin-top:3cqw;position:relative}
+.m-mapa svg{display:block;width:100%;height:auto}
+.m-mapa .cred{position:absolute;right:2cqw;bottom:1.4cqw;font:400 2.2cqw var(--f-dat);color:#8a919c}
+.m-leyenda{display:flex;flex-wrap:wrap;gap:1.4cqw 3cqw;font-size:2.9cqw;color:#545d68;margin-top:2.4cqw}
+.m-leyenda i{display:inline-block;width:3cqw;height:1.4cqw;border-radius:1cqw;margin-right:1cqw;vertical-align:middle}
+.m-fila{border-bottom:1px solid #1d2b57;padding:2.6cqw 0;cursor:pointer;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:#fff!important}
+.m-fila:last-child{border-bottom:0}
+.m-fila .a{display:flex;justify-content:space-between;align-items:baseline}
+.m-fila .a b{font:800 4.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-fila .a span{font:400 2.6cqw var(--f-dat);color:#9fb0c8}
+.m-fila .fr{display:block;font-size:2.9cqw;color:#c8e928;margin-top:.8cqw}
+.m-fila .barra{position:relative;height:5cqw;margin-top:1.6cqw}
+.m-fila .barra .eje{position:absolute;left:38%;top:0;bottom:0;width:1px;background:#4b5a82}
+.m-fila .barra .val{position:absolute;top:1cqw;height:3cqw;border-radius:1cqw}
+.m-fila .barra .num{position:absolute;top:0;font:800 4cqw/5cqw var(--f-tit)}
+.m-fila .abre{display:none;margin-top:2cqw}
+.m-fila.on .abre{display:block;animation:mEntra .25s ease-out}
+.m-fila .abre svg{display:block;width:100%;height:auto}
+.m-fila .abre p{font-size:2.9cqw;color:#c9d1dc;margin:1.4cqw 0 0}
+.m-buscar{width:100%;font:400 3.6cqw var(--f-txt);padding:3cqw;border:1px solid #9aa4b2;background:#fff;color:#00082e;margin-top:4cqw}
+.m-orden{display:flex;gap:1.6cqw;margin-top:2.4cqw;overflow-x:auto;scrollbar-width:none}
+.m-orden button{flex:none;border:1px solid #9aa4b2;background:#fff;font:600 3.1cqw/1 var(--f-txt)!important;padding:2.4cqw 3cqw!important}
+.m-orden button.on{background:#c8e928;border-color:#678802}
+.m-sal{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d3d8de;background:none;padding:3cqw 0}
+.m-sal .a{display:flex;justify-content:space-between;align-items:center}
+.m-sal .a b{font:800 5.4cqw/1 var(--f-tit);text-transform:uppercase}
+.m-sal .a span{font:700 2.8cqw/1 var(--f-txt);padding:1.2cqw 1.8cqw}
+.m-sal small{display:block;font:400 2.9cqw var(--f-dat);color:#545d68;margin-top:1.2cqw}
+.m-vacio{font-size:3.4cqw;color:#545d68;margin-top:4cqw}
+.m-share{position:absolute;inset:0;z-index:5;background:rgba(0,8,46,.86);display:grid;place-items:center;padding:6cqw;animation:mEntra .2s}
+.m-share[hidden]{display:none}
+.m-card{width:100%;background:#00082e;color:#fff;border:1.4cqw solid #c8e928;padding:5cqw 4cqw}
+.m-card .p{display:inline-block;background:#c8e928;color:#00082e;font:800 3.2cqw/1 var(--f-tit);padding:1.2cqw 2cqw}
+.m-card h4{font:800 8cqw/1 var(--f-tit);text-transform:uppercase;margin:2.4cqw 0 3cqw}
+.m-card .cif{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.m-card .cif small{display:block;font-size:2.6cqw;color:#9fb0c8}
+.m-card .cif b{font:800 5.4cqw/1.1 var(--f-tit)}
+.m-card svg{display:block;width:100%;height:auto;margin-top:3cqw}
+.m-card .fir{font:600 3cqw var(--f-dat);color:#c8e928;margin-top:2.6cqw;text-align:right}
+.m-cerrar{margin-top:4cqw;background:#fff!important;border:0;padding:2.6cqw 6cqw!important;font:700 3.6cqw/1 var(--f-txt)!important}
+.m-share .nota2{color:#c9d1dc;font-size:2.9cqw;margin-top:2cqw;text-align:center}
+
+/* lo que dice «esto se puede tocar» */
+.prueba-ya{display:inline-flex;align-items:center;gap:8px;margin:0;background:var(--lima);color:var(--tinta);font:800 1.05rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.02em;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(200,233,40,.8);animation:llama 1.6s ease-in-out infinite}
+.prueba-ya svg{width:20px;height:20px;transform:rotate(-12deg)}
+.prueba-ya.usado{animation:none;background:transparent;color:var(--lima);box-shadow:inset 0 0 0 1.5px var(--lima)}
+#movil .prueba-ya.usado{color:var(--lima-txt);box-shadow:inset 0 0 0 1.5px var(--lima-txt)}
+@keyframes llama{50%{transform:translateY(-4px)}}
+.dedo{position:absolute;left:50%;top:40%;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;background:rgba(255,255,255,.3);border:.8cqw solid rgba(255,255,255,.95);pointer-events:none;z-index:6;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s}
+.msc .dedo{background:rgba(0,8,46,.16);border-color:rgba(0,8,46,.8)}
+.dedo.ver{opacity:1}
+.dedo.pulsa{animation:pulsa .5s ease-out}
+@keyframes pulsa{0%{transform:scale(1)}35%{transform:scale(.72);box-shadow:0 0 0 0 rgba(200,233,40,.9)}100%{transform:scale(1);box-shadow:0 0 0 9cqw rgba(200,233,40,0)}}
+.karoo.toca,.tel.toca{animation:aro 2.4s ease-in-out infinite}
+@keyframes aro{50%{box-shadow:0 0 0 2px #33363d,0 0 0 9px rgba(200,233,40,.45),0 30px 60px -20px rgba(0,0,0,.6)}}
+/* manual en tres toques */
+.toques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.toque{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
+.toque .n{width:34px;height:34px;border-radius:50%;background:var(--lima);font:800 1.15rem/34px var(--f-tit);text-align:center}
+.toque p{color:var(--gris)}
+@media (max-width:760px){.toques{grid-template-columns:1fr}}
+
+/* el número grande */
+.colores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.color{display:grid;gap:10px}
+.color img{border-radius:8px}
+.color h3{font-size:1.2rem}
+.color p{color:var(--gris);font-size:.95rem}
+@media (max-width:640px){.colores{grid-template-columns:1fr}}
+
+/* carruseles */
+.carrusel{position:relative}
+.pista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;min-width:0}
+.pista::-webkit-scrollbar{display:none}
+.ficha{scroll-snap-align:start;flex:0 0 auto;display:grid;gap:12px;align-content:start}
+.ficha img{border-radius:8px}
+.ficha h3{font-size:1.25rem}
+.ficha p{color:var(--gris);font-size:.95rem;max-width:36ch}
+.oscuro .ficha p{color:var(--suave)}
+.ficha.panel{width:min(78vw,340px)}
+.ficha.garmin{width:min(60vw,230px)}
+.ficha.movil{width:min(62vw,250px)}
+.ficha.movil img{border:1px solid var(--linea)}
+.mandos{display:flex;align-items:center;gap:10px;margin-top:18px}
+.mandos button{width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+.mandos button:hover{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+.mandos span{font:500 .82rem var(--f-dat);color:var(--gris);margin-left:6px}
+.oscuro .mandos span{color:var(--suave)}
+
+/* avisos */
+.avisos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aviso-k{font:inherit;text-align:left;cursor:pointer;border-top:0;border-right:0;border-bottom:0;background:#111317;color:#fff;border-radius:8px;padding:14px 16px 14px 18px;border-left:6px solid var(--c);display:grid;gap:4px}
+.aviso-k:hover{background:#1b1e24}
+.aviso-k b{font:800 1.45rem/1 var(--f-tit);text-transform:uppercase;color:var(--c)}
+.aviso-k span{font-size:.9rem;color:#c9d1dc}
+@media (max-width:860px){.avisos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.avisos{grid-template-columns:1fr}}
+
+/* comidas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dos img{border-radius:10px}
+.lista{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.lista li{padding-left:22px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:2px;background:var(--lima)}
+@media (max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* comparación */
+.tabla{overflow-x:auto;background:var(--blanco);border:1px solid var(--linea);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font:600 .76rem/1.2 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+thead th.gd{color:var(--tinta)}
+td.si{font-weight:700}
+td.si::before{content:"✓ ";color:var(--lima-txt)}
+td.no{color:var(--gris)}
+td.gd,th.gd{background:#f2fbd2}
+
+/* fuentes */
+.fuentes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fuente{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.fuente h3{font-size:1.2rem}
+.fuente p{font-size:.92rem;color:var(--gris)}
+.fuente .tag{font:600 .7rem/1 var(--f-dat);text-transform:uppercase;letter-spacing:.06em;color:var(--lima-txt)}
+@media (max-width:900px){.fuentes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fuentes{grid-template-columns:1fr}}
+.nota{font-size:.9rem;color:var(--gris);margin-top:16px;max-width:75ch}
+
+/* instalar */
+.instalar{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:24px;min-width:0}
+.paso ol{padding-left:22px;margin:14px 0 0;display:grid;gap:10px}
+.paso ul{padding-left:20px;margin:8px 0 0}
+.paso .compat{font-size:.92rem;color:var(--gris);margin-top:8px}
+@media (max-width:820px){.instalar{grid-template-columns:1fr}}
+.sanitario{background:#fff4d6;border-left:5px solid #e0a800;padding:14px 18px;border-radius:6px;margin-top:26px;max-width:80ch}
+
+/* dudas */
+.dudas{display:grid;gap:10px;max-width:780px}
+details{background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+summary::after{content:"+";float:right;font:700 1.2rem/1 var(--f-dat);color:var(--lima-txt)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px;color:var(--gris)}
+
+/* cierre */
+.cierre{text-align:left}
+.cierre .envol{display:grid;gap:18px}
+.cierre h2{font-size:clamp(2.4rem,8vw,4.2rem)}
+footer{padding-block:36px 48px;font-size:.92rem;color:var(--gris)}
+footer .envol{display:grid;gap:10px}
+footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.beta{display:inline-block;background:var(--lima);color:var(--tinta);font:700 .72rem/1 var(--f-dat);padding:4px 7px;border-radius:4px;vertical-align:middle;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){section{padding-block:52px}}
 </style>
-<!-- /auto:tema -->
 </head>
 <body>
-<main>
-<p class="who"><a href="/">← @pablomuelascc</a></p>
-<h1>Glucose Dash <span class="beta">BETA</span></h1>
-<p class="sub">Tu glucosa, potencia, pulso y velocidad a todo color en el ciclocomputador, y un toque para apuntar lo que comes. Para Hammerhead Karoo y Garmin Edge.</p>
+<header class="barra">
+  <div class="envol">
+    <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
+    <nav aria-label="Secciones">
+      <a href="#como">Cómo se usa</a>
+      <a href="#paneles">Paneles</a>
+      <a href="#comidas">Comidas</a>
+      <a href="#movil">App del móvil</a>
+      <a href="#instalar">Instalar</a>
+    </nav>
+    <a class="boton" href="#instalar">Pruébala gratis</a>
+  </div>
+</header>
 
-<p>Soy Pablo, hago ciclismo con diabetes tipo 1. Quería ver mi glucosa en el GPS sin sacar el móvil y apuntar cada gel sin parar, así que me hice esta app. Ahora la puede usar cualquiera.</p>
+<main id="arriba">
+<section class="oscuro portada">
+  <div class="envol">
+    <div>
+      <p class="ceja">Hammerhead Karoo · Garmin Edge · <span class="beta">BETA</span></p>
+      <h1>Pedalea viendo <em>tu glucosa.</em></h1>
+      <p class="entra">Tu glucosa, potencia, pulso y velocidad a todo color en el GPS, con avisos que suenan y un toque para apuntar lo que comes.</p>
+      <div class="botones">
+        <a class="boton" href="#karoo">Instalar en el Karoo</a>
+        <a class="boton linea" href="#garmin">Instalar en el Garmin</a>
+      </div>
+      <p class="precio"><b>Gratis.</b> Sin cuentas, sin suscripción y sin servidores míos por medio.</p>
+      <p class="quien">Soy Pablo, <a href="/">@pablomuelascc</a>. Hago ciclismo con diabetes tipo 1 y quería ver mi glucosa sin sacar el móvil y apuntar cada gel sin parar. Me hice esta app y ahora la puede usar cualquiera.</p>
+    </div>
 
-<div class="aviso"><b>No es un producto sanitario.</b> Enseña los datos de tu sensor solo como información. No tomes decisiones de tratamiento con ella: mira siempre tu sensor, tu glucómetro o la app oficial.</div>
+    <div class="demo" id="demo">
+      <p class="prueba-ya" id="pill-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Pruébala: toca la pantalla</span></p>
+      <div class="karoo">
+        <div class="scr" id="scr" aria-label="Glucose Dash funcionando con datos simulados">
+          <div class="vista" id="v-principal">
+            <div class="top">
+              <div class="st"><span id="d-hora">10:42</span><span>19°</span></div>
+              <div class="chips" role="group" aria-label="Número grande">
+                <button class="chip" data-m="pot">Potencia</button><button class="chip" data-m="vel">Veloc.</button><button class="chip" data-m="hr">Pulso</button><button class="chip on" data-m="glu">Glucosa</button>
+              </div>
+              <div class="cap"><small id="d-capl">HACE</small><b id="d-capv">1 min</b></div>
+              <button class="big" id="d-big" aria-label="Cambiar el número grande"><b id="d-num">128</b><small id="d-uni">mg/dL</small></button>
+              <div class="ztag" id="d-ztag" hidden>Z3</div>
+              <div class="ladder" id="d-ladder" hidden></div>
+              <svg class="flecha" id="d-flecha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg>
+              <div class="tiles"><div class="tile" id="d-t1"></div><div class="tile" id="d-t2"></div></div>
+            </div>
+            <div class="banda"><button id="d-ant" aria-label="Panel anterior">‹</button><div><b id="d-ptit">SALIDA</b><small id="d-pnum">1/5</small></div><button id="d-sig" aria-label="Panel siguiente">›</button></div>
+            <div class="pan" id="d-pan"></div>
+            <span class="punto p1" aria-hidden="true">1</span><span class="punto p2" aria-hidden="true">2</span>
+          </div>
+          <div class="vista" id="v-comida" hidden>
+            <div class="fcab"><div class="gl"><b data-glu>128</b><small>mg/dL</small><svg data-fle viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg></div><div class="hc"><small>HIDRATOS EN LA SALIDA</small><b data-hc>0<em>g</em></b><span data-ult>todavía nada</span></div></div>
+            <div class="botonera" id="d-botonera"></div>
+            <button class="deshacer" id="d-deshacer" disabled>Deshacer</button>
+            <span class="punto p3" aria-hidden="true">3</span>
+          </div>
+          <div class="vista" id="v-historial" hidden>
+            <div class="fcab"><div class="gl"><b data-glu>128</b><small>mg/dL</small><svg data-fle viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg></div><div class="hc"><small>HIDRATOS EN LA SALIDA</small><b data-hc>0<em>g</em></b><span data-ntomas>0 tomas</span></div></div>
+            <div class="htit">Historial de comidas <span data-ntomas>0 tomas</span></div>
+            <div class="hlista" id="d-hlista"></div>
+          </div>
+          <span class="dedo" id="dedo-k" aria-hidden="true"></span>
+          <div class="alerta" id="d-alerta" role="alert" hidden><b id="d-aT"></b><span id="d-aS"></span><small>Toca para cerrar</small></div>
+        </div>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Páginas del Karoo">
+        <button role="tab" aria-selected="true" data-v="v-principal">Campo principal</button>
+        <button role="tab" aria-selected="false" data-v="v-comida">Comidas</button>
+        <button role="tab" aria-selected="false" data-v="v-historial">Historial</button>
+      </div>
+      <p class="estado" id="estado">Está funcionando, con datos simulados. <b>Toca la pantalla.</b></p>
+      <div class="prueba"><span>Prueba los avisos</span>
+        <button type="button" data-prueba="bajando">Glucosa bajando</button>
+        <button type="button" data-prueba="sin">Sin lecturas</button>
+        <button type="button" data-prueba="comer">40 min sin comer</button>
+        <label><input type="checkbox" id="d-sonido" checked> Pitido</label>
+      </div>
+    </div>
+  </div>
+</section>
 
-<ul class="indice">
-  <li><a href="#que-hace">Qué hace</a></li>
-  <li><a href="#fuentes">De dónde saca la glucosa</a></li>
-  <li><a href="#karoo">Karoo</a></li>
-  <li><a href="#garmin">Garmin</a></li>
-  <li><a href="#comidas">Comidas</a></li>
-  <li><a href="#movil">App del móvil</a></li>
-  <li><a href="#dudas">Dudas</a></li>
-</ul>
+<section id="como">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Cómo se usa</p>
+      <h2>Tres toques. No hay más manual.</h2>
+    </div>
+    <div class="toques">
+      <div class="toque"><span class="n">1</span><h3>Toca arriba</h3><p>Cambia el número grande entre potencia, velocidad, pulso y glucosa.</p></div>
+      <div class="toque"><span class="n">2</span><h3>Toca las flechas</h3><p>Pasa de panel: salida, glucosa, esfuerzo, tiempo y análisis.</p></div>
+      <div class="toque"><span class="n">3</span><h3>Toca una comida</h3><p>Suma sus gramos a la salida. Si te equivocas, deshacer.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2 id="que-hace">Qué hace</h2>
-<ul>
-  <li><b>Número grande</b> a elegir: potencia, velocidad, pulso o glucosa. Con glucosa, el fondo se pone del color de tu nivel: verde en rango, amarillo alto, naranja y rojo bajo. Al lado, la flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</li>
-  <li><b>Paneles</b> debajo: salida, glucosa (mínima, máxima, media, % en rango y gráfica de 3 horas), esfuerzo, tiempo y análisis.</li>
-  <li><b>Avisos con pitido</b> si estás bajo, alto, bajando rápido o te quedas sin lecturas.</li>
-  <li><b>12 botones de comida</b> con tus alimentos (nombre, ración y gramos), deshacer e historial de lo que llevas comido.</li>
-</ul>
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">El número grande</p>
+      <h2>Se lee de un vistazo, aunque vayas a tope.</h2>
+      <p class="entra">Toda la parte de arriba se tiñe del color de tu zona. Al lado, una escalera de zonas se va encendiendo según aprietas: sabes en qué zona vas sin leer nada.</p>
+    </div>
+    <div class="colores">
+      <div class="color"><img src="img/k_top_glucosa.jpg" alt="Glucosa 137 mg/dL en verde, flecha bajando, -2 en 5 min y -6 en 15 min" loading="lazy" width="478" height="334"><h3>Glucosa</h3><p>Verde en rango, amarillo alto, naranja y rojo bajo. La flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</p></div>
+      <div class="color"><img src="img/k_top_potencia.jpg" alt="Potencia 237 W en zona 4, con el % del FTP y la media" loading="lazy" width="478" height="334"><h3>Potencia</h3><p>Tu zona en grande, el % de tu FTP, la media y cuánto aguantas a ese ritmo.</p></div>
+      <div class="color"><img src="img/k_top_pulso.jpg" alt="Pulso 168 ppm en zona 3" loading="lazy" width="478" height="334"><h3>Pulso</h3><p>Zonas de pulso con el % del máximo y la media de la salida.</p></div>
+      <div class="color"><img src="img/k_top_velocidad.jpg" alt="Velocidad 37,8 km/h con media y máxima" loading="lazy" width="478" height="334"><h3>Velocidad</h3><p>La de ahora, la media y la máxima.</p></div>
+    </div>
+  </div>
+</section>
 
-<p><b>Y no es solo glucosa.</b> Con potencia, pulso o velocidad, toda la parte de arriba se tiñe del color de tu zona, con un número enorme que se lee de un vistazo aunque vayas a tope y con el sol de cara. Al lado, una escalera de zonas que se va encendiendo a medida que aprietas: sabes en qué zona vas sin leer nada. Pasar de Z2 a Z5 se nota en la pantalla antes que en las piernas.</p>
+<section id="paneles">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Debajo del número</p>
+      <h2>Cinco paneles. Pasas de uno a otro con las flechas.</h2>
+    </div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Paneles del Karoo">
+        <div class="ficha panel"><img src="img/k_bot_salida.jpg" alt="Panel Salida" loading="lazy" width="478" height="308"><h3>Salida</h3><p>Tiempo, distancia y lo que queda de ruta, cadencia y calorías.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_glucosa.jpg" alt="Panel Glucosa con mínima, máxima, media, % en rango y las últimas 3 horas" loading="lazy" width="478" height="308"><h3>Glucosa</h3><p>Mínima, máxima, media, % en rango y la gráfica de las últimas 3 horas.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_esfuerzo.jpg" alt="Panel Esfuerzo con vatios, W', pendiente, VAM y perfil de lo que viene" loading="lazy" width="478" height="308"><h3>Esfuerzo</h3><p>Vatios de los últimos minutos, W', pendiente, VAM y el perfil de lo que viene.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_tiempo.jpg" alt="Panel Tiempo con viento de cola, ráfagas, lluvia, temperatura y próximas horas" loading="lazy" width="478" height="308"><h3>Tiempo</h3><p>Viento de cara o de cola, ráfagas, lluvia, temperatura y las próximas horas.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_analisis.jpg" alt="Panel Análisis con mejores potencias, tiempo en zonas, NP, TSS e IF" loading="lazy" width="478" height="308"><h3>Análisis</h3><p>Tus mejores 5 s, 1, 5 y 20 min, tiempo en zonas, NP, TSS, IF y trabajo.</p></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para ver los 5</span></div>
+    </div>
+  </div>
+</section>
 
-<h2 id="fuentes">De dónde saca la glucosa</h2>
-<table>
-  <tr><th>Fuente</th><th>Qué necesitas</th></tr>
-  <tr><td><b>Nightscout</b> (o Gluroo)</td><td>La dirección de tu Nightscout y tu API secret o un token. Es la que recomiendo: además guarda tus comidas.</td></tr>
-  <tr><td><b>LibreLinkUp</b> (FreeStyle Libre)</td><td>El email y la contraseña de una cuenta <b>seguidora</b> de LibreLinkUp que haya aceptado la invitación del dueño del sensor.</td></tr>
-  <tr><td><b>Dexcom Share</b> (G6, G7, ONE+)</td><td>Tu usuario, contraseña y región de Dexcom, con Compartir activado y al menos un seguidor.</td></tr>
-  <tr><td><b>xDrip+ o Juggluco</b> en el móvil</td><td>Activar el servidor web en la app. No hace falta internet: va del móvil al aparato.</td></tr>
-</table>
-<p>LibreLinkUp y Dexcom Share no son oficiales para esto y solo dejan leer: sus dueños pueden cambiarlos. Tus contraseñas solo se mandan al servicio que elijas, nunca a mí. Más en <a href="privacidad/">privacidad</a>.</p>
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Avisos en ruta</p>
+      <h2>Te avisa con un pitido antes de que lo notes.</h2>
+      <p class="entra">Salen en cualquier página, también encima del mapa. Se encienden y apagan en Glucosa → Avisos en ruta. Toca uno para verlo en el Karoo de arriba.</p>
+    </div>
+    <div class="avisos">
+      <button type="button" data-ir="baja" class="aviso-k" style="--c:var(--bajo)"><b>Baja</b><span>Por debajo de tu límite.</span></button>
+      <button type="button" data-ir="bajando" class="aviso-k" style="--c:var(--naranja)"><b>Bajando: 70 en ~12 min</b><span>Con la tendencia de los últimos 15 minutos.</span></button>
+      <button type="button" data-ir="alta" class="aviso-k" style="--c:var(--alto)"><b>Alta · subiendo</b><span>Por encima de tu límite, o subiendo rápido.</span></button>
+      <button type="button" data-ir="sin" class="aviso-k" style="--c:var(--suave)"><b>Sin lecturas 10 min</b><span>Te dice si falla el GPS o el móvil.</span></button>
+      <button type="button" data-ir="nuevo" class="aviso-k" style="--c:var(--ok)"><b>Glucosa de nuevo</b><span>Cuando vuelven las lecturas.</span></button>
+      <button type="button" data-ir="comer" class="aviso-k" style="--c:var(--lima)"><b>40 min sin comer</b><span>Con los gramos de la última hora.</span></button>
+    </div>
+  </div>
+</section>
 
-<h2 id="karoo">En el Hammerhead Karoo</h2>
-<img src="img/karoo_heroes.jpg" alt="Campo principal de Glucose Dash en el Karoo con potencia, velocidad, pulso y glucosa como número grande" loading="lazy">
-<p class="pie">El campo principal: toca arriba para cambiar el número grande.</p>
+<section id="comidas">
+  <div class="envol dos">
+    <div>
+      <p class="ceja">Comidas</p>
+      <h2 style="margin-top:12px">Apunta cada gel sin dejar de pedalear.</h2>
+      <ul class="lista">
+        <li><b>12 botones</b> con tus alimentos: nombre, ración y gramos. Cada uno lleva la cuenta de cuántas veces lo has tocado.</li>
+        <li>Arriba, los <b>gramos que llevas</b> en la salida y hace cuánto comiste.</li>
+        <li><b>Deshacer</b> quita la última. En el historial, dos toques sobre una fila la borran.</li>
+        <li>Al cambiar de página no hace caso a los toques durante 1,5 s, para no apuntar nada sin querer.</li>
+        <li>Cada toma queda en el archivo de la salida (FIT) y, si usas Nightscout, también allí.</li>
+      </ul>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><img src="img/k_comida_botones.jpg" alt="Página de comidas en el Karoo con los gramos de cada botón" loading="lazy" width="478" height="720"><img src="img/k_comida_historial.jpg" alt="Historial de comidas en el Karoo con hora y kilómetro" loading="lazy" width="478" height="720"></div>
+  </div>
+</section>
 
-<h3>Instalarla</h3>
-<ol>
-  <li>Descarga la app (enlace próximamente; mientras, pídemela por Instagram).</li>
-  <li>Instálala en el Karoo desde la app Hammerhead Companion del móvil, con <i>Sideload</i>.</li>
-  <li>Abre <b>Glucose Dash</b> en el Karoo. En <b>Glucosa</b> elige tu fuente y rellena la cuenta: en «Ahora» verás tu última lectura si todo va bien. En <b>Comidas</b> pon tus alimentos.</li>
-  <li>Edita tu perfil de bici y añade los campos de Glucose Dash a sus páginas. Yo lo llevo así:
-    <ul>
-      <li>Página 1: el campo principal a pantalla completa.</li>
-      <li>Páginas 2 y 3: comidas 1-6 y comidas 7-12.</li>
-      <li>Página 4: el historial de comidas.</li>
-    </ul>
-  </li>
-</ol>
-<img src="img/karoo_panels.jpg" alt="Los cinco paneles del Karoo: glucosa, esfuerzo, tiempo, análisis y salida" loading="lazy">
-<p class="pie">Los paneles de abajo se pasan con las flechas.</p>
-<img style="max-width:460px" src="img/karoo_comida.jpg" alt="Páginas de comida y el historial en el Karoo" loading="lazy">
-<p class="pie">Las dos páginas de comida y el historial.</p>
-<p>Si el Karoo pierde cobertura, la glucosa y las comidas se ponen al día solas al volver. Cuando salga la app del móvil (abajo), la glucosa también le llegará por Bluetooth, sin internet.</p>
+<section class="oscuro" id="garmin-vista">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Garmin Edge</p>
+      <h2>Lo mismo en tu Garmin.</h2>
+      <p class="entra">Dos campos de datos de Connect IQ: Glucose Dash y Glucose Dash Comida. Para los Edge táctiles 1040, 1050, 1060, 840, 850 y Explore 2.</p>
+    </div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Pantallas en un Garmin Edge">
+        <div class="ficha garmin"><img src="img/g_1.jpg" alt="Garmin: glucosa 85 en verde con el panel Análisis" loading="lazy" width="284" height="474"><h3>Glucosa</h3></div>
+        <div class="ficha garmin"><img src="img/g_2.jpg" alt="Garmin: velocidad en zona 3 con el panel Salida" loading="lazy" width="284" height="474"><h3>Velocidad</h3></div>
+        <div class="ficha garmin"><img src="img/g_3.jpg" alt="Garmin: pulso en zona 1" loading="lazy" width="284" height="474"><h3>Pulso</h3></div>
+        <div class="ficha garmin"><img src="img/g_4.jpg" alt="Garmin: potencia en zona 5" loading="lazy" width="284" height="474"><h3>Potencia</h3></div>
+        <div class="ficha garmin"><img src="img/g_5.jpg" alt="Garmin: panel Glucosa con las últimas 3 horas" loading="lazy" width="284" height="474"><h3>Panel Glucosa</h3></div>
+        <div class="ficha garmin"><img src="img/g_6.jpg" alt="Garmin: panel Esfuerzo" loading="lazy" width="284" height="474"><h3>Panel Esfuerzo</h3></div>
+        <div class="ficha garmin"><img src="img/g_7.jpg" alt="Garmin: panel Tiempo" loading="lazy" width="284" height="474"><h3>Panel Tiempo</h3></div>
+        <div class="ficha garmin"><img src="img/g_8.jpg" alt="Garmin: panel Análisis" loading="lazy" width="284" height="474"><h3>Panel Análisis</h3></div>
+        <div class="ficha garmin"><img src="img/gc_3.jpg" alt="Garmin: Glucose Dash Comida, primera página de comidas" loading="lazy" width="284" height="474"><h3>Comidas</h3></div>
+        <div class="ficha garmin"><img src="img/gc_2.jpg" alt="Garmin: historial de comidas" loading="lazy" width="284" height="474"><h3>Historial</h3></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para ver más</span></div>
+    </div>
+  </div>
+</section>
 
-<h2 id="garmin">En un Garmin Edge</h2>
-<p>En Garmin son <b>dos campos de datos</b> de la tienda Connect IQ: <b>Glucose Dash</b> (el campo principal) y <b>Glucose Dash Comida</b> (comidas e historial). Funcionan en los Edge con pantalla táctil: <b>1040, 1050, 1060, 840, 850 y Explore 2</b>. El 540 y el 550 no, porque se manejan con botones y un campo de datos de Garmin no los recibe.</p>
-<img src="img/garmin_dash.jpg" alt="Campo Glucose Dash en un Garmin Edge con el número grande y los cinco paneles" loading="lazy">
-<p class="pie">Glucose Dash en un Edge 1040: el número grande y los cinco paneles.</p>
+<section id="movil">
+  <div class="envol movil-dos">
+    <div class="movil-txt">
+      <p class="ceja">App del móvil · Android · próximamente</p>
+      <h2>Y al llegar a casa, qué te hizo cada cosa que comiste.</h2>
+      <p class="entra">Recoge cada salida del Karoo (por la WiFi de casa) o del Garmin (por Garmin Connect) y la guarda solo en tu móvil, sin cuentas ni servidores. Es opcional.</p>
+      <div class="m-lista" role="tablist" aria-label="Pantallas de la app del móvil">
+        <button role="tab" aria-selected="true" data-mt="salida"><b>Tu salida</b><span>Cifras y glucosa por km. Toca una comida de la gráfica para ver qué te hizo.</span></button>
+        <button role="tab" aria-selected="false" data-mt="mapa"><b>El mapa por glucosa</b><span>La ruta pintada del color de tu glucosa, sin el principio ni el final.</span></button>
+        <button role="tab" aria-selected="false" data-mt="comidas"><b>Cuánto te sube cada alimento</b><span>De lo que más sube a lo que menos. Toca uno para ver su curva.</span></button>
+        <button role="tab" aria-selected="false" data-mt="anio"><b>Tu año en bici</b><span>Todas tus salidas, con buscador y ordenadas como quieras.</span></button>
+      </div>
+      <p class="nota">Datos de ejemplo. Para compartir, saca una imagen de la salida que oculta el principio y el final de la ruta. Mientras llega a Google Play, si quieres probarla, pídemela por <a href="https://www.instagram.com/pablomuelascc/">Instagram</a>.</p>
+    </div>
+    <div class="movil-demo">
+      <p class="prueba-ya" id="pill-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Pruébala: toca el móvil</span></p>
+      <div class="tel">
+        <div class="msc" id="msc" aria-label="App Glucose Dash del móvil funcionando con datos de ejemplo">
+          <div class="m-bar"><span>10:00</span><span>▮▮▮ 100</span></div>
+          <div class="m-cuerpo" id="m-cuerpo"></div>
+          <nav class="m-nav" aria-label="Menú de la app">
+            <button data-mt="salida" class="on"><i>◉</i>Salida</button><button data-mt="mapa"><i>⌖</i>Mapa</button><button data-mt="comidas"><i>▤</i>Comidas</button><button data-mt="anio"><i>☰</i>Mi año</button>
+          </nav>
+          <div class="m-share" id="m-share" hidden></div>
+          <span class="dedo" id="dedo-m" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="estado m-estado" id="m-estado">Funciona. <b>Toca el móvil.</b></p>
+    </div>
+  </div>
+</section>
 
-<h3>Instalarla</h3>
-<ol>
-  <li>En el móvil, abre <b>Connect IQ</b> (o la tienda dentro de Garmin Connect), busca «Glucose Dash» e instala los dos campos.</li>
-  <li>En la tienda, entra en <b>Ajustes</b> de cada campo y elige tu fuente de glucosa y tu cuenta. En «Glucose Dash Comida» pon también tus alimentos.</li>
-  <li>En el Edge, edita tu perfil de bici: pon <b>Glucose Dash</b> en una página con un solo campo y <b>Glucose Dash Comida</b> en otra. El mapa y ClimbPro siguen en sus páginas de siempre.</li>
-  <li>Lleva el móvil con Garmin Connect encima: es por donde el Edge lee la glucosa.</li>
-</ol>
-<img src="img/garmin_comida.jpg" alt="Campo Glucose Dash Comida en un Garmin Edge: comidas e historial" loading="lazy">
-<p class="pie">Glucose Dash Comida: toca la pestaña de arriba a la derecha para pasar de página.</p>
-<p>Los datos de glucosa y comidas también quedan en el archivo de la salida (FIT), así que los ves luego en intervals.icu.</p>
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Por qué es distinta</p>
+      <h2>Otros campos te enseñan cómo pedaleas. Este, también cómo va tu glucosa.</h2>
+    </div>
+    <div class="tabla" style="color:var(--tinta)">
+      <table>
+        <thead><tr><th></th><th class="gd">Glucose Dash</th><th>Un campo de datos normal</th></tr></thead>
+        <tbody>
+          <tr><td>Potencia, pulso y velocidad a todo color, con zonas</td><td class="si gd">Sí</td><td class="si">Sí</td></tr>
+          <tr><td>Glucosa en grande, con color, flecha y cambio en 5 y 15 min</td><td class="si gd">Sí</td><td class="no">No</td></tr>
+          <tr><td>Nightscout, LibreLinkUp, Dexcom, xDrip+ o Juggluco</td><td class="si gd">Las 5</td><td class="no">No</td></tr>
+          <tr><td>Avisos de baja, alta, bajando rápido y sin lecturas</td><td class="si gd">Sí</td><td class="no">No</td></tr>
+          <tr><td>Apuntar lo que comes con un toque</td><td class="si gd">12 botones</td><td class="no">No</td></tr>
+          <tr><td>Qué te hizo cada alimento después de la salida</td><td class="si gd">App del móvil</td><td class="no">No</td></tr>
+          <tr><td>Karoo y Garmin</td><td class="si gd">Los dos</td><td class="no">Casi siempre uno</td></tr>
+          <tr><td>Precio</td><td class="si gd">Gratis</td><td class="no">Muchos, de pago</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-<h2 id="comidas">Cómo se apuntan las comidas</h2>
-<ul>
-  <li>Un toque en el botón suma esos gramos a la salida. <b>Deshacer</b> quita el último.</li>
-  <li>Durante 1,5 s después de cambiar de página no hace caso a los toques, para no apuntar nada sin querer.</li>
-  <li>En el historial, toca dos veces una fila para borrar una toma equivocada.</li>
-  <li>Cada toma se guarda en el archivo de la salida y, si usas Nightscout, también allí.</li>
-  <li><b>Si no usas Nightscout</b> (por ejemplo, con LibreLinkUp, que no deja escribir nada), tus comidas se quedan en el archivo de la salida. Cuando salga la app Glucose Dash del móvil, también quedarán allí junto a cada salida.</li>
-</ul>
+<section id="fuentes">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">De dónde saca la glucosa</p>
+      <h2>Funciona con tu sensor.</h2>
+    </div>
+    <div class="fuentes">
+      <div class="fuente"><span class="tag">La que recomiendo</span><h3>Nightscout</h3><p>O Gluroo. La dirección y tu API secret o un token. Además guarda tus comidas.</p></div>
+      <div class="fuente"><span class="tag">FreeStyle Libre</span><h3>LibreLinkUp</h3><p>Email y contraseña de una cuenta seguidora que haya aceptado la invitación del dueño del sensor.</p></div>
+      <div class="fuente"><span class="tag">G6, G7, ONE+</span><h3>Dexcom Share</h3><p>Usuario, contraseña y región, con Compartir activado y al menos un seguidor.</p></div>
+      <div class="fuente"><span class="tag">Sin internet</span><h3>xDrip+ o Juggluco</h3><p>Activa el servidor web en la app del móvil y la glucosa va directa al aparato.</p></div>
+    </div>
+    <p class="nota">LibreLinkUp y Dexcom Share no son oficiales para esto y solo dejan leer: sus dueños pueden cambiarlos. Tus contraseñas solo van al servicio que elijas, nunca a mí. Más en <a href="privacidad/">privacidad</a>.</p>
+  </div>
+</section>
 
-<h2 id="movil">App del móvil (Android)</h2>
-<p><b>Próximamente en Google Play.</b> Mientras, si quieres probarla, pídemela por <a href="https://www.instagram.com/pablomuelascc/">Instagram</a>. Avisaré aquí y en mis redes cuando salga.</p>
-<p>Es opcional. Recoge cada salida del Karoo (por la WiFi de casa) o del Garmin (por Garmin Connect) y la guarda solo en tu móvil, sin cuentas ni servidores:</p>
-<ul>
-  <li>Cifras de la salida, glucosa por km con las comidas y el mapa coloreado por glucosa.</li>
-  <li>Qué te hizo cada alimento y «Lo que como en bici» con todas tus salidas juntas.</li>
-  <li>Una imagen para compartir que oculta el principio y el final de la ruta.</li>
-</ul>
-<div class="capturas">
-  <img src="img/movil_1_salida.jpg" alt="App del móvil: resumen de una salida con distancia, tiempo, desnivel, hidratos, tiempo en rango y glucosa al llegar" loading="lazy">
-  <img src="img/movil_2_grafica_mapa.jpg" alt="App del móvil: gráfica de glucosa por km con las comidas numeradas y el mapa de la ruta coloreado por glucosa" loading="lazy">
-  <img src="img/movil_3_cada_toma.jpg" alt="App del móvil: qué hizo la glucosa después de cada comida, a los 15, 30 y 45 minutos" loading="lazy">
-  <img src="img/movil_4_como_me_sube.jpg" alt="App del móvil: curva media de la glucosa después de cada alimento" loading="lazy">
-  <img src="img/movil_5_mi_2026.jpg" alt="App del móvil: resumen del año con salidas, distancia, desnivel, tiempo en rango y buscador" loading="lazy">
-  <img src="img/movil_6_cuanto_me_sube.jpg" alt="App del móvil: cuánto sube cada alimento a la media hora de comerlo, de más a menos" loading="lazy">
-</div>
-<p class="pie">Capturas con datos de ejemplo.</p>
+<section id="instalar" style="padding-top:0">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Instalar</p>
+      <h2>En cinco minutos, lista para salir.</h2>
+    </div>
+    <div class="instalar">
+      <div class="paso" id="karoo">
+        <h3>Hammerhead Karoo</h3>
+        <ol>
+          <li>Descarga la app (enlace próximamente; mientras, pídemela por <a href="https://www.instagram.com/pablomuelascc/">Instagram</a>).</li>
+          <li>Instálala desde la app Hammerhead Companion del móvil, con <i>Sideload</i>.</li>
+          <li>Abre <b>Glucose Dash</b> en el Karoo. En <b>Glucosa</b> elige tu fuente: en «Ahora» verás tu última lectura. En <b>Comidas</b> pon tus alimentos.</li>
+          <li>Añade los campos a tu perfil de bici. Yo lo llevo así:
+            <ul><li>Página 1: el campo principal a pantalla completa.</li><li>Páginas 2 y 3: comidas 1-6 y 7-12.</li><li>Página 4: el historial.</li></ul>
+          </li>
+        </ol>
+        <p class="compat">Si pierde cobertura, la glucosa y las comidas se ponen al día solas al volver. Con la app del móvil, la glucosa también le llega por Bluetooth, sin internet.</p>
+      </div>
+      <div class="paso" id="garmin">
+        <h3>Garmin Edge</h3>
+        <ol>
+          <li>En el móvil, abre <b>Connect IQ</b>, busca «Glucose Dash» e instala los dos campos.</li>
+          <li>En <b>Ajustes</b> de cada campo elige tu fuente de glucosa y tu cuenta. En «Glucose Dash Comida» pon tus alimentos.</li>
+          <li>En el Edge, pon <b>Glucose Dash</b> en una página de un solo campo y <b>Glucose Dash Comida</b> en otra. El mapa y ClimbPro siguen donde estaban.</li>
+          <li>Lleva el móvil con Garmin Connect: es por donde el Edge lee la glucosa.</li>
+        </ol>
+        <p class="compat">Edge 1040, 1050, 1060, 840, 850 y Explore 2. El 540 y el 550 no, porque se manejan con botones. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
+      </div>
+    </div>
+    <div class="sanitario"><b>No es un producto sanitario.</b> Enseña los datos de tu sensor solo como información. No tomes decisiones de tratamiento con ella: mira siempre tu sensor, tu glucómetro o la app oficial.</div>
+  </div>
+</section>
 
-<h2 id="dudas">Dudas</h2>
-<h3>No me sale la glucosa</h3>
-<p>Mira primero que tu fuente funciona en el móvil (que tu Nightscout, LibreLinkUp o Dexcom tengan lecturas recientes). En el Garmin, que el móvil esté cerca con Garmin Connect abierto en segundo plano. Si pasan 10 minutos sin lecturas, la app te avisa.</p>
-<h3>¿Gasta mucha batería?</h3>
-<p>Pide una lectura por minuto, como cualquier campo de datos con internet.</p>
-<h3>¿Cuánto cuesta?</h3>
-<p>Nada. Está en fase beta: si algo falla, cuéntamelo y lo arreglo.</p>
+<section id="dudas" style="padding-top:0">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Dudas</p><h2>Lo que más me preguntáis.</h2></div>
+    <div class="dudas">
+      <details><summary>No me sale la glucosa</summary><p>Mira primero que tu fuente funciona en el móvil (que tu Nightscout, LibreLinkUp o Dexcom tengan lecturas recientes). En el Garmin, que el móvil esté cerca con Garmin Connect abierto en segundo plano. Si pasan 10 minutos sin lecturas, la app te avisa.</p></details>
+      <details><summary>¿Gasta mucha batería?</summary><p>Pide una lectura por minuto, como cualquier campo de datos con internet.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Nada. Está en beta: si algo falla, cuéntamelo y lo arreglo.</p></details>
+      <details><summary>¿Y si no uso Nightscout?</summary><p>Con LibreLinkUp, que no deja escribir nada, tus comidas se quedan en el archivo de la salida y, con la app del móvil, junto a cada salida.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro cierre">
+  <div class="envol">
+    <p class="ceja">Gratis · beta</p>
+    <h2>Tu próxima salida, viendo tu glucosa.</h2>
+    <div class="botones">
+      <a class="boton" href="#karoo">Instalar en el Karoo</a>
+      <a class="boton linea" href="#garmin">Instalar en el Garmin</a>
+      <a class="boton linea" href="https://www.instagram.com/pablomuelascc/">Sígueme en Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-<p>Hecha por Pablo Muelas, @pablomuelascc: ciclismo siendo diabético tipo 1.</p>
-<p>La app del Karoo está basada en <a href="https://github.com/mschache/pangu-dash">Pangu Dash</a>, de código abierto (licencia Apache 2.0). Glucose Dash no es una app oficial de Pangu Dash.</p>
-<ul>
-  <li><a href="https://www.instagram.com/pablomuelascc/">Instagram</a></li>
-  <li><a href="https://www.youtube.com/@pablomuelascc">YouTube</a></li>
-  <li><a href="https://www.tiktok.com/@pablomuelascc">TikTok</a></li>
-  <li><a href="https://www.strava.com/athletes/92446924">Strava</a></li>
-  <li><a href="privacidad/">Privacidad de la app</a></li>
-  <li><a href="/">pablomuelas.cc</a></li>
-</ul>
+  <div class="envol">
+    <p>Hecha por Pablo Muelas, @pablomuelascc: ciclismo siendo diabético tipo 1.</p>
+    <p>La app del Karoo está basada en <a href="https://github.com/mschache/pangu-dash">Pangu Dash</a>, de código abierto (licencia Apache 2.0). Glucose Dash no es una app oficial de Pangu Dash, Hammerhead ni Garmin.</p>
+    <ul>
+      <li><a href="https://www.instagram.com/pablomuelascc/">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@pablomuelascc">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@pablomuelascc">TikTok</a></li>
+      <li><a href="https://www.strava.com/athletes/92446924">Strava</a></li>
+      <li><a href="privacidad/">Privacidad de la app</a></li>
+      <li><a href="/">pablomuelas.cc</a></li>
+    </ul>
+  </div>
 </footer>
-</main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var scr=$("scr"); if(!scr) return;
+  var FTP=237, HRMAX=190;
+  var ZP=[["Z1","#7fe3c4"],["Z2","#19c39a"],["Z3","#ffe600"],["Z4","#ff8a5c"],["Z5","#ff5a3c"],["Z6","#e0201b"],["Z7","#c026d3"]];
+  function zonaP(p){var f=p/FTP;return f<.55?0:f<.75?1:f<.9?2:f<1.05?3:f<1.2?4:f<1.5?5:6}
+  function zonaH(h){var f=h/HRMAX;return f<.6?0:f<.7?1:f<.8?2:f<.9?3:4}
+  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g<=180?"#00c46a":"#ffd400"}
+  function r(a,b){return a+Math.random()*(b-a)}
+  function fmtT(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+  function hhmm(d){return (d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
+  function coma(v,n){return v.toFixed(n).replace(".",",")}
+
+  /* estado de la salida simulada */
+  var S={t:5833,km:48.25,p:205,pt:220,hr:142,v:31.2,cad:90,kcal:1415,asc:864,m:"glu",panel:0,
+         g:128,s:-.3,fuerza:0,sin:0,edad:1,ef:[],flags:{},pH:[],tz:[13*60,27*60,20*60,16*60,10*60,4*60,60],
+         best:{5:758,60:427,300:289,1200:242},tomas:[],pulsos:[],reloj:new Date()};
+  S.reloj.setHours(10,42,0,0);
+  /* 3 horas de glucosa de ejemplo, una lectura por minuto */
+  var hist=[];(function(){for(var i=0;i<180;i++){var x=i/179;hist.push(Math.round(118+38*Math.exp(-Math.pow((x-.22)/.1,2))-10*Math.sin(x*6)+ (x>.8?(x-.8)*40:0)))}hist[179]=S.g})();
+  for(var i=0;i<300;i++)S.pH.push(Math.round(r(160,250)));
+
+  function trend(n){var k=hist.length-1-n;return k>=0?S.g-hist[k]:0}
+  function pend(){return trend(15)/15}
+  function angulo(){var s=pend();return s>2?-90:s>1?-45:s>-1?0:s>-2?45:90}
+
+  /* --- pitido --- */
+  var ac=null;
+  function pita(n){
+    if(!$("d-sonido").checked)return;
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      for(var i=0;i<(n||2);i++){var o=ac.createOscillator(),gn=ac.createGain(),t0=ac.currentTime+i*.22;
+        o.frequency.value=1046;o.type="square";gn.gain.setValueAtTime(.0001,t0);gn.gain.exponentialRampToValueAtTime(.12,t0+.01);gn.gain.exponentialRampToValueAtTime(.0001,t0+.15);
+        o.connect(gn).connect(ac.destination);o.start(t0);o.stop(t0+.16)}}catch(e){}
+  }
+  /* --- avisos --- */
+  var tAl=null;
+  function aviso(tit,sub,color){
+    var a=$("d-alerta");a.style.setProperty("--ac",color);$("d-aT").textContent=tit;$("d-aS").textContent=sub;a.hidden=false;
+    pita(color==="#00c46a"?1:3);clearTimeout(tAl);tAl=setTimeout(function(){a.hidden=true},7000);
+  }
+  $("d-alerta").onclick=function(){this.hidden=true};
+
+  /* --- glucosa: un «minuto» simulado cada 2 s --- */
+  function minutoGlucosa(){
+    if(S.sin>0)return;
+    var obj=S.fuerza>0?-3.3:((118-S.g)*.03-.35);
+    if(S.fuerza>0)S.fuerza--;
+    S.s+=(obj-S.s)*.3+r(-.5,.5);
+    var extra=0;S.ef.forEach(function(e){if(e.ini<=0&&e.dur>0){extra+=e.tot/20;e.dur--}e.ini--});
+    S.g=Math.max(42,Math.min(280,S.g+S.s+extra));
+    hist.push(Math.round(S.g));hist.shift();
+    var g=Math.round(S.g),sl=pend(),F=S.flags;
+    if(g<70&&!F.baja){F.baja=1;F.bajando=1;aviso("Baja · "+g,"Por debajo de 70 mg/dL.","#ff5a3c")}
+    else if(g>=70&&sl<-1&&(g-70)/-sl<=20&&!F.bajando){F.bajando=1;aviso("Bajando: 70 en ~"+Math.max(1,Math.round((g-70)/-sl))+" min","Tendencia de 15 min: "+Math.round(trend(15))+" mg/dL.","#ff8a3d")}
+    if(g>180&&!F.alta){F.alta=1;aviso("Alta · "+g,"Por encima de 180 mg/dL.","#ffd400")}
+    if(g>88&&sl>-.5){F.baja=0;F.bajando=0}
+    if(g<170)F.alta=0;
+  }
+
+  /* --- un segundo de la salida --- */
+  function segundo(){
+    S.t++;S.reloj=new Date(S.reloj.getTime()+1000);
+    if(S.t%14===0)S.pt=[150,175,200,215,240,260,300,330][Math.floor(Math.random()*8)];
+    S.p=Math.max(0,Math.round(S.p+(S.pt-S.p)*.3+r(-14,14)));
+    S.hr+=(98+.26*S.p-S.hr)*.08;S.v=Math.max(8,19+S.p*.055+r(-.6,.6));S.cad=Math.round(r(85,95));
+    S.km+=S.v/3600;S.kcal+=S.p/1000;S.asc+=S.p>240?.3:0;
+    S.pH.push(S.p);if(S.pH.length>1200)S.pH.shift();
+    S.tz[zonaP(S.p)]++;
+    [5,60,300].forEach(function(n){if(S.pH.length>=n){var a=0;for(var k=S.pH.length-n;k<S.pH.length;k++)a+=S.pH[k];a=Math.round(a/n);if(a>S.best[n])S.best[n]=a}});
+    if(S.sin>0){S.sin--;S.edad=Math.min(10,S.edad+2);if(S.sin===0){S.edad=1;aviso("Glucosa de nuevo","Vuelven a llegar las lecturas.","#00c46a")}}
+    if(S.t%2===0)minutoGlucosa();
+    pinta();
+  }
+
+  /* --- dibujo --- */
+  var vista="v-principal";
+  var PAN=["SALIDA","GLUCOSA","ESFUERZO","TIEMPO","ANÁLISIS"];
+  function tile(lab,val,uni,col){return '<small>'+lab+'</small><b>'+val+'</b><em>'+uni+'</em>'}
+  function pinta(){
+    var g=Math.round(S.g),cg=colG(g),zc;
+    $("d-hora").textContent=hhmm(S.reloj);
+    if(S.m==="glu"){zc=cg}
+    else if(S.m==="hr"){zc=ZP[zonaH(S.hr)][1]}
+    else zc=ZP[zonaP(S.p)][1];
+    scr.style.setProperty("--zc",S.m==="glu"?cg:zc);
+    [].forEach.call(document.querySelectorAll("[data-glu]"),function(e){e.textContent=S.sin?"—":g;e.style.color=cg});
+    [].forEach.call(document.querySelectorAll("[data-fle]"),function(e){e.style.transform="rotate("+angulo()+"deg)";e.style.color=cg});
+    document.querySelectorAll(".fcab").forEach(function(e){e.style.background="color-mix(in srgb,"+cg+" 20%,#000)"});
+    if(vista!=="v-principal")return;
+    var num,uni,capl,capv,z=null,zn=0,t1,t2;
+    if(S.m==="glu"){num=S.sin?"—":g;uni="mg/dL";capl="HACE";capv=S.edad+" min";
+      t1=tile("5 min",(trend(5)>0?"+":"")+Math.round(trend(5)),"mg/dL");t2=tile("15 min",(trend(15)>0?"+":"")+Math.round(trend(15)),"mg/dL")}
+    else if(S.m==="pot"){num=S.p;uni="W";zn=zonaP(S.p);z=ZP[zn][0];capl="FTP · MEDIA";capv=Math.round(S.p/FTP*100)+"% 198W";
+      t1=tile("Cadencia",S.cad,"rpm");t2=tile("Pulso",Math.round(S.hr),"ppm")}
+    else if(S.m==="vel"){num=coma(S.v,1);uni="km/h";zn=zonaP(S.p);z=ZP[zn][0];capl="MEDIA · MÁX";capv="31,0 61,9";
+      t1=tile("Potencia",S.p,"W");t2=tile("Pulso",Math.round(S.hr),"ppm")}
+    else{num=Math.round(S.hr);uni="ppm";zn=zonaH(S.hr);z="Z"+(zn+1);capl="MÁX · MEDIA";capv=Math.round(S.hr/HRMAX*100)+"% 146";
+      t1=tile("Potencia",S.p,"W");t2=tile("Velocidad",coma(S.v,1),"km/h")}
+    $("d-num").textContent=num;$("d-uni").textContent=uni;$("d-capl").textContent=capl;$("d-capv").textContent=capv;
+    $("d-t1").innerHTML=t1;$("d-t2").innerHTML=t2;
+    $("d-t1").style.setProperty("--tc",S.m==="glu"?cg:"#19c39a");$("d-t2").style.setProperty("--tc",S.m==="glu"?cg:"#ff5a3c");
+    $("d-ztag").hidden=!z;$("d-ladder").hidden=!z;$("d-flecha").style.display=z?"none":"";
+    if(z){$("d-ztag").textContent=z;var L="";var nz=S.m==="hr"?5:7;for(var k=nz-1;k>=0;k--){var c=S.m==="hr"?["#7fe3c4","#19c39a","#ffe600","#ff8a5c","#ff3b30"][k]:ZP[k][1];L+='<i style="background:'+(k<=zn?c:"#3a3d44")+'"></i>'}$("d-ladder").innerHTML=L}
+    else $("d-flecha").style.transform="rotate("+angulo()+"deg)";
+    [].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.dataset.m===S.m)});
+    $("d-ptit").textContent=PAN[S.panel];$("d-pnum").textContent=(S.panel+1)+"/5";
+    $("d-pan").innerHTML=panel(S.panel);
+  }
+  function svgGlucosa(){
+    var W=300,H=96,lo=40,hi=260,pts=[];
+    function y(v){return (H-6-(v-lo)/(hi-lo)*(H-12)).toFixed(1)}
+    for(var k=0;k<hist.length;k+=5)pts.push([k/(hist.length-1)*(W-26)+2,hist[k]]);
+    pts.push([W-24,Math.round(S.g)]);
+    var s='<svg viewBox="0 0 '+W+' '+(H+12)+'"><rect x="2" y="'+y(180)+'" width="'+(W-26)+'" height="'+(y(70)-y(180))+'" fill="#0e3a24" opacity=".6"/>'+
+      '<line x1="2" x2="'+(W-24)+'" y1="'+y(180)+'" y2="'+y(180)+'" stroke="#ffd400" stroke-dasharray="3 3" stroke-width="1"/><line x1="2" x2="'+(W-24)+'" y1="'+y(70)+'" y2="'+y(70)+'" stroke="#ff5a3c" stroke-dasharray="3 3" stroke-width="1"/>'+
+      '<text x="'+(W-2)+'" y="'+(+y(180)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">180</text><text x="'+(W-2)+'" y="'+(+y(70)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">70</text>'+
+      '<polyline fill="none" stroke="#00c46a" stroke-width="2" points="'+pts.map(function(p){return p[0].toFixed(1)+","+y(p[1])}).join(" ")+'"/>';
+    pts.forEach(function(p,i){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+y(p[1])+'" r="'+(i===pts.length-1?3.6:2)+'" fill="'+colG(p[1])+'"'+(i===pts.length-1?' stroke="#fff" stroke-width="1.5"':'')+'/>'});
+    s+='<text x="2" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-3 H</text><text x="'+((W-26)/3)+'" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-2 H</text><text x="'+((W-26)*2/3)+'" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-1 H</text><text x="'+(W-24)+'" y="'+(H+10)+'" fill="#9aa2ad" font-size="10" text-anchor="middle">AHORA</text></svg>';
+    return s;
+  }
+  function panel(i){
+    if(i===0){var falta=95-S.km;return '<div class="g2">'+
+      '<div class="pt" style="--tc:#a970ff"><small>Tiempo</small><b>'+fmtT(S.t)+'</b><div class="barrita"><i style="width:'+Math.min(100,S.t/9000*100)+'%"></i></div></div>'+
+      '<div class="pt" style="--tc:#4aa3ff"><small>Distancia · quedan '+coma(Math.max(0,falta),1)+'</small><b>'+coma(S.km,2)+'</b><em>km</em><div class="barrita"><i style="width:'+Math.min(100,S.km/95*100)+'%"></i></div></div>'+
+      '<div class="pt" style="--tc:#19c39a"><small>Cadencia</small><b>'+S.cad+'</b><em>rpm</em></div>'+
+      '<div class="pt" style="--tc:#ff9a3d"><small>Calorías</small><b>'+Math.round(S.kcal)+'</b><em>kcal</em></div></div>'}
+    if(i===1){var mn=Math.min.apply(0,hist),mx=Math.max.apply(0,hist),av=Math.round(hist.reduce(function(a,b){return a+b},0)/hist.length),
+      en=Math.round(hist.filter(function(v){return v>=70&&v<=180}).length/hist.length*100);
+      return '<div class="fila4"><div><small>MÍN</small><b>'+mn+'</b></div><div><small>MÁX</small><b>'+mx+'</b></div><div><small>MEDIA</small><b>'+av+'</b></div><div><small>EN RANGO %</small><b>'+en+'</b></div></div><div class="caja">'+svgGlucosa()+'</div>'}
+    if(i===2){var b="",n=30,arr=S.pH.slice(-300);for(var k=0;k<n;k++){var a=0;for(var j=k*10;j<k*10+10;j++)a+=arr[j]||0;a/=10;var hgt=Math.min(70,a/400*70);b+='<rect x="'+(k*10+1)+'" y="'+(72-hgt)+'" width="8" height="'+hgt+'" fill="'+ZP[zonaP(a)][1]+'"/>'}
+      return '<div class="caja" style="margin-top:0"><svg viewBox="0 0 300 74"><line x1="0" x2="300" y1="'+(72-FTP/400*70)+'" y2="'+(72-FTP/400*70)+'" stroke="#fff" stroke-dasharray="3 3" opacity=".6"/>'+b+'</svg></div>'+
+        '<div class="fila4" style="margin-top:2cqw"><div><small>W\' kJ</small><b>13,4</b></div><div><small>PENDIENTE %</small><b>'+coma(S.p/60,1)+'</b></div><div><small>VAM m/h</small><b>'+Math.round(S.p*4.4)+'</b></div><div><small>DESNIVEL m</small><b>'+Math.round(S.asc)+'</b></div></div>'}
+    if(i===3){return '<div class="g2"><div class="pt" style="--tc:#00c46a;display:grid;place-items:center"><svg viewBox="0 0 100 100" style="width:80%"><circle cx="50" cy="50" r="44" fill="none" stroke="#3a3d44" stroke-width="3"/><path d="M50 14 58 30 42 30z" fill="#9aa2ad"/><path d="M50 22 66 66 50 56 34 66z" fill="#00c46a" transform="rotate(-20 50 50)"/></svg></div>'+
+      '<div style="display:grid;gap:1.6cqw;grid-auto-rows:1fr"><div class="pt" style="--tc:#00c46a"><small>Viento de cola</small><b style="color:#00c46a">17</b><em>km/h</em></div><div class="pt" style="--tc:#4aa3ff"><small>Lluvia · ráfagas</small><b>20%</b><em>30 km/h</em></div><div class="pt" style="--tc:#ff9a3d"><small>Temperatura</small><b>19°</b><em>22° a las 13h</em></div></div></div>'}
+    var tot=S.tz.reduce(function(a,b){return a+b},0),z="";
+    S.tz.forEach(function(v,k){z+='<div><span>Z'+(k+1)+'</span><i style="background:'+ZP[k][1]+';width:'+Math.max(2,v/tot*100*2.2).toFixed(0)+'%"></i><span>'+Math.round(v/60)+' min</span></div>'});
+    var np=204+Math.round((S.best[300]-289)/4),ifv=np/FTP;
+    return '<div class="fila4"><div><small>5S W</small><b>'+S.best[5]+'</b></div><div><small>1M W</small><b>'+S.best[60]+'</b></div><div><small>5M W</small><b>'+S.best[300]+'</b></div><div><small>20M W</small><b>'+S.best[1200]+'</b></div></div>'+
+      '<div class="zonas">'+z+'</div><div class="fila4" style="margin-top:1.6cqw"><div><small>NP W</small><b>'+np+'</b></div><div><small>TSS</small><b>'+Math.round(S.t/3600*ifv*ifv*100)+'</b></div><div><small>IF</small><b>'+coma(ifv,2)+'</b></div><div><small>TRABAJO kJ</small><b>'+Math.round(S.kcal)+'</b></div></div>';
+  }
+
+  /* --- comidas --- */
+  var COM=[{n:"Guayaba",r:"1 ud",g:22,c:"#e8527a"},{n:"Gominolas",r:"2 uds",g:9.5,c:"#aa6ef5"},{n:"Gel 2:1",r:"1 gel",g:30,c:"#ff7a3d"},
+           {n:"Gel 45",r:"1 gel",g:45,c:"#ffbe1e"},{n:"Salty Bar",r:"1 barra",g:28,c:"#6ec8ff"},{n:"Otro",r:"cada toque",g:10,c:"#cdcdcd"}];
+  var cuenta=[0,0,0,0,0,0];
+  function gtxt(v){return Math.abs(v-Math.round(v))<.05?String(Math.round(v)):coma(v,1)}
+  function pintaBotones(){
+    $("d-botonera").innerHTML=COM.map(function(c,i){return '<button class="comida" data-i="'+i+'" style="--c:'+c.c+'"><span class="nom">'+c.n+'</span><span class="rac">'+c.r+'</span><span class="gr">+'+gtxt(c.g)+'<em>g</em></span>'+(cuenta[i]?'<span class="x">×'+cuenta[i]+'</span>':'')+'</button>'}).join("");
+  }
+  function pintaComidas(){
+    var tot=S.tomas.reduce(function(a,t){return a+t.g},0),ult=S.tomas[S.tomas.length-1];
+    [].forEach.call(document.querySelectorAll("[data-hc]"),function(e){e.innerHTML=gtxt(tot)+"<em>g</em>"});
+    [].forEach.call(document.querySelectorAll("[data-ult]"),function(e){e.textContent=ult?"última: "+ult.n+" "+gtxt(ult.g)+" g":"todavía nada"});
+    [].forEach.call(document.querySelectorAll("[data-ntomas]"),function(e){e.textContent=S.tomas.length+(S.tomas.length===1?" toma":" tomas")});
+    var d=$("d-deshacer"),p=S.pulsos[S.pulsos.length-1];d.disabled=!p;d.textContent=p?"Deshacer · "+COM[p.i].n+" "+gtxt(COM[p.i].g)+" g":"Deshacer";
+    var L=S.tomas.slice().reverse().slice(0,4);
+    $("d-hlista").innerHTML=L.length?L.map(function(t){return '<div class="hfila'+(t.borrar?" borrar":"")+'" style="--c:'+t.c+'"><div class="q"><b>'+t.n+(t.borrar?" · ¿Borrar?":"")+'</b><small>'+(t.borrar?"Toca otra vez para borrar":t.hora+" · km "+coma(t.km,1))+'</small></div><span class="g">'+gtxt(t.g)+'<em>g</em></span><button class="del" data-id="'+t.id+'">Borrar</button></div>'}).join(""):'<p class="hvacio">Aún no has comido nada. Ve a «Comidas» y toca un botón.</p>';
+  }
+  var idn=0;
+  $("d-botonera").addEventListener("click",function(e){
+    var b=e.target.closest(".comida");if(!b)return;var i=+b.dataset.i,c=COM[i];
+    cuenta[i]++;var ult=S.tomas[S.tomas.length-1],junta=false;
+    if(ult&&ult.i===i&&S.t-ult.tu<=240){ult.g+=c.g;ult.tu=S.t;junta=true}   /* mismo alimento en ≤4 min: una sola toma */
+    else S.tomas.push({id:++idn,i:i,n:c.n,c:c.c,g:c.g,tu:S.t,hora:hhmm(S.reloj),km:S.km});
+    S.pulsos.push({i:i,id:S.tomas[S.tomas.length-1].id});
+    S.ef.push({ini:6,dur:20,tot:c.g*1.5});
+    pintaBotones();var nb=$("d-botonera").querySelector('[data-i="'+i+'"]');nb.classList.add("flash");
+    pintaComidas();toco();
+    $("estado").innerHTML=junta?"Dos toques seguidos de <b>"+c.n+"</b>: se suman en una sola toma ("+gtxt(S.tomas[S.tomas.length-1].g)+" g).":"<b>+"+gtxt(c.g)+" g</b> de "+c.n+". Mira el historial o vuelve al campo principal: en unos minutos lo verás en la glucosa.";
+  });
+  $("d-deshacer").onclick=function(){
+    var p=S.pulsos.pop();if(!p)return;cuenta[p.i]--;S.ef.pop();
+    var t=S.tomas.filter(function(x){return x.id===p.id})[0];if(t){t.g-=COM[p.i].g;if(t.g<.05)S.tomas=S.tomas.filter(function(x){return x!==t})}
+    pintaBotones();pintaComidas();$("estado").innerHTML="Quitada la última: <b>"+COM[p.i].n+"</b>.";
+  };
+  $("d-hlista").addEventListener("click",function(e){
+    var b=e.target.closest(".del");if(!b)return;var id=+b.dataset.id,t=S.tomas.filter(function(x){return x.id===id})[0];if(!t)return;
+    if(t.borrar){S.tomas=S.tomas.filter(function(x){return x!==t});S.pulsos=S.pulsos.filter(function(p){if(p.id===id){cuenta[p.i]--;return false}return true});pintaBotones();$("estado").innerHTML="Toma borrada. Si usas Nightscout, también se borra allí.";}
+    else{t.borrar=true;setTimeout(function(){t.borrar=false;pintaComidas()},3000);$("estado").innerHTML="Para no borrar sin querer, <b>toca otra vez</b> en 3 s.";}
+    pintaComidas();toco();
+  });
+
+  /* --- toques en la pantalla --- */
+  var ORD=["glu","pot","vel","hr"],NOMB={glu:"glucosa",pot:"potencia",vel:"velocidad",hr:"pulso"};
+  function toco(){scr.classList.add("yatocado")}
+  function ponM(m){S.m=m;pinta();toco();$("estado").innerHTML="Número grande: <b>"+NOMB[m]+"</b>. "+(m==="glu"?"Verde en rango, amarillo alto, naranja y rojo bajo.":"El fondo se tiñe del color de tu zona.")}
+  [].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){ponM(c.dataset.m)}});
+  $("d-big").onclick=function(){ponM(ORD[(ORD.indexOf(S.m)+1)%4])};
+  function ponP(d){S.panel=(S.panel+d+5)%5;pinta();toco();$("estado").innerHTML="Panel <b>"+PAN[S.panel].toLowerCase()+"</b> ("+(S.panel+1)+" de 5). Toca las flechas para pasar."}
+  $("d-ant").onclick=function(){ponP(-1)};$("d-sig").onclick=function(){ponP(1)};
+  [].forEach.call(document.querySelectorAll(".pestanas button"),function(t){t.onclick=function(){
+    vista=t.dataset.v;
+    [].forEach.call(document.querySelectorAll(".pestanas button"),function(o){o.setAttribute("aria-selected",o===t?"true":"false")});
+    [].forEach.call(scr.querySelectorAll(".vista"),function(v){v.hidden=v.id!==vista});
+    pinta();pintaComidas();
+    $("estado").innerHTML=vista==="v-comida"?"Toca un botón: <b>suma sus gramos</b>. Dos toques seguidos del mismo cuentan como una sola toma.":vista==="v-historial"?"Cada toma con su hora y su kilómetro. <b>Borrar</b> pide un segundo toque.":"Está funcionando, con datos simulados. <b>Toca la pantalla.</b>";
+  }});
+  [].forEach.call(document.querySelectorAll("[data-prueba]"),function(b){b.onclick=function(){
+    var k=b.dataset.prueba;
+    if(k==="bajando"){S.fuerza=16;S.flags.bajando=0;$("estado").innerHTML="La glucosa empieza a <b>bajar</b>. Mira la flecha: el aviso salta antes de llegar a 70.";}
+    if(k==="sin"){S.sin=8;S.edad=10;aviso("Sin lecturas 10 min","El móvil no manda la glucosa. El GPS va bien.","#9fb0c8");$("estado").innerHTML="Sin lecturas: te dice <b>si falla el GPS o el móvil</b>. En unos segundos vuelven.";}
+    if(k==="comer"){var g1=S.tomas.filter(function(t){return S.t-t.tu<=3600}).reduce(function(a,t){return a+t.g},0);aviso("40 min sin comer","Última hora: "+gtxt(g1)+" g · objetivo 60 g/h.","#c8e928");$("estado").innerHTML="Recordatorio de comer, con <b>los gramos de la última hora</b>.";}
+    if(vista!=="v-principal")document.querySelector('.pestanas [data-v="v-principal"]').click();
+  }});
+
+  pintaBotones();pintaComidas();pinta();
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setInterval(segundo,reduce?3000:1000);
+
+  /* carruseles */
+  [].forEach.call(document.querySelectorAll("[data-carrusel]"),function(c){
+    var p=c.querySelector(".pista");
+    function mueve(d){var f=p.querySelector(".ficha");var w=f?f.getBoundingClientRect().width+18:300;p.scrollBy({left:d*w,behavior:"smooth"})}
+    c.querySelector("[data-ant]").onclick=function(){mueve(-1)};
+    c.querySelector("[data-sig]").onclick=function(){mueve(1)};
+    p.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){mueve(1);e.preventDefault()}if(e.key==="ArrowLeft"){mueve(-1);e.preventDefault()}});
+  });
+  /* las tarjetas de avisos de más abajo también los disparan */
+  [].forEach.call(document.querySelectorAll("[data-ir]"),function(b){b.onclick=function(){
+    $("demo").scrollIntoView({behavior:"smooth",block:"center"});
+    var k=b.dataset.ir;setTimeout(function(){
+      if(k==="baja")aviso("Baja · 66","Por debajo de 70 mg/dL.","#ff5a3c");
+      else if(k==="alta")aviso("Alta · 192","Por encima de 180 mg/dL.","#ffd400");
+      else if(k==="nuevo")aviso("Glucosa de nuevo","Vuelven a llegar las lecturas.","#00c46a");
+      else document.querySelector('[data-prueba="'+k+'"]').click();
+    },450);
+  }});
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var msc=document.getElementById("msc"); if(!msc) return;
+  var cuerpo=document.getElementById("m-cuerpo"),est=document.getElementById("m-estado"),share=document.getElementById("m-share");
+  function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function coma(v,n){return v.toFixed(n).replace(".",",")}
+  function miles(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  function hm(m){return Math.floor(m/60)+" h "+(m%60<10?"0":"")+(m%60)}
+  function sg(v){return (v>0?"+":"")+v}
+  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g>180?"#b46cff":"#3ddc84"}   /* alto en morado, bajo en rojo, en rango verde */
+  function forma(t){return t<=0?0:(t/35)*Math.exp(1-t/35)}
+
+  var SAL=[
+    {f:"Sáb 5 dic",mes:"diciembre",de:"09:05",km:82.0,min:185,des:1187,g0:168,seed:5,tomas:[["Plátano",25,20.1,34],["Gel",30,37.8,21],["Dátiles",20,59.6,-17],["Barrita",25,72.0,14]]},
+    {f:"Dom 29 nov",mes:"noviembre",de:"08:40",km:76.8,min:173,des:980,g0:121,seed:29,tomas:[["Guayabas",22,6,12],["Barrita",25,30,30],["Gel",30,48,38],["Gominolas",19,60,41],["Plátano",25,70,20]]},
+    {f:"Sáb 28 nov",mes:"noviembre",de:"08:15",km:95.3,min:220,des:1320,g0:142,seed:28,tomas:[["Gel",45,24,40],["Bocadillo",40,55,78],["Plátano",25,80,26]]},
+    {f:"Dom 22 nov",mes:"noviembre",de:"09:30",km:61.2,min:141,des:640,g0:134,seed:22,tomas:[["Dátiles",20,25,-10],["Gel",30,45,44]]},
+    {f:"Sáb 15 nov",mes:"noviembre",de:"09:00",km:35.7,min:110,des:925,g0:150,seed:15,tomas:[["Guayabas",22,18,10]]}
+  ];
+  /* una lectura cada medio km, con la subida de cada comida y el bajón del ejercicio */
+  SAL.forEach(function(s,ix){
+    var R=rnd(s.seed),v=s.km/(s.min/60),n=Math.round(s.km*2),g=[],alt=[],ru=0,a=40+R()*60,da=0;
+    for(var i=0;i<=n;i++){
+      var x=i/2,t=x/v*60,base=s.g0+(118-s.g0)*(1-Math.exp(-t/45))-t*.05;
+      s.tomas.forEach(function(o){base+=o[3]*forma((x-o[2])/v*60)});
+      ru+=(R()-.5)*3;ru*=.92;g.push(Math.round(base+ru));
+      da+=(R()-.5)*6;da*=.9;a=Math.max(10,a+da);alt.push(a);
+    }
+    s.v=v;s.g=g;s.alt=alt;s.id=ix;
+    s.rango=Math.round(g.filter(function(y){return y>=70&&y<=180}).length/g.length*100);
+    s.llegar=g[g.length-1];s.hc=s.tomas.reduce(function(a,o){return a+o[1]},0);
+    var p=s.de.split(":");s.ini=+p[0]*60+ +p[1];var fin=s.ini+s.min+12;s.a=Math.floor(fin/60)+":"+(fin%60<10?"0":"")+fin%60;
+    s.T=s.tomas.map(function(o,j){
+      function en(k){var i=Math.min(g.length-1,Math.round(k*2));return g[i]}
+      var k15=v*.25,ant=en(o[2]),tm=Math.round(o[2]/v*60);
+      return{n:o[0],gr:o[1],km:o[2],ant:ant,d15:en(o[2]+k15)-ant,d30:en(o[2]+2*k15)-ant,d45:en(o[2]+3*k15)-ant,
+        w:Math.round(150+R()*65),hr:Math.round(125+R()*35),sube:Math.round(R()*220),tm:tm,hora:s.ini+tm}});
+  });
+
+  var st={tab:"salida",s:0,t:0,c:-1,orden:"recientes",q:""};
+
+  function grafica(s,conBolas,Wd){
+    var W=Wd||320,H=150,L=24,Rr=6,T=8,B=20,g=s.g,mn=Math.min.apply(0,g),mx=Math.max.apply(0,g),lo=Math.min(55,mn-5),hi=Math.max(200,mx+8);
+    function X(k){return L+k/s.km*(W-L-Rr)}function Y(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B)}
+    var amax=Math.max.apply(0,s.alt),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Glucosa por kilómetro">';
+    var pf="M"+X(0)+","+(H-B);s.alt.forEach(function(a,i){pf+=" L"+X(i/2).toFixed(1)+","+(H-B-a/amax*(H-T-B)*.55).toFixed(1)});pf+=" L"+X(s.km)+","+(H-B)+"Z";
+    o+='<path d="'+pf+'" fill="#ffffff" opacity=".1"/>';
+    [70,180].forEach(function(v){o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#9fb0c8" stroke-dasharray="3 3" stroke-width=".8"/><text x="'+(L-4)+'" y="'+(Y(v)+3)+'" fill="#9fb0c8" font-size="8" text-anchor="end">'+v+'</text>'});
+    for(var i=1;i<g.length;i++)o+='<line x1="'+X((i-1)/2).toFixed(1)+'" y1="'+Y(g[i-1]).toFixed(1)+'" x2="'+X(i/2).toFixed(1)+'" y2="'+Y(g[i]).toFixed(1)+'" stroke="'+colG((g[i-1]+g[i])/2)+'" stroke-width="2.4" stroke-linecap="round"/>';
+    var paso=s.km>60?20:10;for(var k=0;k<=s.km;k+=paso)o+='<text x="'+X(k)+'" y="'+(H-6)+'" fill="#9fb0c8" font-size="8" text-anchor="middle">'+k+(k+paso>s.km?" km":"")+'</text>';
+    o+='<circle cx="'+X(s.km)+'" cy="'+Y(g[g.length-1])+'" r="3.4" fill="#fff"/>';
+    if(conBolas)s.T.forEach(function(t,j){var cx=X(t.km),cy=Y(s.g[Math.round(t.km*2)]);o+='<g class="bola" data-t="'+j+'" tabindex="0" role="button" aria-label="Comida '+(j+1)+': '+t.n+'"><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="transparent"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(j===st.t?8.5:7)+'" fill="#c8e928" stroke="'+(j===st.t?"#fff":"#00082e")+'" stroke-width="'+(j===st.t?2:1.5)+'"/><text x="'+cx+'" y="'+(cy+3.4)+'" fill="#00082e" font-size="9" font-weight="800" text-anchor="middle">'+(j+1)+'</text></g>'});
+    return o+'</svg>';
+  }
+  function frase(s,t){
+    var h=t.tm>=60?Math.floor(t.tm/60)+" h "+(t.tm%60<10?"0":"")+t.tm%60:t.tm+" min";
+    return "Tras "+h+" de ruta, tenía "+t.ant+", a los 30 min me "+(t.d30>=0?"subió":"bajó")+" ("+sg(t.d30)+"). En esa media hora iba a "+t.w+" W de media y "+t.hr+" ppm"+(t.sube>=15?", y subí "+t.sube+" m de desnivel.":", casi en llano.");
+  }
+  function hh(m){return Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
+  function vSalida(){
+    var s=SAL[st.s],t=s.T[st.t];
+    return '<button class="m-back" data-act="anio">← Mis salidas</button><div class="m-h">'+s.f+'</div><p class="m-sub">De '+s.de+' a '+s.a+' · Nightscout</p>'+
+      '<div class="m-tiles">'+[["distancia",coma(s.km,1)+" km"],["en movimiento",hm(s.min)],["desnivel",miles(s.des)+" m"],["hidratos",s.hc+" g"],["en rango",s.rango+" %"],["al llegar",s.llegar]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
+      '<div class="m-panel"><div class="t">Glucosa en la ruta<span>mg/dL</span></div>'+grafica(s,true)+'</div>'+
+      '<p class="m-hint">Toca un número de la gráfica.</p>'+
+      '<div class="m-toma" key="'+st.s+"-"+st.t+'"><div class="cab2"><em>'+(st.t+1)+'</em>'+t.n+'<span>'+t.gr+' g</span></div><div class="cu">'+hh(t.hora)+' · km '+coma(t.km,1)+'</div>'+
+      '<div class="m-cajas"><div><small>antes</small><b>'+t.ant+'</b></div><div><small>15 min</small><b>'+sg(t.d15)+'</b></div><div class="ya"><small>30 min</small><b>'+sg(t.d30)+'</b></div><div><small>45 min</small><b>'+sg(t.d45)+'</b></div></div><p>'+frase(s,t)+'</p></div>'+
+      '<button class="m-boton" data-act="compartir">Compartir mi salida</button>';
+  }
+  function vMapa(){
+    var s=SAL[st.s];
+    return '<div class="m-h" style="font-size:8cqw">'+s.f+'</div><p class="m-sub">'+coma(s.km,1)+' km · la ruta del color de tu glucosa</p>'+
+      '<div class="m-mapa"><svg id="m-svgmapa" viewBox="0 0 320 300" aria-label="Mapa de la ruta coloreado por glucosa"></svg><span class="cred">Esri, HERE, Garmin, © OpenStreetMap</span></div>'+
+      '<div class="m-leyenda"><span><i style="background:#ff5a3c"></i>bajo 70</span><span><i style="background:#3ddc84"></i>en rango</span><span><i style="background:#b46cff"></i>alto 180</span><span><i style="background:#c8e928;border-radius:50%;width:1.8cqw;height:1.8cqw"></i>comidas</span></div>'+
+      '<p class="m-sub" style="margin-top:3cqw">El principio y el final de la ruta no salen: así nadie ve dónde vives.</p>'+
+      '<button class="m-boton sec" data-act="redibuja">↻ Dibujar otra vez</button>';
+  }
+  var anim=null;
+  function dibujaMapa(){
+    var s=SAL[st.s],svg=document.getElementById("m-svgmapa");if(!svg)return;
+    var R=rnd(s.seed*7),ph=R()*6,P=[],N=220;
+    for(var i=0;i<=N;i++){var u=i/N,a=u*Math.PI*2,r=1+.22*Math.sin(3*a+ph)+.09*Math.sin(7*a+ph*2);P.push([160+118*r*Math.cos(a),150+100*r*Math.sin(a)])}
+    var fondo="";for(var k=0;k<9;k++){var y=R()*300,x=R()*320;fondo+='<path d="M0 '+y.toFixed(0)+' Q160 '+(y+(R()-.5)*120).toFixed(0)+' 320 '+(R()*300).toFixed(0)+'" stroke="#2c3138" stroke-width="'+(1+R()*2).toFixed(1)+'" fill="none"/>';fondo+='<circle cx="'+x.toFixed(0)+'" cy="'+(R()*300).toFixed(0)+'" r="'+(3+R()*5).toFixed(0)+'" fill="#2a2f36"/>'}
+    svg.innerHTML=fondo+'<g id="m-ruta"></g><g id="m-marcas"></g>';
+    var g=svg.querySelector("#m-ruta"),m=svg.querySelector("#m-marcas"),i0=Math.round(N*.06),i1=Math.round(N*.94),i=i0;
+    function val(u){return s.g[Math.min(s.g.length-1,Math.round(u*(s.g.length-1)))]}
+    cancelAnimationFrame(anim);
+    (function paso(){
+      var hasta=Math.min(i1,i+4),h="";
+      for(;i<hasta;i++)h+='<line x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[i+1][0].toFixed(1)+'" y2="'+P[i+1][1].toFixed(1)+'" stroke="'+colG(val(i/N))+'" stroke-width="5" stroke-linecap="round"/>';
+      g.insertAdjacentHTML("beforeend",h);
+      s.T.forEach(function(t,j){var k=Math.round(t.km/s.km*N);if(k<i&&k>=i-4&&k>=i0){m.insertAdjacentHTML("beforeend",'<circle cx="'+P[k][0].toFixed(1)+'" cy="'+P[k][1].toFixed(1)+'" r="8" fill="#c8e928" stroke="#00082e" stroke-width="1.5"/><text x="'+P[k][0].toFixed(1)+'" y="'+(P[k][1]+3.5).toFixed(1)+'" font-size="10" font-weight="800" text-anchor="middle" fill="#00082e">'+(j+1)+'</text>')}});
+      if(i<i1)anim=requestAnimationFrame(paso);
+    })();
+  }
+  var CM=[{n:"Bocadillo",v:1,g:40,m:78,lo:78,hi:78,p:20,pk:35},{n:"Gominolas",v:1,g:19,m:41,lo:41,hi:41,p:22,pk:25},{n:"Gel",v:5,g:30,m:40,lo:21,hi:50,p:13,pk:30},
+          {n:"Barrita",v:2,g:25,m:34,lo:30,hi:38,p:14,pk:35},{n:"Plátano",v:4,g:25,m:26,lo:10,hi:37,p:10,pk:35},{n:"Guayabas",v:2,g:22,m:11,lo:10,hi:12,p:5,pk:30},{n:"Dátiles",v:2,g:20,m:-14,lo:-17,hi:-10,p:-7,pk:30}];
+  function palabras(c){if(c.v<3)return"Pocas veces aún";return c.m>15?"Casi siempre me sube":c.m<-5?"Casi siempre me baja":"Casi no me la mueve"}
+  function colC(m){return Math.abs(m)<5?"#eef2f7":m>0?"#c8e928":"#ff8a5c"}
+  function vComidas(){
+    var o='<div class="m-h" style="font-size:8cqw;margin-top:2cqw">¿Cuánto me sube cada alimento?</div><p class="m-sub">A la media hora de comerlo, en bici. De lo que más sube a lo que menos. Toca uno.</p><div class="m-panel" style="padding:1cqw 3cqw">';
+    CM.forEach(function(c,i){
+      var w=Math.abs(c.m)*.6,left=c.m>=0?38:38-w,cc=colC(c.m),sq="";for(var k=0;k<c.v;k++)sq+="■";
+      var pts=[];for(var t=0;t<=60;t+=3){var val=c.m*forma(t*35/c.pk);pts.push([10+t/60*280,30-val*.3])}
+      var cur='<svg viewBox="0 0 300 64"><line x1="10" x2="290" y1="30" y2="30" stroke="#4b5a82"/><line x1="150" x2="150" y1="2" y2="54" stroke="#9fb0c8" stroke-dasharray="3 3"/><text x="152" y="62" fill="#9fb0c8" font-size="8">30 min</text><text x="10" y="62" fill="#9fb0c8" font-size="8">al comer</text><text x="290" y="62" fill="#9fb0c8" font-size="8" text-anchor="end">60 min</text>'+
+        '<polyline fill="none" stroke="'+cc+'" stroke-width="2.4" points="'+pts.map(function(p){return p[0].toFixed(1)+","+Math.max(3,Math.min(56,p[1])).toFixed(1)}).join(" ")+'"/></svg>';
+      o+='<button class="m-fila'+(st.c===i?" on":"")+'" data-c="'+i+'" aria-expanded="'+(st.c===i)+'"><span class="a"><b>'+c.n+'</b><span>'+c.v+(c.v===1?" vez":" veces")+' · '+c.g+' g de media</span></span><span class="fr">'+palabras(c)+' <span style="color:#9fb0c8;letter-spacing:.1em">'+sq+'</span></span>'+
+        '<span class="barra"><span class="eje"></span><span class="val" style="left:'+left+'%;width:'+w+'%;background:'+cc+'"></span><span class="num" style="left:'+(c.m>=0?left+w+2:left-11)+'%;color:'+cc+'">'+sg(c.m)+'</span></span>'+
+        '<span class="abre">'+cur+'<p>'+(c.m>=0?"Pico a los "+c.pk+" min. ":"Lo más bajo a los "+c.pk+" min. ")+(c.v>1?"Entre "+sg(c.lo)+" y "+sg(c.hi)+" · ":"Una sola vez · ")+sg(c.p)+" por cada 10 g.</p></span></button>";
+    });
+    return o+'</div>';
+  }
+  function vAnio(){
+    var km=0,mi=0,de=0,hc=0,rg=0;SAL.forEach(function(s){km+=s.km;mi+=s.min;de+=s.des;hc+=s.hc;rg+=s.rango*s.min});
+    var q=st.q.trim().toLowerCase(),L=SAL.filter(function(s){if(!q)return true;var txt=(s.f+" "+s.mes+" "+coma(s.km,1)+" km "+s.tomas.map(function(o){return o[0]}).join(" ")).toLowerCase();return txt.indexOf(q)>=0});
+    if(st.orden==="peor")L.sort(function(a,b){return a.rango-b.rango});else if(st.orden==="mejor")L.sort(function(a,b){return b.rango-a.rango});else if(st.orden==="largas")L.sort(function(a,b){return b.km-a.km});
+    return '<div class="m-h" style="font-size:9cqw;margin-top:2cqw">Mi 2026 en bici</div>'+
+      '<div class="m-tiles">'+[["salidas",SAL.length],["distancia",Math.round(km)+" km"],["desnivel",miles(de)+" m"],["en movimiento",hm(mi)],["en rango",Math.round(rg/mi)+" %"],["hidratos",hc+" g"]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
+      '<input class="m-buscar" id="m-q" type="search" placeholder="Buscar: día, mes, comida, km…" value="'+st.q.replace(/"/g,"&quot;")+'" aria-label="Buscar salidas">'+
+      '<div class="m-orden">'+[["recientes","más recientes"],["peor","peor rango primero"],["mejor","mejor rango"],["largas","más largas"]].map(function(x){return '<button data-orden="'+x[0]+'" class="'+(st.orden===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+      '<div id="m-res">'+lista(L,q)+'</div>';
+  }
+  function lista(L,q){
+    if(!L.length)return '<p class="m-vacio">Ninguna salida con «'+q.replace(/</g,"&lt;")+'». Prueba con «gel», «nov» u «82».</p>';
+    return L.map(function(s){var c=s.rango>=90?"#c8e928":s.rango>=80?"#ffe08a":"#ffb4a0";return '<button class="m-sal" data-s="'+s.id+'"><span class="a"><b>'+s.f+'</b><span style="background:'+c+'">'+s.rango+' % en rango</span></span><small>'+coma(s.km,1)+' km · '+hm(s.min)+' · '+s.tomas.length+(s.tomas.length===1?" toma":" tomas")+' · '+s.hc+' g</small></button>'}).join("");
+  }
+  function verShare(){
+    var s=SAL[st.s];
+    share.innerHTML='<div style="width:100%"><div class="m-card"><span class="p">Mi salida del '+s.f.toLowerCase()+'</span><h4>'+Math.round(s.km)+' km con diabetes tipo 1</h4><div class="cif">'+
+      [["km",coma(s.km,1)],["tiempo",hm(s.min)],["desnivel",miles(s.des)+" m"],["hidratos",s.hc+" g"],["en rango",s.rango+" %"],["al llegar",s.llegar]].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+
+      '</div>'+grafica(s,false)+'<div class="fir">@pablomuelascc</div></div><p class="nota2">Así queda la imagen para compartir. El principio y el final de la ruta no salen.</p><div style="text-align:center"><button class="m-cerrar" data-act="cerrar">Cerrar</button></div></div>';
+    share.hidden=false;
+  }
+  var TXT={salida:"Tu salida, con la glucosa por km. <b>Toca un número</b> de la gráfica.",mapa:"El mapa se dibuja del color de tu glucosa.",comidas:"<b>Toca un alimento</b> para ver su curva.",anio:"<b>Busca</b> o cambia el orden. Toca una salida para abrirla."};
+  function pinta(){
+    var f={salida:vSalida,mapa:vMapa,comidas:vComidas,anio:vAnio}[st.tab];cuerpo.innerHTML=f();
+    [].forEach.call(msc.querySelectorAll(".m-nav button"),function(b){b.classList.toggle("on",b.dataset.mt===st.tab)});
+    [].forEach.call(document.querySelectorAll(".m-lista button"),function(b){b.setAttribute("aria-selected",b.dataset.mt===st.tab?"true":"false")});
+    if(st.tab==="mapa")dibujaMapa();
+  }
+  function ir(tab,txt){st.tab=tab;share.hidden=true;pinta();cuerpo.scrollTop=0;est.innerHTML=txt||TXT[tab]}
+  [].forEach.call(document.querySelectorAll("[data-mt]"),function(b){b.addEventListener("click",function(){ir(b.dataset.mt)})});
+  function accion(e){
+    var b=e.target.closest("[data-t],[data-act],[data-c],[data-orden],[data-s]");if(!b||!msc.contains(b))return;
+    if(b.dataset.t!=null){st.t=+b.dataset.t;var y=cuerpo.scrollTop;pinta();cuerpo.scrollTop=y;var t=SAL[st.s].T[st.t];est.innerHTML="Comida "+(st.t+1)+": <b>"+t.n+"</b>, a los 30 min "+sg(t.d30)+" mg/dL.";return}
+    var a=b.dataset.act;
+    if(a==="anio")return ir("anio");
+    if(a==="compartir"){verShare();est.innerHTML="La imagen para compartir, firmada por @pablomuelascc.";return}
+    if(a==="cerrar"){share.hidden=true;return}
+    if(a==="redibuja"){dibujaMapa();return}
+    if(b.dataset.c!=null){var i=+b.dataset.c;st.c=st.c===i?-1:i;var y2=cuerpo.scrollTop;pinta();cuerpo.scrollTop=y2;if(st.c>=0)est.innerHTML="<b>"+CM[i].n+"</b>: "+sg(CM[i].m)+" mg/dL a la media hora, de media.";return}
+    if(b.dataset.orden){st.orden=b.dataset.orden;pinta();return}
+    if(b.dataset.s!=null){st.s=+b.dataset.s;st.t=0;ir("salida","Abierta la salida del <b>"+SAL[st.s].f.toLowerCase()+"</b>. Toca un número de la gráfica.")}
+  }
+  msc.addEventListener("click",accion);
+  msc.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".bola")){e.preventDefault();accion(e)}});
+  cuerpo.addEventListener("input",function(e){if(e.target.id==="m-q"){st.q=e.target.value;var q=st.q.trim().toLowerCase();
+    var L=SAL.filter(function(s){if(!q)return true;return (s.f+" "+s.mes+" "+coma(s.km,1)+" km "+s.tomas.map(function(o){return o[0]}).join(" ")).toLowerCase().indexOf(q)>=0});
+    if(st.orden==="peor")L.sort(function(a,b){return a.rango-b.rango});else if(st.orden==="mejor")L.sort(function(a,b){return b.rango-a.rango});else if(st.orden==="largas")L.sort(function(a,b){return b.km-a.km});
+    document.getElementById("m-res").innerHTML=lista(L,q)}});
+  pinta();
+})();
+</script>
+<script>
+/* el GPS y el móvil se tocan solos hasta que alguien los toca */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  function q(s){return document.querySelector(s)}
+  function auto(zona,raiz,marco,dedo,pill,txt,pasos){
+    if(!zona||!raiz||!dedo||!("IntersectionObserver" in window))return;
+    var i=0,tm=null,parado=false,visible=false,andando=false;
+    marco.classList.add("toca");
+    function para(e){if(e&&e.isTrusted===false)return;if(parado)return;parado=true;clearTimeout(tm);dedo.classList.remove("ver");marco.classList.remove("toca");pill.classList.add("usado");pill.querySelector("span").textContent=txt}
+    zona.addEventListener("pointerdown",para,true);zona.addEventListener("keydown",para,true);
+    function sigue(){
+      andando=false;if(parado||!visible)return;andando=true;
+      var p=pasos[i++%pasos.length],el=q(p.s);
+      if(!el){tm=setTimeout(sigue,200);return}
+      var r=el.getBoundingClientRect(),R=raiz.getBoundingClientRect();
+      if(!r.width){tm=setTimeout(sigue,200);return}
+      dedo.style.left=(r.left-R.left+r.width*(p.x||.5))+"px";dedo.style.top=(r.top-R.top+r.height*(p.y||.5))+"px";dedo.classList.add("ver");
+      tm=setTimeout(function(){
+        if(parado)return;dedo.classList.remove("pulsa");void dedo.offsetWidth;dedo.classList.add("pulsa");
+        el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
+        tm=setTimeout(sigue,p.w||1700);
+      },850);
+    }
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!andando&&!parado)tm=setTimeout(sigue,700);else if(!visible){clearTimeout(tm);andando=false}},{threshold:.55}).observe(raiz);
+  }
+  auto(q("#demo"),q("#scr"),q(".karoo"),q("#dedo-k"),q("#pill-k"),"Así se usa. Sigue probando",[
+    {s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-sig"},{s:"#d-sig",w:2600}]);
+  auto(q(".movil-dos"),q("#msc"),q(".tel"),q("#dedo-m"),q("#pill-m"),"Así funciona. Sigue probando",[
+    {s:'#msc .bola[data-t="1"]'},{s:'#msc .bola[data-t="2"]'},{s:'#msc .bola[data-t="3"]',w:2200},
+    {s:'#msc .m-nav [data-mt="comidas"]'},{s:'#msc .m-fila[data-c="2"]',x:.3,y:.2,w:2400},
+    {s:'#msc .m-nav [data-mt="mapa"]',w:3600},{s:'#msc .m-nav [data-mt="anio"]'},{s:'#msc [data-orden="peor"]',w:2200},
+    {s:'#msc .m-nav [data-mt="salida"]'},{s:'#msc .bola[data-t="0"]',w:2400}]);
+})();
+</script>
 </body>
 </html>
