@@ -142,7 +142,7 @@ details[open]{border-color:#00082e;border-top:2px solid #00082e}
     { id: "brazo", t: "sensor", q: "¿Qué llevas en el brazo?", k: "Un sensor de glucosa",
       r: ["Es un FreeStyle Libre 2. Soy diabético tipo 1: mi páncreas no produce insulina, así que vigilo la glucosa todo el día.",
           "El sensor la mide sin pinchazos y la manda al móvil por Bluetooth. Del móvil va al GPS, al reloj o a la pulsera, y la veo mientras pedaleo.",
-          "Me lo da la seguridad social y dura unos 14 días."] },
+          "Me lo da la sanidad pública (la Seguridad Social, en España) y dura unos 14 días."] },
     { id: "fiable", t: "sensor", q: "¿Es fiable? ¿Lo has comparado con el dedo?", k: "Sí, muy parecido",
       r: ["Lo he comparado con la glucemia en el dedo y los valores son muy parecidos.",
           "Un detalle: el sensor mide el líquido de debajo de la piel, no la sangre, y va unos minutos por detrás. Si la glucosa baja rápido (subiendo un puerto, por ejemplo), el dedo lo ve antes.",
@@ -154,12 +154,12 @@ details[open]{border-color:#00082e;border-top:2px solid #00082e}
       r: ["El reloj o el GPS solo enseñan lo que mide el sensor. Mi montaje: FreeStyle Libre 2 (el que mide) → xDrip+ en el móvil (recibe y reparte los datos) → Nightscout (mi web con todas mis lecturas) → Hammerhead Karoo 2 (la enseña en pantalla)."] },
     { id: "xdrip", t: "sensor", q: "¿Por qué usas xDrip+ y no la app oficial?", k: "Por todo lo que permite",
       r: ["xDrip+ tiene mucha más configuración, muy buenas predicciones de subidas y bajadas, y se conecta fácil con relojes y con Nightscout.",
-          "La app oficial (LibreView) la tengo porque comparte los datos con el endocrino. Pero yo soy fan de xDrip+."] },
+          "La app oficial (FreeStyle LibreLink) la tengo porque manda los datos a LibreView, que es lo que ve el endocrino. Pero yo soy fan de xDrip+."] },
 
     { id: "gps", img: "gps", t: "gps", q: "¿Cómo ves la glucosa en el GPS?", k: "Depende de tu sensor y tu GPS",
       r: ["Depende del sensor y del GPS que tengas: se hace de una forma u otra, o directamente no se puede.",
-          "En mi caso: el Libre 2 se conecta con xDrip+ en el móvil, xDrip+ sube los datos a Nightscout y mi Karoo 2 los lee de ahí con una app. Todo gratis."],
-      l: [GUIA, "Mira el camino más sencillo para tu equipo en mi guía"] },
+          "En mi caso: el Libre 2 se conecta con xDrip+ en el móvil, xDrip+ sube los datos a Nightscout y mi Karoo 2 los lee de ahí con mi app, Glucose Dash. Todo gratis."],
+      l: [GUIA, "Mira el camino más sencillo para tu equipo en mi guía"], l2: ["https://pablomuelas.cc/glucose-dash/", "Glucose Dash, mi app para el Karoo y el Garmin"] },
     { id: "garmin", t: "gps", q: "¿Se puede ver en mi Garmin?", k: "Sí, y es fácil",
       r: ["Con Libre: la app LibreLinkUp en el móvil y la app CGM Connect en el Garmin. Varios seguidores ya lo tienen puesto, también en el Edge.",
           "Con Dexcom es aún más directo: tiene su propia app o campo de datos para Garmin.",
@@ -182,7 +182,7 @@ details[open]{border-color:#00082e;border-top:2px solid #00082e}
           "Las subidas gastan más hidratos y la glucosa baja más: por eso me gusta conocer la ruta antes de salir, para saber cuándo comer."] },
     { id: "comer", img: "comer", t: "bici", q: "¿Qué comes en ruta?", k: "De todo un poco",
       r: ["Llevo hidratos de absorción rápida y lenta para tomar según el momento: geles (sobre todo de 45 g), guayaba, gominolas, barritas…",
-          "En las tiradas largas llevo un bidón de agua y otro con hidratos. En una salida de 130 km comí unos 180 g de hidratos en 5 horas, con la glucosa en rango todo el rato.",
+          "En las tiradas largas llevo un bidón de agua y otro con hidratos. En la brevet de 200 km comí unos 198 g de hidratos en algo más de 7 horas, con la glucosa en rango el 89 % del tiempo.",
           "Cada cuerpo es un mundo: esto es lo que me funciona a mí."] },
     { id: "sube", t: "bici", q: "¿No te agobia ver la glucosa alta dándole duro?", k: "No",
       r: ["Suele ser algo momentáneo: por ejemplo, una fruta antes de salir sabiendo que con el entreno me va a bajar.",
@@ -201,7 +201,7 @@ details[open]{border-color:#00082e;border-top:2px solid #00082e}
       r: ["Siempre ha estado en torno al 6 % o por debajo. El endocrino dice que da gusto verme."],
       c: "Que no nos falte la insulina ni las ganas de rodar 💪" },
     { id: "todo", img: "todo", t: "diabetes", q: "¿Se puede hacer deporte con diabetes tipo 1?", k: "Se puede hacer de todo",
-      r: ["Claro que se puede hacer de todo, solo que con un poquito más de cuidado y control 😂",
+      r: ["Claro que se puede hacer de todo, solo que con un poquito más de cuidado y control 💪",
           "Para mí, ver la glucosa en marcha en el GPS fue un antes y un después."] },
   ];
 
@@ -229,7 +229,7 @@ details[open]{border-color:#00082e;border-top:2px solid #00082e}
     p.r.forEach(x => { const e = document.createElement("p"); marca(e, x); a.append(e); });
     if (p.c) { const e = document.createElement("p"); e.className = "cita"; e.textContent = "«" + p.c + "»"; a.append(e); }
     const pie = document.createElement("div"); pie.className = "pie";
-    if (p.l) { const e = document.createElement("a"); e.href = p.l[0]; e.target = "_blank"; e.rel = "noopener"; e.textContent = p.l[1] + " →"; pie.append(e); } else pie.append(document.createElement("span"));
+    if (p.l) { [p.l, p.l2].filter(Boolean).forEach(l => { const e = document.createElement("a"); e.href = l[0]; e.target = "_blank"; e.rel = "noopener"; e.textContent = l[1] + " →"; pie.append(e); }); } else pie.append(document.createElement("span"));
     const b = document.createElement("button"); b.type = "button"; b.className = "copiar"; b.textContent = "Copiar enlace";
     b.addEventListener("click", async () => {
       const url = location.href.split("#")[0] + "#" + p.id;
