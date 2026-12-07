@@ -282,7 +282,7 @@ function rutas(s, e) {
               "Entra en la app con tu cuenta de LibreLinkUp.", sitio(e, "la app")],
       retraso: "Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.",
       nota: "Sugar Sense es gratis de instalar, pero para ver la glucosa en directo en el Garmin pide su suscripción Premium (unos 40 $ al año, con 7 días de prueba). En los Edge, su campo de datos va en el 540, 550, 840, 850, 1040, 1050, Explore 2 y MTB.",
-      cita: "Con la app librelinkup en el móvil y la app cgm connect en el garmin. Varios seguidores ya lo tienen puesto. Es fácil!",
+      cita: "Con la app LibreLinkUp en el móvil y la app CGM Connect en el Garmin. Varios seguidores ya lo tienen puesto. ¡Es fácil!",
       f: [F.sugar, F.sugarApp, F.cgmplus, F.wfCampos] });
     if (s === "dexcom") L.push({ id: "dexcom_oficial", nivel: "ok", android: false, internet: true,
       t: "App oficial de Dexcom para Garmin",
@@ -290,7 +290,7 @@ function rutas(s, e) {
               "Desde Connect IQ, instala la app de Dexcom. En los Edge solo funciona el campo de datos, no el widget.",
               sitio(e, "Dexcom"), "Si sale «--», activa Dexcom Share con al menos un seguidor."],
       retraso: "Va por la nube de Dexcom: necesita cobertura en el móvil.",
-      cita: "Con el dexcom tienes que tenerlo «fácil», porque tienes un método directo.",
+      cita: "Con el Dexcom tienes que tenerlo «fácil», porque tienes un método directo.",
       nota: "En el grupo NightScout España hay quien tiene cortes con la app oficial y le va más fino con xDrip+ en modo «Companion App», que coge los datos de la app de Dexcom (solo Android).",
       f: [F.dexcom, F.garminForo] });
     if (libre || s === "dexcom" || s === "otro" || s === "sibionics") L.push({ id: s === "sibionics" ? "sibi_jug" : "xdrip_local", nivel: "mid", android: true, internet: false,
@@ -355,9 +355,9 @@ function rutas(s, e) {
     if (libre || s === "dexcom" || s === "otro" || s === "sibionics" || s === "medtronic") L.push({ id: "pablo", nivel: "mid", android: true, internet: true,
       t: "Mi montaje: xDrip+ → Nightscout → Karoo",
       pasos: [`En el móvil Android: ${lector}.`, "En xDrip+, activa la subida a Nightscout (tu propia web con tus lecturas).",
-              "En el Karoo, instala una app o extensión que lea Nightscout (GluKaMon sirve) y añade el campo."],
+              "En el Karoo, instala una app o extensión que lea Nightscout (GluKaMon sirve, o mi app Glucose Dash, en beta) y añade el campo."],
       retraso: "Va por Internet; a cambio tienes todo tu historial en Nightscout.",
-      cita: "Uso el sensor freestyle libre 2 que se conecta con la app del móvil xDrip y ahí sube los datos a nightscout, luego mi GPS (hammerhead karoo 2) lee los datos de mi nightscout.",
+      cita: "Uso el sensor FreeStyle Libre 2, que se conecta con la app del móvil xDrip+, y ahí sube los datos a Nightscout. Luego mi GPS (Hammerhead Karoo 2) lee los datos de mi Nightscout.",
       f: s === "medtronic" ? [F.xdrip, F.carelink] : [F.xdrip] });
     L.push({ id: "enhanced", nivel: "mid", android: true, internet: false,
       t: "Enhance-d Club Glucose con xDrip+ dentro del Karoo",
@@ -382,7 +382,7 @@ function rutas(s, e) {
   if (e === "chinos") L.push({ id: "chinos", nivel: "no", android: false, internet: false, t: "Con estos GPS, hoy no se puede",
     pasos: ["Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.", "Alternativa: llévala en un reloj o una pulsera.",
             "Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla."],
-    cita: "Con bryton a día de hoy no se puede. Otras marcas como magene, geoid, Coospo tampoco. Wahoo, garmin, hammerhead karoo sí", f: [] });
+    cita: "Con Bryton a día de hoy no se puede. Otras marcas como Magene, Geoid o Coospo tampoco. Wahoo, Garmin y Hammerhead Karoo sí.", f: [] });
   if (e === "suunto") L.push({ id: "suunto", nivel: "no", android: false, internet: false, t: "Con Suunto, Coros o Polar, de momento no",
     pasos: ["Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.",
             "Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.",
@@ -474,7 +474,7 @@ function rutas(s, e) {
               e === "pulsera" ? "Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China." : "",
               e === "pulsera" ? "Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil." : "",
               s === "libre3" || s === "libre2" ? "Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj." : ""].filter(Boolean),
-      retraso: "Por Bluetooth: casi en directo y sin cobertura.", cita: "Yo antes tenía la glucosa puesta en una xiaomi miband 4",
+      retraso: "Por Bluetooth: casi en directo y sin cobertura.", cita: "Yo antes tenía la glucosa puesta en una Xiaomi Mi Band 4",
       f: [F.xdrip, F.watchdrip, F.juggluco, F.jugWatch] });
     else L.push({ id: "pulsera_no", nivel: "mid", android: true, internet: true, t: "xDrip+ como seguidor de CareLink → pulsera",
       pasos: ["En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» (añade antes un seguidor en tu app de Medtronic).",
@@ -715,7 +715,8 @@ function pinta() {
         h("li", {}, "Solo una app puede conectarse por Bluetooth al sensor a la vez: si usas xDrip+ o Juggluco, la app oficial deja de recibir del sensor."),
         h("li", {}, "Lo que ves en el GPS o en el reloj es para mirar, no para decidir dosis: si algo no te cuadra con cómo te encuentras, mídete en el dedo."))),
     h("footer", {},
-      h("span", {}, h("b", {}, "Así lo tengo yo: "), "FreeStyle Libre 2 → xDrip+ en el móvil (Android) → Nightscout → Hammerhead Karoo 2."),
+      h("span", {}, h("b", {}, "Así lo tengo yo: "), "FreeStyle Libre 2 → xDrip+ en el móvil (Android) → Nightscout → Hammerhead Karoo 2, con mi app ",
+        h("a", { href: "https://pablomuelas.cc/glucose-dash/", target: "_blank", rel: "noopener" }, "Glucose Dash"), " (también para Garmin Edge)."),
       h("span", {}, "Casi todas son apps de terceros, no oficiales (las de Dexcom sí lo son). Esta guía no sustituye a tu equipo médico."),
       h("span", {}, "¿Más dudas? ", h("a", { href: PREG, target: "_blank", rel: "noopener" }, "Lo que más me preguntáis"), "."),
       h("span", {}, "Revisado el " + REVISADO + ". ¿Algo ha cambiado o tu combinación no sale? ",
