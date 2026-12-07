@@ -81,7 +81,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scr button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .scr .vista[hidden]{display:none}
 .scr .vista{position:absolute;inset:0}
-.top{position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
+.top{cursor:pointer;position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
 .st{position:absolute;right:3cqw;top:1.8cqw;font:600 3.6cqw/1 var(--f-tit);color:#e6e9ee;display:flex;gap:3cqw}
 .chips{position:absolute;left:2.4cqw;top:7.5cqw;display:flex;gap:1.3cqw}
 .chip{font:700 3.7cqw/1 var(--f-tit)!important;padding:1.7cqw 2.4cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
@@ -289,6 +289,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes pulsa{0%{transform:scale(1)}35%{transform:scale(.72);box-shadow:0 0 0 0 rgba(200,233,40,.9)}100%{transform:scale(1);box-shadow:0 0 0 9cqw rgba(200,233,40,0)}}
 .karoo.toca,.tel.toca{animation:aro 2.4s ease-in-out infinite}
 @keyframes aro{50%{box-shadow:0 0 0 2px #33363d,0 0 0 9px rgba(200,233,40,.45),0 30px 60px -20px rgba(0,0,0,.6)}}
+/* llamadas a probar */
+.boton svg{width:20px;height:20px;transform:rotate(-12deg);flex:none}
+.boton.grande{font-size:1.02rem;padding:15px 20px;box-shadow:0 10px 26px -12px rgba(200,233,40,.9)}
+.llamada{position:relative;margin:0 0 6px;background:var(--lima);color:var(--tinta);border-radius:14px;padding:12px 20px 13px;text-align:center;display:grid;gap:4px;max-width:340px;box-shadow:0 14px 30px -14px rgba(200,233,40,.9);animation:llama 1.6s ease-in-out infinite}
+.llamada::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--lima)}
+.llamada b{display:flex;align-items:center;justify-content:center;gap:8px;font:800 1.55rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.01em}
+.llamada b svg{width:24px;height:24px;transform:rotate(-12deg)}
+.llamada small{font:600 .86rem/1.3 var(--f-txt)}
+.llamada.usado{animation:none}
+.franja{background:var(--lima);padding-block:26px}
+.franja .envol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.franja-txt{font-size:1.12rem;max-width:58ch;min-width:0}
+.franja-txt b{font:800 1.5rem/1 var(--f-tit);text-transform:uppercase;margin-right:6px}
+.franja-bot{display:flex;flex-wrap:wrap;gap:10px}
+.franja .boton{background:var(--tinta);color:#fff}
+.franja .boton:hover{background:#13235a}
+.franja .boton.linea{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.karoo.foco,.tel.foco{animation:foco 1s ease-out 2}
+@keyframes foco{0%{box-shadow:0 0 0 2px #33363d,0 0 0 0 rgba(200,233,40,.95)}100%{box-shadow:0 0 0 2px #33363d,0 0 0 26px rgba(200,233,40,0)}}
 /* manual en tres toques */
 .toques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .toque{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
@@ -402,7 +421,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <a href="#movil">App del móvil</a>
       <a href="#instalar">Instalar</a>
     </nav>
-    <a class="boton" href="#instalar">Pruébala gratis</a>
+    <a class="boton" href="#gps" data-probar="k">Pruébala aquí</a>
   </div>
 </header>
 
@@ -414,16 +433,16 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <h1>Pedalea viendo <em>tu glucosa.</em></h1>
       <p class="entra">Tu glucosa, potencia, pulso y velocidad a todo color en el GPS, con avisos que suenan y un toque para apuntar lo que comes.</p>
       <div class="botones">
-        <a class="boton" href="#karoo">Instalar en el Karoo</a>
-        <a class="boton linea" href="#garmin">Instalar en el Garmin</a>
+        <a class="boton grande" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Pruébala aquí: toca el GPS</a>
+        <a class="boton linea" href="#instalar">Instalarla</a>
       </div>
       <p class="precio"><b>Gratis.</b> Sin cuentas, sin suscripción y sin servidores míos por medio.</p>
       <p class="quien">Soy Pablo, <a href="/">@pablomuelascc</a>. Hago ciclismo con diabetes tipo 1 y quería ver mi glucosa sin sacar el móvil y apuntar cada gel sin parar. Me hice esta app y ahora la puede usar cualquiera.</p>
     </div>
 
     <div class="demo" id="demo">
-      <p class="prueba-ya" id="pill-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Pruébala: toca la pantalla</span></p>
-      <div class="karoo">
+      <p class="llamada" id="pill-k"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Este GPS funciona</span></b><small>Tócalo: cambia el número, pasa de panel o apunta una comida.</small></p>
+      <div class="karoo" id="gps">
         <div class="scr" id="scr" aria-label="Glucose Dash funcionando con datos simulados">
           <div class="vista" id="v-principal">
             <div class="top">
@@ -473,6 +492,16 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   </div>
 </section>
 
+<section class="franja" aria-label="Prueba Glucose Dash en esta página">
+  <div class="envol">
+    <div class="franja-txt"><b>No es un vídeo.</b> El GPS y el móvil de esta página funcionan: toca, cambia de pantalla y apunta comidas como lo harías en ruta.</div>
+    <div class="franja-bot">
+      <a class="boton" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Probar el GPS</a>
+      <a class="boton linea" href="#app" data-probar="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Probar la app del móvil</a>
+    </div>
+  </div>
+</section>
+
 <section id="como">
   <div class="envol">
     <div class="cab">
@@ -480,7 +509,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <h2>Tres toques. No hay más manual.</h2>
     </div>
     <div class="toques">
-      <div class="toque"><span class="n">1</span><h3>Toca arriba</h3><p>Cambia el número grande entre potencia, velocidad, pulso y glucosa.</p></div>
+      <div class="toque"><span class="n">1</span><h3>Toca el número</h3><p>Pasa de potencia a velocidad, pulso y glucosa. También puedes elegir uno en los botones de arriba.</p></div>
       <div class="toque"><span class="n">2</span><h3>Toca las flechas</h3><p>Pasa de panel: salida, glucosa, esfuerzo, tiempo y análisis.</p></div>
       <div class="toque"><span class="n">3</span><h3>Toca una comida</h3><p>Suma sus gramos a la salida. Si te equivocas, deshacer.</p></div>
     </div>
@@ -597,8 +626,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <p class="nota">Datos de ejemplo. Para compartir, saca una imagen de la salida que oculta el principio y el final de la ruta. Mientras llega a Google Play, si quieres probarla, pídemela por <a href="https://www.instagram.com/pablomuelascc/">Instagram</a>.</p>
     </div>
     <div class="movil-demo">
-      <p class="prueba-ya" id="pill-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Pruébala: toca el móvil</span></p>
-      <div class="tel">
+      <p class="llamada" id="pill-m"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>Esta app funciona</span></b><small>Tócala: abre una comida, mira el mapa o busca una salida.</small></p>
+      <div class="tel" id="app">
         <div class="msc" id="msc" aria-label="App Glucose Dash del móvil funcionando con datos de ejemplo">
           <div class="m-bar"><span>10:00</span><span>▮▮▮ 100</span></div>
           <div class="m-cuerpo" id="m-cuerpo"></div>
@@ -919,7 +948,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   function toco(){scr.classList.add("yatocado")}
   function ponM(m){S.m=m;pinta();toco();$("estado").innerHTML="Número grande: <b>"+NOMB[m]+"</b>. "+(m==="glu"?"Verde en rango, amarillo alto, naranja y rojo bajo.":"El fondo se tiñe del color de tu zona.")}
   [].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){ponM(c.dataset.m)}});
-  $("d-big").onclick=function(){ponM(ORD[(ORD.indexOf(S.m)+1)%4])};
+  /* tocar en cualquier parte del campo (número, flecha, recuadros) pasa al siguiente; los botones de arriba eligen uno */
+  scr.querySelector("#v-principal .top").addEventListener("click",function(e){if(e.target.closest(".chip"))return;ponM(ORD[(ORD.indexOf(S.m)+1)%4])});
   function ponP(d){S.panel=(S.panel+d+5)%5;pinta();toco();$("estado").innerHTML="Panel <b>"+PAN[S.panel].toLowerCase()+"</b> ("+(S.panel+1)+" de 5). Toca las flechas para pasar."}
   $("d-ant").onclick=function(){ponP(-1)};$("d-sig").onclick=function(){ponP(1)};
   [].forEach.call(document.querySelectorAll(".pestanas button"),function(t){t.onclick=function(){
@@ -1151,13 +1181,30 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     }
     new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!andando&&!parado)tm=setTimeout(sigue,700);else if(!visible){clearTimeout(tm);andando=false}},{threshold:.55}).observe(raiz);
   }
-  auto(q("#demo"),q("#scr"),q(".karoo"),q("#dedo-k"),q("#pill-k"),"Así se usa. Sigue probando",[
+  auto(q("#demo"),q("#scr"),q(".karoo"),q("#dedo-k"),q("#pill-k"),"¡Eso es! Sigue probando",[
     {s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-sig"},{s:"#d-sig",w:2600}]);
-  auto(q(".movil-dos"),q("#msc"),q(".tel"),q("#dedo-m"),q("#pill-m"),"Así funciona. Sigue probando",[
+  auto(q(".movil-dos"),q("#msc"),q(".tel"),q("#dedo-m"),q("#pill-m"),"¡Eso es! Sigue probando",[
     {s:'#msc .bola[data-t="1"]'},{s:'#msc .bola[data-t="2"]'},{s:'#msc .bola[data-t="3"]',w:2200},
     {s:'#msc .m-nav [data-mt="comidas"]'},{s:'#msc .m-fila[data-c="2"]',x:.3,y:.2,w:2400},
     {s:'#msc .m-nav [data-mt="mapa"]',w:3600},{s:'#msc .m-nav [data-mt="anio"]'},{s:'#msc [data-orden="peor"]',w:2200},
     {s:'#msc .m-nav [data-mt="salida"]'},{s:'#msc .bola[data-t="0"]',w:2400}]);
+})();
+</script>
+<script>
+/* los botones «Probar» llevan al aparato (el GPS o el móvil), lo centran en pantalla y lo iluminan */
+(function(){
+  function centra(obj){
+    var r=obj.getBoundingClientRect(),alto=window.innerHeight||document.documentElement.clientHeight,
+        y=(window.pageYOffset||document.documentElement.scrollTop)+r.top-Math.max(70,(alto-r.height)/2);
+    try{window.scrollTo({top:y,behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
+    setTimeout(function(){var r2=obj.getBoundingClientRect();if(r2.bottom<0||r2.top>alto)window.scrollTo(0,(window.pageYOffset||0)+r2.top-80)},900);
+  }
+  [].forEach.call(document.querySelectorAll("[data-probar]"),function(a){a.addEventListener("click",function(e){
+    var obj=document.getElementById(a.dataset.probar==="m"?"app":"gps");if(!obj)return;
+    e.preventDefault();centra(obj);
+    obj.classList.remove("foco");void obj.offsetWidth;obj.classList.add("foco");
+    setTimeout(function(){obj.classList.remove("foco")},2400);
+  })});
 })();
 </script>
 </body>
