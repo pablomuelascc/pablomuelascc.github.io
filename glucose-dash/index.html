@@ -49,6 +49,9 @@ section{padding-block:72px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--tinta)}
 .barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--tinta);color:#fff;border-bottom:1px solid #1c2b57}
 .barra .envol{display:flex;align-items:center;gap:20px;min-height:58px}
+.volver{color:#dfe6f1;text-decoration:none;font:600 .85rem/1 var(--f-dat);white-space:nowrap;padding:8px 12px 8px 0;border-right:1px solid #2a3a68}
+.volver:hover{color:var(--lima)}
+@media (max-width:420px){.marca{display:none}}
 .marca{font:800 1.35rem/1 var(--f-tit);text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .marca b{color:var(--lima)}
 .barra nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
@@ -413,6 +416,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 <body>
 <header class="barra">
   <div class="envol">
+    <a class="volver" href="/" title="Ir a la portada de pablomuelas.cc">← @pablomuelascc</a>
     <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
     <nav aria-label="Secciones">
       <a href="#como">Cómo se usa</a>
