@@ -17,6 +17,9 @@ ul,ol{padding-left:22px;margin:6px 0}
 li{margin:5px 0}
 a{color:#0a58ca}
 img{display:block;width:100%;height:auto;border-radius:6px;margin:12px 0 4px;background:#000}
+.capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.capturas img{margin:0;border:1px solid #d3d8de;background:#f6f9fc}
+@media (max-width:560px){.capturas{grid-template-columns:repeat(2,1fr)}}
 .pie{font-size:.85rem;color:#545d68;margin:0 0 14px}
 .aviso{background:#fff4d6;border-left:4px solid #e0a800;padding:10px 14px;border-radius:4px;margin:16px 0}
 .beta{display:inline-block;background:#c8e928;color:#00082e;font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
@@ -140,6 +143,15 @@ a:focus-visible{outline:2px solid #678802;outline-offset:2px}
   <li>Qué te hizo cada alimento y «Lo que como en bici» con todas tus salidas juntas.</li>
   <li>Una imagen para compartir que oculta el principio y el final de la ruta.</li>
 </ul>
+<div class="capturas">
+  <img src="img/movil_1_salida.jpg" alt="App del móvil: resumen de una salida con distancia, tiempo, desnivel, hidratos, tiempo en rango y glucosa al llegar" loading="lazy">
+  <img src="img/movil_2_grafica_mapa.jpg" alt="App del móvil: gráfica de glucosa por km con las comidas numeradas y el mapa de la ruta coloreado por glucosa" loading="lazy">
+  <img src="img/movil_3_cada_toma.jpg" alt="App del móvil: qué hizo la glucosa después de cada comida, a los 15, 30 y 45 minutos" loading="lazy">
+  <img src="img/movil_4_como_me_sube.jpg" alt="App del móvil: curva media de la glucosa después de cada alimento" loading="lazy">
+  <img src="img/movil_5_mi_2026.jpg" alt="App del móvil: resumen del año con salidas, distancia, desnivel, tiempo en rango y buscador" loading="lazy">
+  <img src="img/movil_6_cuanto_me_sube.jpg" alt="App del móvil: cuánto sube cada alimento a la media hora de comerlo, de más a menos" loading="lazy">
+</div>
+<p class="pie">Capturas con datos de ejemplo.</p>
 
 <h2 id="dudas">Dudas</h2>
 <h3>No me sale la glucosa</h3>
