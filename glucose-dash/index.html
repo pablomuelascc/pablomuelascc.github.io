@@ -419,6 +419,11 @@ details p{padding:0 0 16px;color:var(--gris)}
 footer{padding-block:36px 48px;font-size:.92rem;color:var(--gris)}
 footer .envol{display:grid;gap:10px}
 footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.ficha h3 .beta{font-size:.62rem;padding:3px 6px;margin-left:6px}
+.aviso-k.fijo{cursor:default}
+.aviso-k.fijo:hover{background:#111317}
+#primeros .paso h4{margin:18px 0 0;font-size:1rem}
+#primeros code,#instalar code{font-family:var(--f-dat);background:var(--linea);padding:1px 5px;border-radius:4px}
 .beta{display:inline-block;background:var(--lima);color:var(--tinta);font:700 .72rem/1 var(--f-dat);padding:4px 7px;border-radius:4px;vertical-align:middle;letter-spacing:.05em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:560px){section{padding-block:52px}}
@@ -437,6 +442,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <a href="#mini">Mini</a>
       <a href="#movil">App del móvil</a>
       <a href="#instalar">Instalar</a>
+      <a href="#primeros">Primeros pasos</a>
     </nav>
     <a class="boton" href="#gps" data-probar="k">Pruébala aquí</a>
   </div>
@@ -528,7 +534,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     </div>
     <div class="toques">
       <div class="toque"><span class="n">1</span><h3>Toca el número</h3><p>Pasa de potencia a velocidad, pulso y glucosa. También puedes elegir uno en los botones de arriba.</p></div>
-      <div class="toque"><span class="n">2</span><h3>Toca las flechas</h3><p>Pasa de panel: salida, glucosa, esfuerzo, tiempo y análisis.</p></div>
+      <div class="toque"><span class="n">2</span><h3>Toca las flechas</h3><p>Pasa de panel: salida, glucosa, comer, resumen… Los que tú elijas, en el orden que quieras.</p></div>
       <div class="toque"><span class="n">3</span><h3>Toca una comida</h3><p>Suma sus gramos a la salida. Si te equivocas, deshacer.</p></div>
     </div>
   </div>
@@ -554,7 +560,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   <div class="envol">
     <div class="cab">
       <p class="ceja">Debajo del número</p>
-      <h2>Cinco paneles. Pasas de uno a otro con las flechas.</h2>
+      <h2>Elige tus paneles. Pasas de uno a otro con las flechas.</h2>
+      <p class="entra">La versión 1.0.2 suma seis paneles nuevos. Se encienden y se ordenan en Ajustes → Paneles del campo principal.</p>
     </div>
     <div class="carrusel" data-carrusel>
       <div class="pista" tabindex="0" aria-label="Paneles del Karoo">
@@ -563,8 +570,14 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <div class="ficha panel"><img src="img/k_bot_esfuerzo.jpg" alt="Panel Esfuerzo con vatios, W', pendiente, VAM y perfil de lo que viene" loading="lazy" width="478" height="308"><h3>Esfuerzo</h3><p>Vatios de los últimos minutos, W', pendiente, VAM y el perfil de lo que viene.</p></div>
         <div class="ficha panel"><img src="img/k_bot_tiempo.jpg" alt="Panel Tiempo con viento de cola, ráfagas, lluvia, temperatura y próximas horas" loading="lazy" width="478" height="308"><h3>Tiempo</h3><p>Viento de cara o de cola, ráfagas, lluvia, temperatura y las próximas horas.</p></div>
         <div class="ficha panel"><img src="img/k_bot_analisis.jpg" alt="Panel Análisis con mejores potencias, tiempo en zonas, NP, TSS e IF" loading="lazy" width="478" height="308"><h3>Análisis</h3><p>Tus mejores 5 s, 1, 5 y 20 min, tiempo en zonas, NP, TSS, IF y trabajo.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_comer.jpg" alt="Panel Comer: glucosa 137 bajando, en 30 min unos 142, y la propuesta de tomar guayaba" loading="lazy" width="478" height="308"><h3>Comer <span class="beta">NUEVO</span></h3><p>Qué tomar ahora, según lo que hizo cada alimento con tu glucosa en tus salidas, y cómo irás en 30 minutos. Un toque en el centro apunta la toma.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_enmarcha.jpg" alt="Panel En marcha: una barra por toma, plátano y barrita, con los gramos que siguen actuando" loading="lazy" width="478" height="308"><h3>En marcha <span class="beta">NUEVO</span></h3><p>Una barra por toma con los hidratos que siguen actuando, hace cuánto comiste y tu glucosa en 30 minutos.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_hoy.jpg" alt="Panel Hoy: 94 % en rango, mínima 108, máxima 204, media 131 y la gráfica del día" loading="lazy" width="478" height="308"><h3>Hoy <span class="beta">NUEVO</span></h3><p>Tu glucosa desde las 00:00: % en rango, mínima, máxima, media, bajas y la gráfica del día.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_pulso_glucosa.jpg" alt="Panel de 3 horas con la glucosa arriba y el pulso sobre la potencia abajo" loading="lazy" width="478" height="308"><h3>Pulso · Potencia · Glucosa <span class="beta">NUEVO</span></h3><p>Las últimas 3 horas en dos carriles: la glucosa con su banda 70-180 arriba y el pulso sobre la potencia abajo.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_resumen.jpg" alt="Panel Resumen: 48 km, 1 h 40, 864 m, NP 204 W, 125 g de hidratos y la glucosa de la salida" loading="lazy" width="478" height="308"><h3>Resumen <span class="beta">NUEVO</span></h3><p>La salida hasta ahora (distancia, tiempo, desnivel, NP, hidratos y g/h) y cómo ha ido tu glucosa. Se abre solo al pausar.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_companero.jpg" alt="Panel Compañero: la glucosa de María, 96 estable, con su gráfica de 3 horas" loading="lazy" width="478" height="308"><h3>Compañero <span class="beta">NUEVO</span></h3><p>La glucosa de otro ciclista (LibreLinkUp o Dexcom), con su nombre, su flecha y su gráfica.</p></div>
       </div>
-      <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para ver los 5</span></div>
+      <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para verlos todos</span></div>
     </div>
   </div>
 </section>
@@ -583,6 +596,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <button type="button" data-ir="sin" class="aviso-k" style="--c:var(--suave)"><b>Sin lecturas 10 min</b><span>Te dice si falla el GPS o el móvil.</span></button>
       <button type="button" data-ir="nuevo" class="aviso-k" style="--c:var(--ok)"><b>Glucosa de nuevo</b><span>Cuando vuelven las lecturas.</span></button>
       <button type="button" data-ir="comer" class="aviso-k" style="--c:var(--lima)"><b>40 min sin comer</b><span>Con los gramos de la última hora.</span></button>
+      <div class="aviso-k fijo" style="--c:var(--lima)"><b>Come antes del bloque</b><span>Unos 3 minutos antes de un bloque fuerte del entreno, si vas baja o bajando.</span></div>
+      <div class="aviso-k fijo" style="--c:var(--ok)"><b>Rachas</b><span>Minutos seguidos en rango y salidas seguidas al 100 %, con un pitido en cada hora redonda.</span></div>
     </div>
   </div>
 </section>
@@ -610,6 +625,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <p class="ceja">Garmin Edge</p>
       <h2>Lo mismo en tu Garmin.</h2>
       <p class="entra">Dos campos de datos de Connect IQ, ya en la tienda de Garmin: Glucose Dash y Glucose Dash Comida (en inglés, «Food»). Para los Edge táctiles 1040, 1050, 1060, 840, 850 y Explore 2.</p>
+      <p class="entra">La versión 1.1.0 pasa de 5 a 15 paneles y eliges hasta 10 en los ajustes de Garmin Connect. <b>Está pendiente de que Garmin la apruebe</b>: hasta entonces, la tienda da la 1.0.2, con los 5 de siempre. Los nuevos, abajo (capturas del simulador de Garmin, en millas).</p>
       <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida ↗</a></div>
     </div>
     <div class="carrusel" data-carrusel>
@@ -622,6 +638,16 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <div class="ficha garmin"><img src="img/g_6.jpg" alt="Garmin: panel Esfuerzo" loading="lazy" width="284" height="474"><h3>Panel Esfuerzo</h3></div>
         <div class="ficha garmin"><img src="img/g_7.jpg" alt="Garmin: panel Tiempo" loading="lazy" width="284" height="474"><h3>Panel Tiempo</h3></div>
         <div class="ficha garmin"><img src="img/g_8.jpg" alt="Garmin: panel Análisis" loading="lazy" width="284" height="474"><h3>Panel Análisis</h3></div>
+        <div class="ficha garmin"><img src="img/g2_subida.jpg" alt="Garmin: panel Subida" loading="lazy" width="284" height="373"><h3>Subida <span class="beta">NUEVO</span></h3><p>Pendiente, VAM y la subida en la que vas.</p></div>
+        <div class="ficha garmin"><img src="img/g2_bajada.jpg" alt="Garmin: panel Bajada" loading="lazy" width="284" height="373"><h3>Bajada <span class="beta">NUEVO</span></h3><p>Pendiente, velocidad y la bajada en la que vas.</p></div>
+        <div class="ficha garmin"><img src="img/g2_ruta.jpg" alt="Garmin: panel Ruta" loading="lazy" width="284" height="373"><h3>Ruta <span class="beta">NUEVO</span></h3><p>Lo que falta, hora de llegada, siguiente punto y si te sales de la ruta.</p></div>
+        <div class="ficha garmin"><img src="img/g2_alimentacion.jpg" alt="Garmin: panel Alimentación" loading="lazy" width="284" height="373"><h3>Alimentación <span class="beta">NUEVO</span></h3><p>Comido (un toque apunta la toma), quemado, balance y «come ya» con pitido.</p></div>
+        <div class="ficha garmin"><img src="img/g2_vuelta.jpg" alt="Garmin: panel Vuelta" loading="lazy" width="284" height="373"><h3>Vuelta <span class="beta">NUEVO</span></h3><p>Esta vuelta frente a la anterior.</p></div>
+        <div class="ficha garmin"><img src="img/g2_entreno.jpg" alt="Garmin: panel Entreno" loading="lazy" width="284" height="373"><h3>Entreno <span class="beta">NUEVO</span></h3><p>El paso del entreno del Edge, con su objetivo en color.</p></div>
+        <div class="ficha garmin"><img src="img/g2_bici.jpg" alt="Garmin: panel Bici" loading="lazy" width="284" height="373"><h3>Bici <span class="beta">NUEVO</span></h3><p>Marcha y dientes, cambios, batería del Edge, cadencia y anochecer.</p></div>
+        <div class="ficha garmin"><img src="img/g2_resultados.jpg" alt="Garmin: panel Resultados" loading="lazy" width="284" height="373"><h3>Resultados <span class="beta">NUEVO</span></h3><p>Las subidas que acabas, con su tiempo, potencia y VAM.</p></div>
+        <div class="ficha garmin"><img src="img/g2_pulso_glucosa.jpg" alt="Garmin: panel Pulso · Potencia · Glucosa" loading="lazy" width="284" height="373"><h3>Pulso · Potencia · Glucosa <span class="beta">NUEVO</span></h3><p>Las últimas 3 horas en dos carriles, como en el Karoo.</p></div>
+        <div class="ficha garmin"><img src="img/g2_resumen.jpg" alt="Garmin: panel Resumen" loading="lazy" width="284" height="373"><h3>Resumen <span class="beta">NUEVO</span></h3><p>La salida hasta ahora, con NP. Sale al pausar.</p></div>
         <div class="ficha garmin"><img src="img/gc_3.jpg" alt="Garmin: Glucose Dash Comida, primera página de comidas" loading="lazy" width="284" height="474"><h3>Comidas</h3></div>
         <div class="ficha garmin"><img src="img/gc_2.jpg" alt="Garmin: historial de comidas" loading="lazy" width="284" height="474"><h3>Historial</h3></div>
       </div>
@@ -748,25 +774,63 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="instalar">
       <div class="paso" id="karoo">
         <h3>Hammerhead Karoo</h3>
+        <p class="compat">No está en ninguna tienda: es un archivo APK que se instala a mano una vez.</p>
         <ol>
-          <li>Descarga la app desde <a href="https://github.com/pablomuelascc/glucose-dash/releases/latest">GitHub</a>: el archivo <b>app-release.apk</b>. Las versiones nuevas le llegan solas al Karoo.</li>
-          <li>Instálala desde la app Hammerhead Companion del móvil, con <i>Sideload</i>.</li>
-          <li>Abre <b>Glucose Dash</b> en el Karoo. En <b>Glucosa</b> elige tu fuente: en «Ahora» verás tu última lectura. En <b>Comidas</b> pon tus alimentos.</li>
-          <li>Añade los campos a tu perfil de bici. Yo lo llevo así:
-            <ul><li>Página 1: el campo principal a pantalla completa.</li><li>Páginas 2 y 3: comidas 1-6 y 7-12.</li><li>Página 4: el historial.</li></ul>
-          </li>
+          <li>Descarga <b>app-release.apk</b> de la <a href="https://github.com/pablomuelascc/glucose-dash/releases/latest" target="_blank" rel="noopener">última versión en GitHub</a>, en el móvil o en el ordenador.</li>
+          <li><b>Desde el móvil (lo más fácil):</b> con el Karoo emparejado, abre la app <b>Hammerhead Companion</b>, entra en la opción de instalar una app (<i>Sideload</i>) y elige el APK. En un minuto la tienes en el Karoo.</li>
+          <li><b>O desde el ordenador:</b> en el Karoo, ve a Ajustes → Acerca de y toca varias veces «Número de compilación» para activar el modo desarrollador. Activa la depuración USB, conéctalo con el cable y escribe <code>adb install app-release.apk</code>.</li>
+          <li>Ya está. Las versiones nuevas te las avisa el propio Karoo: no tienes que volver a descargar nada.</li>
         </ol>
-        <p class="compat">Si pierde cobertura, la glucosa y las comidas se ponen al día solas al volver. Con la app del móvil, la glucosa también le llega por Bluetooth, sin internet.</p>
       </div>
       <div class="paso" id="garmin">
         <h3>Garmin Edge</h3>
         <ol>
-          <li>En el móvil, abre la tienda <b>Connect IQ</b> e instala los dos campos: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a>.</li>
-          <li>En <b>Ajustes</b> de cada campo elige tu fuente de glucosa y tu cuenta. En «Glucose Dash Comida» pon tus alimentos.</li>
-          <li>En el Edge, pon <b>Glucose Dash</b> en una página de un solo campo y <b>Glucose Dash Comida</b> en otra. El mapa y ClimbPro siguen donde estaban.</li>
-          <li>Lleva el móvil con Garmin Connect: es por donde el Edge lee la glucosa.</li>
+          <li>En el móvil, abre la tienda <b>Connect IQ</b> e instala los dos campos: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a>. Si solo quieres la glucosa en tus pantallas de siempre, <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</li>
+          <li>Garmin Connect se los pasa al Edge al sincronizar.</li>
         </ol>
         <p class="compat">Edge 1040, 1050, 1060, 840, 850 y Explore 2. El 540 y el 550 no, porque se manejan con botones: para ellos, y para los Edge más antiguos, está <a href="#mini">Glucose Dash Mini</a>. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="primeros" style="padding-top:0">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Primeros pasos</p>
+      <h2>Ya la tienes. Esto es lo que hay que hacer.</h2>
+    </div>
+    <div class="instalar">
+      <div class="paso">
+        <h3>En el Karoo</h3>
+        <ol>
+          <li>Abre <b>Glucose Dash</b> en la lista de apps del Karoo, entra en <b>Glucosa</b> y elige tu fuente:
+            <ul>
+              <li><b>Nightscout:</b> la dirección y tu API secret, o un token con permisos <i>readable</i> y <i>careportal</i>.</li>
+              <li><b>LibreLinkUp:</b> email y contraseña de una cuenta seguidora que haya aceptado la invitación.</li>
+              <li><b>Dexcom Share:</b> usuario, contraseña y región, con Compartir activado y al menos un seguidor.</li>
+              <li><b>xDrip+ o Juggluco:</b> no escribes nada; el Karoo lee el móvil por su punto de acceso WiFi. En xDrip+ activa «xDrip Web Service» y «Open Web Service»; en Juggluco, «Web server».</li>
+            </ul>
+            Si todo va bien, «Ahora mismo» te enseña tu última lectura.</li>
+          <li>En <b>Comida</b>, pon el nombre, la ración y los gramos de hidratos de tus 6 alimentos (12 con Comida 2).</li>
+          <li>Edita un perfil de salida y añade los campos. Yo lo llevo así:
+            <ul><li>Página 1: <b>Glucose Dash</b>, el campo principal, a pantalla completa.</li><li>Páginas 2 y 3: <b>Comida</b> (1-6 y 7-12), cada una sola en su página.</li><li>Página 4: el <b>Historial de comidas</b>.</li></ul>
+            El campo <b>Glucosa</b> suelto lo puedes poner en cualquier otra pantalla.</li>
+          <li>En el campo principal, <b>Ajustes → Paneles</b>: elige cuáles salen y en qué orden. Los nuevos aparecen al final de la lista.</li>
+          <li>En <b>Glucosa → Avisos en ruta</b>, enciende los de baja, alta, bajando rápido y sin lecturas. El de comer suena tras 40 minutos sin nada.</li>
+        </ol>
+        <h4>Si tienes la app del móvil (Android, en prueba)</h4>
+        <p>En el Karoo, <b>Ajustes → Móvil</b> te da un código de 6 cifras. En el móvil, elige «Tu GPS: Karoo» y escríbelo. Tus salidas pasan al móvil por la WiFi de casa, y el móvil le devuelve al Karoo lo que ha aprendido de tus alimentos para el panel Comer.</p>
+      </div>
+      <div class="paso">
+        <h3>En el Garmin Edge</h3>
+        <ol>
+          <li>En el móvil, abre <b>Garmin Connect</b> → tu Edge → Actividades y aplicaciones → Campos de datos → <b>Glucose Dash</b> → Ajustes.</li>
+          <li>Elige tu fuente de glucosa (las mismas cuatro que en el Karoo) y los paneles que quieres ver.</li>
+          <li>En el Edge: perfil de actividad → Pantallas de datos → añade una pantalla de <b>1 campo</b> → Connect IQ → <b>Glucose Dash</b>.</li>
+          <li>Haz lo mismo con <b>Glucose Dash Comida</b> en otra pantalla de 1 campo, con tus alimentos y tu fuente en sus ajustes. La Mini también tiene los suyos.</li>
+          <li>Lleva el móvil cerca con Garmin Connect: la glucosa le llega al Edge a través del móvil.</li>
+        </ol>
       </div>
     </div>
     <div class="sanitario"><b>No es un producto sanitario.</b> Enseña los datos de tu sensor solo como información. No tomes decisiones de tratamiento con ella: mira siempre tu sensor, tu glucómetro o la app oficial.</div>
