@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Juego de ciclismo con diabetes tipo 1 por calles reales convertidas en ciudad cyberpunk.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07060f">
+<title>NEON GLUCOSE</title>
+<link rel="canonical" href="https://pablomuelas.cc/neon-glucose/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2307060f'/><path d='M16 4c5 7 8 10 8 15a8 8 0 0 1-16 0c0-5 3-8 8-15z' fill='none' stroke='%23b6ff3d' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Extra+Condensed:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="view"><div id="map"></div><canvas id="bloom" aria-hidden="true"></canvas></div>
+<div id="fx" aria-hidden="true"></div>
+
+<main id="hud" hidden>
+  <div id="stat"><b id="lvl">NV 1</b><span class="bar"><i id="xpBar"></i></span><span id="cred">0 cr</span><em id="surf"></em></div>
+
+  <aside id="gps" aria-label="GPS de la bici">
+    <div class="glu"><b id="gVal">---</b><i id="gArr"></i><div><strong id="gState"></strong><small id="gAge"></small></div></div>
+    <div class="gg"><canvas id="gGraph" aria-hidden="true"></canvas><div id="gAlert" role="status" aria-live="assertive"></div></div>
+    <div class="pg cells">
+      <div><small>VATIOS</small><b id="cW">0</b></div><div><small>KM/H</small><b id="cV">0</b></div><div><small>PULSO</small><b id="cH">78</b></div>
+      <div><small>KM</small><b id="cK">0</b></div><div><small>DESNIVEL</small><b id="cA">0</b></div><div><small>TIEMPO</small><b id="cT">0:00</b></div>
+      <div class="w3"><small>PIERNAS</small><span class="bar"><i id="legs"></i></span></div>
+    </div>
+    <div class="pg cells" hidden>
+      <div><small>EN RANGO</small><b id="tTir">100 %</b></div><div><small>MÍNIMA</small><b id="tMin">—</b></div><div><small>MÁXIMA</small><b id="tMax">—</b></div>
+      <div><small>MEDIA</small><b id="tAvg">—</b></div><div><small>PENDIENTE</small><b id="cG">0 %</b></div><div><small>REBUFO</small><b id="cR">—</b></div>
+      <div class="w3"><small>INSULINA ACTIVA</small><span class="bar"><i id="insBar" style="background:#7fd4ff"></i></span></div>
+      <div class="w3"><small>COMIDA EN MARCHA</small><span class="bar"><i id="carbBar" style="background:#ffb13d"></i></span></div>
+    </div>
+    <div class="pg" hidden><canvas id="gMap" aria-hidden="true"></canvas></div>
+    <div class="gfoot"><button data-act="food" id="foodBtn">FOOD</button><span id="pockets"></span><button data-act="page" id="dots" aria-label="Cambiar de página del GPS"><i class="on"></i><i></i><i></i></button></div>
+    <div id="food" hidden><p>¿Qué comes?</p><div id="foodList"></div></div>
+  </aside>
+
+  <section id="mission" hidden><b id="mName"></b><div><span id="mTime">0:00</span><span id="mPos"></span><small id="mGoal"></small></div></section>
+  <div id="nav" hidden><svg id="navArr" viewBox="0 0 40 40"><path d="M20 3 33 34 20 27 7 34z"/></svg><span id="navTxt"></span></div>
+  <div id="count" hidden></div>
+  <div id="stop" hidden><b>PARA Y COME</b><span id="stopTxt"></span></div>
+  <div id="prompt" hidden><div id="pBody"></div><div id="board"></div><div class="row"><button data-act="accept"><kbd>E</kbd> Empezar</button><button data-act="race" id="pRace" hidden>Carrera online</button></div></div>
+  <div id="result" hidden><div id="resBody"></div><div class="row"><button id="again">Otra vez</button><button id="resOk">Seguir</button></div></div>
+  <div id="phrases" hidden></div>
+  <button id="pauseBtn" data-show="pause" aria-label="Pausa">II</button><button id="missBtn" data-show="missions">MISIONES</button>
+
+  <div id="touch">
+    <div class="l"><button data-t="left" aria-label="Izquierda">◀</button><button data-t="right" aria-label="Derecha">▶</button></div>
+    <div class="r"><button data-t="brake">FRENO</button><button data-t="sprint">SPRINT</button><button data-t="pedal" class="xl">PEDAL</button></div>
+  </div>
+</main>
+<div id="toasts" role="log" aria-live="polite"></div>
+
+<div id="load" hidden><div class="spin"></div><p id="loadTxt"></p><button id="loadErr" data-act="retry" hidden>Volver al menú</button></div>
+
+<div id="shade">
+  <section id="menu" class="screen wide">
+    <header><h1>NEON<span>GLUCOSE</span></h1><p>Calles reales, neón y una glucosa que no se está quieta.</p><p id="menuStat" class="dim"></p></header>
+    <div class="cols">
+      <div>
+        <button id="cont" class="pri" data-act="cont" hidden></button>
+        <h3>Elige dónde rodar</h3><div id="places"></div>
+        <form id="search"><input id="q" placeholder="Cualquier ciudad del mundo" aria-label="Buscar ciudad" maxlength="80"><button>Buscar</button></form><div id="found"></div>
+        <p class="dim"><button class="lnk" data-act="here">Empezar donde estoy</button> Opcional. Tu posición no se guarda ni se envía: solo se descarga el mapa de esa zona. <span id="hereTxt"></span></p>
+      </div>
+      <div>
+        <h3>Desafíos</h3><ul id="chall"></ul>
+        <nav><button data-show="garage">Garaje</button><button data-show="help">Cómo se juega</button><button data-show="settings">Ajustes</button><button data-show="online">Online</button><button data-show="credits">Créditos</button></nav>
+      </div>
+    </div>
+    <p class="law">Juego, no consejo médico. Cada persona con diabetes es distinta.</p>
+  </section>
+
+  <section id="pause" class="screen" hidden><h2>Pausa</h2><nav class="col"><button class="pri" data-act="resume">Seguir rodando</button><button data-show="missions">Misiones</button><button data-show="garage">Garaje</button><button data-show="settings">Ajustes</button><button data-show="help">Cómo se juega</button><button data-show="online">Online</button><button data-act="abandon">Abandonar misión</button><button data-act="end">Terminar salida y ver resumen</button></nav></section>
+
+  <section id="missions" class="screen wide" hidden><h2>Misiones cerca</h2><p class="dim">Elige una y te marco el camino. <span id="dropInfo"></span></p><div id="missList"></div><button data-act="close">Volver</button></section>
+
+  <section id="garage" class="screen wide" hidden><h2>Garaje</h2><p class="dim" id="garStat"></p><div id="garList"></div><button data-act="close">Volver</button></section>
+
+  <section id="settings" class="screen" hidden><h2>Ajustes</h2>
+    <label>Calidad gráfica<select id="sQ"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja (móvil)</option></select></label>
+    <label>Glucosa en<select id="sU"><option value="mgdl">mg/dL</option><option value="mmol">mmol/L</option></select></label>
+    <label>Música<input id="sM" type="range" min="0" max="1" step="0.05"></label><label>Efectos<input id="sS" type="range" min="0" max="1" step="0.05"></label>
+    <label>Temblor de cámara con glucosa baja<input id="sK" type="checkbox"></label>
+    <div class="row"><button data-act="close">Volver</button><button id="wipe" class="lnk">Borrar mi progreso</button></div></section>
+
+  <section id="help" class="screen wide" hidden><h2>Cómo se juega</h2>
+    <div class="cols"><div><h3>La bici</h3><ul class="txt tactil"><li><b>PEDAL:</b> mantén pulsado. Con un toque corto se queda fijo.</li><li><b>Flechas:</b> girar. Si sueltas, la bici sigue la calle.</li><li><b>SPRINT:</b> gasta las piernas. <b>FRENO:</b> frenar.</li><li><b>FOOD:</b> comer y apuntarlo.</li><li><b>Columna de luz:</b> acércate y pulsa Empezar.</li><li><b>II:</b> pausa y resumen.</li></ul><dl class="teclas"><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>pedalear y frenar</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>girar. Si sueltas, la bici sigue la calle</dd><dt><kbd>Shift</kbd></dt><dd>sprint: gasta las piernas</dd><dt><kbd>F</kbd> o <kbd>1</kbd>-<kbd>5</kbd></dt><dd>FOOD: comer y apuntarlo</dd><dt><kbd>E</kbd></dt><dd>empezar la misión de la columna de luz</dd><dt><kbd>Tab</kbd></dt><dd>página del GPS</dd><dt><kbd>M</kbd> <kbd>X</kbd></dt><dd>misiones, abandonar</dd><dt><kbd>R</kbd></dt><dd>volver a la calle o dar la vuelta</dd><dt><kbd>Esc</kbd></dt><dd>pausa y resumen</dd></dl></div>
+    <div><h3>La glucosa</h3><ul class="txt"><li><b class="ok">Verde, 70-180:</b> modo flow. Más rebufo, más experiencia y la ciudad brilla.</li><li><b class="lo">Amarillo, naranja, rojo:</b> baja. Se nubla la vista y pierdes fuerza. Si sigue, tienes que parar y comer.</li><li><b class="hi">Morado:</b> alta. Piernas pesadas y menos sprint.</li><li>Pedalear la baja. Un sprint puede subirla un poco al principio.</li><li><b>El sensor va 5 minutos por detrás</b> (aquí, 15 segundos). Mira la flecha y adelántate.</li><li>El gel sube rápido. El bocadillo tarda, pero dura.</li><li>El reloj del cuerpo corre 20 veces más rápido que el tuyo: 3 minutos de juego son 1 hora.</li><li>A veces el sensor falla. Pasa por una farmacia o guíate por lo que has comido.</li></ul></div></div>
+    <button class="pri" data-act="close">Entendido</button></section>
+
+  <section id="summary" class="screen wide" hidden><h2 id="sumTitle"></h2><div id="sumCells"></div><canvas id="sumChart" role="img" aria-label="Glucosa sobre el perfil de la ruta, por kilómetros"></canvas><p class="dim">Glucosa sobre el perfil de la ruta. Las rayas de color son lo que comiste.</p><p id="sumFood"></p><div class="row"><button class="pri" data-act="home">Volver al menú</button></div><p class="law">Juego, no consejo médico. Cada persona con diabetes es distinta.</p></section>
+
+  <section id="online" class="screen" hidden><h2>Online (beta)</h2><p class="dim">Necesita el servidor de la fase 2 encendido. Cómo arrancarlo está en el README. Sin él, el juego funciona igual.</p><label>Tu nombre<input id="oName" maxlength="16"></label><label>Servidor<input id="oSrv" maxlength="120" spellcheck="false"></label><p id="oStat" role="status"></p><div class="row"><button class="pri" id="oGo">Conectar</button><button data-act="close">Volver</button></div></section>
+
+  <section id="credits" class="screen" hidden><h2>Créditos</h2><p>Idea y vida real: Pablo Muelas, <b>@pablomuelascc</b>, ciclista con diabetes tipo 1 desde 2014.</p><p>Mapa: © OpenStreetMap, OpenMapTiles y OpenFreeMap. Alturas: Terrain Tiles de AWS, con datos de EU-DEM y otras fuentes públicas. Búsqueda de ciudades: Nominatim.</p><p>Código libre: MapLibre GL JS (BSD) y three.js (MIT). Letras: Saira y JetBrains Mono (OFL). Todo lo demás, dibujos, sonido y música, está hecho con código para este juego.</p><p class="law">Juego, no consejo médico. Cada persona con diabetes es distinta.</p><button data-act="close">Volver</button></section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/net.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
