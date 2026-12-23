@@ -1,0 +1,10 @@
+// Sonido hecho con código (sin archivos): ciudad, viento, piñón libre, lluvia y el pitido del paso de peatones.
+export function creaSonido(){let A,g,ciu,vie,llu,sig=0,trin=0,mudo=false;
+ const ruido=(tipo,f,q)=>{const n=A.sampleRate*3,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=tipo==='marron'?l*3.5:w*.5}/* sin chasquido al repetir */for(let i=0;i<4000;i++){const k=i/4000;d[i]=d[i]*k+d[n-4000+i]*(1-k)}const s=A.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=(n-4000)/A.sampleRate;const F=A.createBiquadFilter();F.type=tipo==='marron'?'lowpass':'bandpass';F.frequency.value=f;F.Q.value=q;const v=A.createGain();v.gain.value=0;s.connect(F).connect(v).connect(g);s.start();return{v:v.gain,F}};
+ const tono=(f0,f1,t,d,v)=>{const o=A.createOscillator(),e=A.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.01);e.gain.exponentialRampToValueAtTime(1e-4,t+d);o.connect(e).connect(g);o.start(t);o.stop(t+d+.02)};
+ return{enciende(){if(A){A.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;A=new C;g=A.createGain();g.gain.value=mudo?0:.7;g.connect(A.destination);ciu=ruido('marron',420,.3);vie=ruido('blanco',500,.5);llu=ruido('blanco',5200,.4)},
+ mudo(m){mudo=m;if(g)g.gain.setTargetAtTime(m?0:.7,A.currentTime,.05)},
+ paso(dt,{v,pedal,cruce,verde,lluvia,aire,freno}){if(!A||A.state!=='running')return;const t=A.currentTime,s=(p,x)=>p.setTargetAtTime(x,t,.15);s(ciu.v,aire?.16:.34);s(vie.v,Math.min(.16,v*v*.0011));vie.F.frequency.setTargetAtTime(350+v*55,t,.2);s(llu.v,lluvia?(aire?.05:.13):0);
+  if(!aire&&!pedal&&v>1&&(trin-=v*dt)<0){trin=.24;tono(3100,1900,t,.018,freno?.012:.02)}
+  if(verde&&cruce<70&&(sig-=dt)<0){sig=.9;const k=.07*(1-cruce/70);tono(2100,1650,t,.09,k);tono(2300,1800,t+.13,.09,k)}},
+ choca(){if(A)tono(160,50,A.currentTime,.18,.35)},get activo(){return!!A&&!mudo}}}

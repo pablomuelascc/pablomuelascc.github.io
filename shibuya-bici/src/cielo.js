@@ -1,0 +1,20 @@
+// Cielo de día: nubes de volumen calculadas una sola vez al cargar y guardadas en una imagen.
+import * as THREE from 'three';import {Fn,abs,If,Loop,Break,atan,clamp,cos,dot,exp,float,floor,fract,length,max,min,mix,normalize,positionGeometry,pow,sin,smoothstep,sqrt,texture,uniform,uv,vec2,vec3,vec4,oneMinus,int} from 'three/tsl';
+const h3=p=>{const q=fract(p.mul(vec3(.1031,.1030,.0973))),a=dot(q,q.yzx.add(33.33));const w=q.add(a);return fract(w.x.add(w.y).mul(w.z))};
+const no3=Fn(([p])=>{const i=floor(p),f=fract(p),w=f.mul(f).mul(f.mul(-2).add(3)),h=(a,b,c)=>h3(i.add(vec3(a,b,c)));return mix(mix(mix(h(0,0,0),h(1,0,0),w.x),mix(h(0,1,0),h(1,1,0),w.x),w.y),mix(mix(h(0,0,1),h(1,0,1),w.x),mix(h(0,1,1),h(1,1,1),w.x),w.y),w.z)});
+const BA=1100,AL=1900;// base y grosor de las nubes, en metros
+// el valor absoluto del ruido da bultos redondos separados por grietas: la forma de coliflor de los cúmulos
+const bul=p=>abs(no3(p).mul(2).sub(1));
+const HUE=uniform(new THREE.Vector2);// claro entre nubes alrededor del sol
+const densi=Fn(([p,fino])=>{const h=p.y.sub(BA).div(AL),q=p.mul(1/850),cob=no3(vec3(q.x.mul(.36).add(3.7),4.2,q.z.mul(.36).add(9.1))).mul(.55).add(no3(vec3(q.x.mul(.95),1.3,q.z.mul(.95))).mul(.45)),
+ c=smoothstep(.555,.82,cob).sub(exp(length(p.xz.sub(HUE)).div(1100).pow(2).negate()).mul(.6)),per=smoothstep(0,.035,h).mul(c.sub(pow(h.max(0),float(1.25)).mul(1.15)));
+ const d=float(0).toVar();If(per.greaterThan(.0),()=>{const b=bul(q.mul(1.9)).mul(.46).add(bul(q.mul(4.3).add(5)).mul(.27)).add(bul(q.mul(9.7).add(11)).mul(.15)).toVar();If(fino.greaterThan(.5),()=>{b.addAssign(bul(q.mul(21).add(3)).mul(.08).add(bul(q.mul(47).add(8)).mul(.045)))}).Else(()=>{b.addAssign(.055)});d.assign(smoothstep(.0,.13,per.mul(1.25).sub(oneMinus(b.mul(1.75)).mul(.42)).sub(.02)))});return d});
+export function creaCielo(R,dSol,movil){HUE.value.set(5200+dSol.x/dSol.y*1500,2400+dSol.z/dSol.y*1500);
+ const W=movil?2048:3584,H=movil?640:1120,rt=new THREE.RenderTarget(W,H,{type:THREE.HalfFloatType,depthBuffer:false});rt.texture.wrapS=THREE.RepeatWrapping;rt.texture.generateMipmaps=false;const L=vec3(dSol.x,dSol.y,dSol.z);
+ const gas=d=>{const y=d.y.max(0),s=dot(d,L).max(0),c=mix(vec3(.66,.84,1.06),vec3(.055,.19,.62),pow(y,float(.5)).mul(1.1).min(1));return c.add(vec3(1,.78,.5).mul(pow(s,float(7)).mul(.3).add(pow(s,float(220)).mul(.9))))};
+ const m=new THREE.MeshBasicNodeMaterial();m.colorNode=Fn(()=>{const u=uv(),y=u.y.mul(u.y).max(.004),az=u.x.mul(6.28318),r=sqrt(oneMinus(y.mul(y))),d=vec3(sin(az).mul(r),y,cos(az).mul(r)).toVar(),fon=gas(d);
+  const t0=float(BA).div(d.y),t1=float(BA+AL).div(d.y),N=80,paso=min(t1.sub(t0),float(8000)).div(N).toVar(),t=t0.add(paso.mul(h3(vec3(u.mul(vec2(W,H)),1)))).toVar(),T=float(1).toVar(),C=vec3(0).toVar(),fase=pow(dot(d,L).max(0),float(6)).mul(.9).add(.75);
+  If(t0.lessThan(26000),()=>{Loop(N,()=>{const p=d.mul(t).add(vec3(5200,0,2400)).toVar(),a=densi(p,float(1)).toVar();If(a.greaterThan(.01),()=>{const so=float(0).toVar();Loop(5,({i})=>{so.addAssign(densi(p.add(L.mul(float(i).add(.6).mul(float(i).mul(34).add(48)))),float(0)))});const luz=exp(so.mul(-1.05)).mul(1.05).add(exp(so.mul(-.2)).mul(.26)),h=p.y.sub(BA).div(AL).clamp(0,1),col=vec3(2.1,1.9,1.62).mul(luz).mul(fase).add(mix(vec3(.42,.52,.68),vec3(.6,.74,.98),h).mul(.62)),al=oneMinus(exp(a.mul(paso).mul(-.014)));C.addAssign(col.mul(al).mul(T));T.mulAssign(oneMinus(al));If(T.lessThan(.02),()=>{Break()})});t.addAssign(paso)})});
+  const lej=smoothstep(26000,7000,t0),br=fon;return vec4(mix(br,br.mul(T).add(C),lej),1)})();
+ const q=new THREE.QuadMesh(m),ant=R.getRenderTarget();R.setRenderTarget(rt);q.render(R);R.setRenderTarget(ant);m.dispose();
+ return()=>{const M=new THREE.MeshBasicNodeMaterial({side:THREE.BackSide,depthWrite:false,fog:false}),d=normalize(positionGeometry),disco=uniform(1),y=d.y.max(0),u=atan(d.x,d.z).div(6.28318);M.colorNode=texture(rt.texture,vec2(fract(u),sqrt(y).clamp(.002,.998))).level(0).rgb.add(vec3(60,52,40).mul(smoothstep(.99988,.99996,dot(d,L))).mul(disco));const o=new THREE.Mesh(new THREE.SphereGeometry(8300,64,32),M);o.frustumCulled=false;o.renderOrder=-3;o.showSunDisc=disco;return o}}

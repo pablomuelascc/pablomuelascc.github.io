@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ver la glucosa en el Garmin, Karoo o reloj con Libre o Dexcom | @pablomuelascc</title>
+<link rel="canonical" href="https://pablomuelas.cc/glucosa-gps/">
+<script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@type": "Article", "headline": "Ver la glucosa en el Garmin, Karoo o reloj con Libre o Dexcom", "description": "Guía gratis paso a paso para ver tu glucosa en un Garmin Edge, Karoo, Wahoo, Apple Watch, Amazfit o Xiaomi con FreeStyle Libre, Dexcom, Medtronic o Sibionics.", "url": "https://pablomuelas.cc/glucosa-gps/", "inLanguage": "es", "author": {"@type": "Person", "name": "Pablo Muelas", "alternateName": "@pablomuelascc", "url": "https://pablomuelas.cc/"}, "publisher": {"@type": "Person", "name": "Pablo Muelas", "alternateName": "@pablomuelascc", "url": "https://pablomuelas.cc/"}, "image": "https://pablomuelas.cc/og/glucosa-gps.png", "datePublished": "2026-11-25", "dateModified": "2026-12-23"}</script>
+<meta name="description" content="Guía gratis paso a paso para ver tu glucosa en un Garmin Edge, Karoo, Wahoo, Apple Watch, Amazfit o Xiaomi con FreeStyle Libre, Dexcom, Medtronic o Sibionics.">
+<meta property="og:title" content="¿Cómo veo mi glucosa en el GPS o en el reloj?">
+<meta property="og:description" content="Guía interactiva de @pablomuelascc para ver la glucosa en el GPS de la bici o en el reloj.">
+<meta property="og:url" content="https://pablomuelas.cc/glucosa-gps/">
+<meta property="og:image" content="https://pablomuelas.cc/og/glucosa-gps.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style id="css">
+/* Una columna: pantalla de ciclocomputador, tres preguntas, la ruta recomendada con fuentes, alternativas, lo que dicen los seguidores y «si no te funciona». */
+:root {
+  --bg: #f3f5f2; --panel: #ffffff; --ink: #14181d; --muted: #5d6670; --line: #dde2dc;
+  --accent: #1f9d55; --accent-ink: #ffffff; --chip: #e9eee8;
+  --ok: #1f9d55; --mid: #b06e08; --no: #c8443a; --unk: #6b7480;
+  --screen: #0d1216; --screen-ink: #e8f2ea; --screen-dim: #7f8f86; --glu: #4fd67e;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1412; --panel: #171d1a; --ink: #e9efe9; --muted: #9aa69f; --line: #26302b;
+  --accent: #46c97a; --accent-ink: #08130c; --chip: #1f2823;
+  --ok: #46c97a; --mid: #e0a33a; --no: #ef7064; --unk: #96a19b;
+  --screen: #050807; --screen-ink: #e8f2ea; --screen-dim: #7f8f86; --glu: #4fd67e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1412; --panel: #171d1a; --ink: #e9efe9; --muted: #9aa69f; --line: #26302b;
+  --accent: #46c97a; --accent-ink: #08130c; --chip: #1f2823;
+  --ok: #46c97a; --mid: #e0a33a; --no: #ef7064; --unk: #96a19b;
+  --screen: #050807; --screen-ink: #e8f2ea; --screen-dim: #7f8f86; --glu: #4fd67e; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: var(--f-display); font-size: clamp(30px, 6.4vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h3 { font-family: var(--f-display); font-size: 19px; margin: 0; }
+.lead { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+.who { font-family: var(--f-mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; margin: 0 0 10px; }
+.screen { background: var(--screen); color: var(--screen-ink); border-radius: 18px; padding: 18px 20px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); font-family: var(--f-mono); }
+.cell { padding: 8px 10px; border-right: 1px solid #1d2622; min-width: 0; }
+.cell:last-child { border-right: 0; }
+.cell span { display: block; font-size: 11px; color: var(--screen-dim); letter-spacing: 0.08em; }
+.cell b { display: block; font-size: clamp(22px, 5.5vw, 34px); font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.cell.glu b { color: var(--glu); }
+.cell.glu b small { font-size: 0.55em; color: var(--screen-dim); }
+.q { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.q h2 { font-family: var(--f-display); font-weight: 700; font-size: 19px; margin: 0; }
+.q h2 em { font-style: normal; color: var(--muted); font-family: var(--f-mono); font-size: 13px; margin-right: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  font: 500 15px/1.2 var(--f-body); color: var(--ink); text-align: left; }
+.chip small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip[aria-pressed="true"] small { color: var(--accent-ink); opacity: 0.85; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.estado { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; border: 1px solid currentColor; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tag { font-family: var(--f-mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.ok { color: var(--ok); } .mid { color: var(--mid); } .no { color: var(--no); } .unk { color: var(--unk); }
+.card h2 { font-family: var(--f-display); font-size: 24px; margin: 0; line-height: 1.2; text-wrap: balance; }
+.card ol, .card ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.card ol li::marker { font-family: var(--f-mono); color: var(--accent); font-weight: 700; }
+.cita { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); font-style: italic; margin: 0; }
+.retraso { font-size: 14px; margin: 0; }
+.fuentes { font-size: 13px; color: var(--muted); margin: 0; }
+.fuentes a { color: var(--accent); }
+.alt { display: flex; flex-direction: column; gap: 12px; }
+.alt details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.alt summary { cursor: pointer; font-weight: 600; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.alt summary .estado { font-size: 11px; padding: 2px 6px; }
+.alt details[open] { display: flex; flex-direction: column; gap: 12px; }
+.seg { display: flex; flex-direction: column; gap: 12px; }
+.apps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; font-size: 13px; color: var(--muted); }
+.apps .app { font-size: 13px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; text-decoration: none; }
+.funcionan { margin: 0; font-family: var(--f-mono); font-size: 14px; color: var(--ok, #1f9d55); }
+.busca { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.busca input { flex: 1 1 220px; min-width: 0; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; }
+.busca button, .mireporte button { font: inherit; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+.busca .msg, .mireporte .msg { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+#app { min-height: 100vh; }
+.mireporte .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.mireporte { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.mireporte h4 { margin: 0; font-size: 15px; }
+.mireporte .fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.mireporte .fila .campo, .mireporte > .campo { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mireporte > .campo { flex: none; }
+.mireporte .campo span { font-size: 12px; color: var(--muted); }
+.mireporte select, .mireporte input { width: 100%; box-sizing: border-box; min-width: 0; font: inherit; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; }
+.mireporte select option { color: #000; }
+.mireporte code { display: block; margin-top: 6px; font-family: var(--f-mono); font-size: 13px; color: inherit; white-space: pre-wrap; word-break: break-word; user-select: all; }
+.seg .cuenta { font-family: var(--f-mono); font-size: 15px; }
+.seg li { font-size: 14px; }
+.seg li span { color: var(--muted); }
+form.nuevo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; border-top: 1px dashed var(--line); padding-top: 14px; }
+form.nuevo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
+form.nuevo input, form.nuevo select { font: 15px var(--f-body); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
+form.nuevo button, .btn { font: 600 15px var(--f-body); padding: 10px 14px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; align-self: end; }
+form.nuevo .msg { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin: 0; }
+code { font-family: var(--f-mono); font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+footer b { color: var(--ink); }
+footer a { color: var(--accent); }
+@media (max-width: 460px) { .cell { padding: 6px; } .card { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<!-- auto:tema -->
+<style id="tema-sport">/* Hallmark · theme: sport · guia */
+html,body{overflow-x:clip}
+.who{position:relative;z-index:2}   /* el «← @pablomuelascc» por encima del título grande, que lo tapaba */
+::selection{background:#c8e928;color:#00082e}
+html{scrollbar-color:#273e5c #ebeff2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root:not(#_){color-scheme:light;
+  --bg:#f6f9fc;--panel:#ffffff;--ink:#00082e;--muted:#545d68;--line:#d3d8de;--accent:#00082e;--accent-ink:#f6f9fc;--chip:#ebeff2;
+  --ok:#157a43;--mid:#8a5a00;--no:#b3362d;--unk:#545d68;
+  --screen:#071a36;--screen-ink:#eef2f7;--screen-dim:#a3b3c8;--glu:#4fd67e;
+  --f-display:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;--f-body:"Albert Sans", system-ui, -apple-system, sans-serif;--f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace}
+h1,h2,h3,.q h2{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+h1{font-size:clamp(34px,7vw,52px)}
+.q h2 em{text-transform:none}
+.who{color:#545d68}
+.who a{color:inherit}
+.card,.alt details{border-radius:4px;border-top:2px solid #273e5c}
+.screen{border-radius:4px;border-top:4px solid #c8e928}
+.cell{border-right-color:#24395a}
+.chip{border-radius:4px;border-color:#d3d8de;background:#ffffff}
+.chip[aria-pressed="true"]{background:#c8e928;color:#00082e;border-color:#00082e}
+.chip[aria-pressed="true"] small{color:#00082e;opacity:.8}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #678802;outline-offset:2px}
+.apps .app{border-radius:4px;color:#00082e}
+.busca button,.mireporte button,form.nuevo button,.btn{background:#c8e928;color:#00082e;border-radius:4px;font-weight:700}
+.busca input,.mireporte select,.mireporte input,form.nuevo input,form.nuevo select{border-radius:4px}
+.fuentes a,footer a,.card a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}
+</style>
+<!-- /auto:tema -->
+
+<div class="wrap" id="app"><p>Cargando la guía…</p></div>
+<!--seo-guia-->
+<style>
+#todas{margin-top:28px}#todas>h2{font-size:22px;margin:0 0 6px}#todas>p{color:var(--muted);margin:0 0 14px}
+#todas details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card,transparent)}
+#todas summary{cursor:pointer;font-weight:600}#todas h3{font-size:17px;margin:16px 0 4px}
+#todas h4{font-size:15px;margin:12px 0 2px}#todas ol{margin:4px 0 6px;padding-left:22px}
+#todas .n{color:var(--muted);font-size:13px;margin:0}
+</style>
+<section class="wrap" id="todas" aria-labelledby="todas-t">
+<h2 id="todas-t">Todos los caminos, aparato por aparato</h2>
+<p>Lo mismo que la guía de arriba, escrito entero: busca tu GPS o reloj y tu sensor.</p>
+<details id="todo-edge"><summary>Glucosa en Garmin Edge <small>(530 o superior)</small></summary>
+<h3>FreeStyle Libre 2 → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>LibreLinkUp + una app de Connect IQ</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En el móvil (iPhone o Android), instala LibreLinkUp y añádete como seguidor desde la app de Libre.</li><li>Desde la tienda Connect IQ, instala en el Garmin una app de glucosa: CGM Connect (la que uso con seguidores), Sugar Sense (tiene campo para Edge y Libre 3) o CGM+.</li><li>Entra en la app con tu cuenta de LibreLinkUp.</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 2 o 2 Plus europeo.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>FreeStyle Libre 3 → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>LibreLinkUp + una app de Connect IQ</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En el móvil (iPhone o Android), instala LibreLinkUp y añádete como seguidor desde la app de Libre.</li><li>Desde la tienda Connect IQ, instala en el Garmin una app de glucosa: CGM Connect (la que uso con seguidores), Sugar Sense (tiene campo para Edge y Libre 3) o CGM+.</li><li>Entra en la app con tu cuenta de LibreLinkUp.</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 3 o 3 Plus.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>Dexcom → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Ten la app de Dexcom en el móvil con Dexcom Share activado (con al menos un seguidor).</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (Dexcom) y entra con tu cuenta.</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Dexcom: necesita cobertura en el móvil.</p>
+<h4>App oficial de Dexcom para Garmin</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Ten la app de Dexcom G6 o G7 en el móvil, con Internet y cerca del sensor y del Garmin.</li><li>Desde Connect IQ, instala la app de Dexcom. En los Edge solo funciona el campo de datos, no el widget.</li><li>En el Edge, añade el campo de datos de Dexcom a una pantalla de entreno.</li><li>Si sale «--», activa Dexcom Share con al menos un seguidor.</li></ol>
+<p class="n">⏱ Va por la nube de Dexcom: necesita cobertura en el móvil.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Dexcom G6 o G7.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>Medtronic → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout: con Android, xDrip+ en modo «CareLink Follower»; con iPhone, Guardian Monitor.</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>xDrip+ como seguidor de CareLink + CGM+</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Medtronic no tiene app para Garmin. El camino es por la nube de CareLink.</li><li>En tu app de Medtronic (MiniMed o Simplera), añade un «compañero» o seguidor de CareLink.</li><li>En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» con esa cuenta.</li><li>En xDrip+, activa el servicio web local o la subida a Nightscout.</li><li>En el Garmin, instala CGM+ con fuente «xDrip+ (local)» o «Nightscout».</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: suele llegar con menos de 10 minutos de retraso y necesita cobertura.</p>
+<h4>Con iPhone: Guardian Monitor → Nightscout → Garmin</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En tu app de Medtronic (Simplera o MiniMed), añade un «compañero» o seguidor de CareLink.</li><li>En el iPhone, instala Guardian Monitor y entra con esa cuenta de CareLink.</li><li>En Guardian Monitor, activa la sincronización con tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink y por Nightscout: necesita cobertura en el móvil.</p>
+<h3>Sibionics → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, Juggluco lee el Sibionics GS1: activa su servidor web.</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (Juggluco).</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Del móvil al GPS sin pasar por Internet: casi en directo.</p>
+<h4>Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En Juggluco, activa su servidor web (hace de xDrip+ y de Nightscout dentro del móvil).</li><li>En el Garmin, instala CGM+ y elige como fuente «Juggluco». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Cuenta seguidora de Sibionics + CGM Connect</h4><p class="n">Sin confirmar · iPhone o Android</p>
+<ol><li>Crea una cuenta nueva de Sibionics y configúrala como seguidora.</li><li>En tu cuenta principal, comparte los datos con esa cuenta nueva.</li><li>En el Garmin, instala «CGM Connect watchface» y entra con el correo y la contraseña de la cuenta seguidora.</li><li>En el Edge, añade el campo de datos de CGM Connect a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por la nube: necesita cobertura.</p>
+<h3>Otro sensor → Garmin Edge</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout (con Eversense, Nocturne sirve) o, con un móvil Android, a xDrip+ o Juggluco.</li><li>Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.</li><li>En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. Elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el Edge, añade el campo de datos de Glucose Dash a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el Edge, añade el campo de datos de CGM+ a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Eversense (también con iPhone): Eversense NOW → Nocturne → Garmin</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>En tu app de Eversense, invita a un seguidor con otro correo y acepta la invitación en la app Eversense NOW.</li><li>Date de alta en nocturne.run (hace de Nightscout, ya montado). Es de pago: 5 $ al mes o 50 $ al año.</li><li>En Nocturne, ve a Ajustes › Connectors &amp; Apps › Eversense, entra con la cuenta seguidora de Eversense NOW y actívalo.</li><li>En el Garmin, instala desde Connect IQ un campo de datos que lea Nightscout y pon la dirección de tu Nocturne (tu-nombre.nocturne.run) y su token.</li><li>En el Edge, añade el campo de datos de la app a una pantalla de entreno.</li></ol>
+<p class="n">⏱ Va por la nube de Eversense y por Nocturne: necesita cobertura en el móvil.</p>
+</details>
+<details id="todo-karoo"><summary>Glucosa en Hammerhead Karoo <small>(2 o 3)</small></summary>
+<h3>FreeStyle Libre 2 → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente LibreLinkUp y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+<h3>FreeStyle Libre 3 → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente LibreLinkUp y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+<h3>Dexcom → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Ten la app de Dexcom en el móvil con Dexcom Share activado (con al menos un seguidor).</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (Dexcom) y entra con tu cuenta.</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Por la nube de Dexcom: necesita cobertura en el móvil.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente Dexcom Share y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+<h3>Medtronic → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout: con Android, xDrip+ en modo «CareLink Follower»; con iPhone, Guardian Monitor.</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente Nightscout o xDrip/Juggluco y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+, en modo «CareLink Follower», coge tus lecturas de la nube de CareLink.</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+<h3>Sibionics → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, Juggluco lee el Sibionics GS1: activa su servidor web.</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (Juggluco).</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Del móvil al GPS sin pasar por Internet: casi en directo.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente Nightscout o xDrip/Juggluco y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+<h3>Otro sensor → Hammerhead Karoo</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout (con Eversense, Nocturne sirve) o, con un móvil Android, a xDrip+ o Juggluco.</li><li>Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.</li><li>En los ajustes, elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el Karoo, añade el campo de Glucose Dash a una página de entreno.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>GluKaMon: extensión oficial de Hammerhead</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.</li><li>Elige como fuente Nightscout o xDrip/Juggluco y entra con tu cuenta.</li><li>Añade el campo de glucosa a tu pantalla de datos.</li><li>Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.</li><li>Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.</li><li>Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios.</li></ol>
+<p class="n">⏱ Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.</p>
+<h4>Mi montaje: Nightscout → Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).</li><li>En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo.</li></ol>
+<p class="n">⏱ Va por Internet; a cambio tienes todo tu historial en Nightscout.</p>
+<h4>Enhance-d Club Glucose con xDrip+ dentro del Karoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.</li><li>Instala Enhance-d Club Glucose y elige «xDrip+ local».</li></ol>
+<p class="n">⏱ Sin Internet: lee xDrip+ en el mismo Karoo.</p>
+</details>
+<details id="todo-wahoo"><summary>Glucosa en Wahoo <small>(Elemnt, Bolt, Roam)</small></summary>
+<h3>FreeStyle Libre 2 → Wahoo</h3>
+<h4>Solo Bolt y Roam de primera generación: xDrip+ dentro del Wahoo</h4><p class="n">Sin confirmar · solo Android</p>
+<ol><li>El ELEMNT Bolt y el Roam de primera generación llevan Android por dentro: se les puede instalar una versión pequeña de xDrip+ con un cable USB desde un móvil Android.</li><li>xDrip+ crea en el Wahoo un campo «Glucose» que añades a tus pantallas.</li><li>Con Libre no he encontrado a nadie que lo tenga funcionando: tómalo como algo por probar.</li><li>Con el Bolt v2 y el Roam v2 no ha funcionado a quien lo ha intentado. Cada vez que cambias de sensor puede tocar repetir la instalación.</li></ol>
+<p class="n">⏱ Sin cobertura: el Wahoo lee el sensor él mismo.</p>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+<h3>FreeStyle Libre 3 → Wahoo</h3>
+<h4>Solo Bolt y Roam de primera generación: xDrip+ dentro del Wahoo</h4><p class="n">Sin confirmar · solo Android</p>
+<ol><li>El ELEMNT Bolt y el Roam de primera generación llevan Android por dentro: se les puede instalar una versión pequeña de xDrip+ con un cable USB desde un móvil Android.</li><li>xDrip+ crea en el Wahoo un campo «Glucose» que añades a tus pantallas.</li><li>Con Libre no he encontrado a nadie que lo tenga funcionando: tómalo como algo por probar.</li><li>Con el Bolt v2 y el Roam v2 no ha funcionado a quien lo ha intentado. Cada vez que cambias de sensor puede tocar repetir la instalación.</li></ol>
+<p class="n">⏱ Sin cobertura: el Wahoo lee el sensor él mismo.</p>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+<h3>Dexcom → Wahoo</h3>
+<h4>Solo Bolt y Roam de primera generación: xDrip+ dentro del Wahoo</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>El ELEMNT Bolt y el Roam de primera generación llevan Android por dentro: se les puede instalar una versión pequeña de xDrip+ con un cable USB desde un móvil Android.</li><li>xDrip+ crea en el Wahoo un campo «Glucose» que añades a tus pantallas.</li><li>Hay quien lo usa así con un Dexcom G6; con el G7 hay casos en los que no aparece el campo.</li><li>Con el Bolt v2 y el Roam v2 no ha funcionado a quien lo ha intentado. Cada vez que cambias de sensor puede tocar repetir la instalación.</li></ol>
+<p class="n">⏱ Sin cobertura: el Wahoo lee el sensor él mismo.</p>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+<h3>Medtronic → Wahoo</h3>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+<h3>Sibionics → Wahoo</h3>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+<h3>Otro sensor → Wahoo</h3>
+<h4>Solo Bolt y Roam de primera generación: xDrip+ dentro del Wahoo</h4><p class="n">Sin confirmar · solo Android</p>
+<ol><li>El ELEMNT Bolt y el Roam de primera generación llevan Android por dentro: se les puede instalar una versión pequeña de xDrip+ con un cable USB desde un móvil Android.</li><li>xDrip+ crea en el Wahoo un campo «Glucose» que añades a tus pantallas.</li><li>Con Libre no he encontrado a nadie que lo tenga funcionando: tómalo como algo por probar.</li><li>Con el Bolt v2 y el Roam v2 no ha funcionado a quien lo ha intentado. Cada vez que cambias de sensor puede tocar repetir la instalación.</li></ol>
+<p class="n">⏱ Sin cobertura: el Wahoo lee el sensor él mismo.</p>
+<h4>Bolt v2, Roam v2 y los Wahoo nuevos: hoy no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.</li><li>Alternativa: llévala en un reloj Garmin o en una pulsera.</li></ol>
+</details>
+<details id="todo-chinos"><summary>Glucosa en Bryton, Magene, iGPSport… <small>(Coospo, Geoid)</small></summary>
+<h3>FreeStyle Libre 2 → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+<h3>FreeStyle Libre 3 → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+<h3>Dexcom → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+<h3>Medtronic → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+<h3>Sibionics → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+<h3>Otro sensor → Bryton, Magene, iGPSport…</h3>
+<h4>Con estos GPS, hoy no se puede</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.</li><li>Alternativa: llévala en un reloj o una pulsera.</li><li>Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla.</li></ol>
+</details>
+<details id="todo-garmin"><summary>Glucosa en Reloj Garmin <small>(Fenix, Forerunner, Venu…)</small></summary>
+<h3>FreeStyle Libre 2 → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>LibreLinkUp + una app de Connect IQ</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En el móvil (iPhone o Android), instala LibreLinkUp y añádete como seguidor desde la app de Libre.</li><li>Desde la tienda Connect IQ, instala en el Garmin una app de glucosa: CGM Connect (la que uso con seguidores), Sugar Sense (tiene campo para Edge y Libre 3) o CGM+.</li><li>Entra en la app con tu cuenta de LibreLinkUp.</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Juggluco + Kerfstok: directo al reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, instala Juggluco y conéctalo a tu Libre 2 o 2 Plus.</li><li>En el reloj Garmin, instala Kerfstok desde la tienda Connect IQ.</li><li>En Juggluco, activa el envío a Kerfstok: cada lectura nueva llega al reloj al momento.</li><li>Kerfstok va en la mayoría de relojes Garmin que dejan poner apps, también sin pantalla táctil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 2 o 2 Plus europeo.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>FreeStyle Libre 3 → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa.</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (LibreLinkUp) y pon el email y la contraseña de LibreLinkUp.</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>LibreLinkUp + una app de Connect IQ</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En el móvil (iPhone o Android), instala LibreLinkUp y añádete como seguidor desde la app de Libre.</li><li>Desde la tienda Connect IQ, instala en el Garmin una app de glucosa: CGM Connect (la que uso con seguidores), Sugar Sense (tiene campo para Edge y Libre 3) o CGM+.</li><li>Entra en la app con tu cuenta de LibreLinkUp.</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Juggluco + Kerfstok: directo al reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, instala Juggluco y conéctalo a tu Libre 3 o 3 Plus.</li><li>En el reloj Garmin, instala Kerfstok desde la tienda Connect IQ.</li><li>En Juggluco, activa el envío a Kerfstok: cada lectura nueva llega al reloj al momento.</li><li>Kerfstok va en la mayoría de relojes Garmin que dejan poner apps, también sin pantalla táctil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 3 o 3 Plus.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>Dexcom → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Ten la app de Dexcom en el móvil con Dexcom Share activado (con al menos un seguidor).</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (Dexcom) y entra con tu cuenta.</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Por la nube de Dexcom: necesita cobertura en el móvil.</p>
+<h4>App oficial de Dexcom para Garmin</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>Ten la app de Dexcom G6 o G7 en el móvil, con Internet y cerca del sensor y del Garmin.</li><li>Desde Connect IQ, instala la app de Dexcom. En los Edge solo funciona el campo de datos, no el widget.</li><li>En el reloj, pon el widget o la esfera de Dexcom; en los modos de deporte, añade su campo de datos.</li><li>Si sale «--», activa Dexcom Share con al menos un seguidor.</li></ol>
+<p class="n">⏱ Va por la nube de Dexcom: necesita cobertura en el móvil.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Juggluco + Kerfstok: directo al reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, instala Juggluco y conéctalo a tu Dexcom G7 u ONE+ (el G6 no).</li><li>En el reloj Garmin, instala Kerfstok desde la tienda Connect IQ.</li><li>En Juggluco, activa el envío a Kerfstok: cada lectura nueva llega al reloj al momento.</li><li>Kerfstok va en la mayoría de relojes Garmin que dejan poner apps, también sin pantalla táctil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Dexcom G6 o G7.</li><li>En Zukka, activa la subida a tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.</p>
+<h3>Medtronic → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout: con Android, xDrip+ en modo «CareLink Follower»; con iPhone, Guardian Monitor.</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>xDrip+ como seguidor de CareLink + CGM+</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Medtronic no tiene app para Garmin. El camino es por la nube de CareLink.</li><li>En tu app de Medtronic (MiniMed o Simplera), añade un «compañero» o seguidor de CareLink.</li><li>En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» con esa cuenta.</li><li>En xDrip+, activa el servicio web local o la subida a Nightscout.</li><li>En el Garmin, instala CGM+ con fuente «xDrip+ (local)» o «Nightscout».</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: suele llegar con menos de 10 minutos de retraso y necesita cobertura.</p>
+<h4>Con iPhone: Guardian Monitor → Nightscout → Garmin</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En tu app de Medtronic (Simplera o MiniMed), añade un «compañero» o seguidor de CareLink.</li><li>En el iPhone, instala Guardian Monitor y entra con esa cuenta de CareLink.</li><li>En Guardian Monitor, activa la sincronización con tu Nightscout.</li><li>En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink y por Nightscout: necesita cobertura en el móvil.</p>
+<h3>Sibionics → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, Juggluco lee el Sibionics GS1: activa su servidor web.</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (Juggluco).</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Del móvil al GPS sin pasar por Internet: casi en directo.</p>
+<h4>Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En Juggluco, activa su servidor web (hace de xDrip+ y de Nightscout dentro del móvil).</li><li>En el Garmin, instala CGM+ y elige como fuente «Juggluco». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Juggluco + Kerfstok: directo al reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android, instala Juggluco y conéctalo a tu Sibionics GS1.</li><li>En el reloj Garmin, instala Kerfstok desde la tienda Connect IQ.</li><li>En Juggluco, activa el envío a Kerfstok: cada lectura nueva llega al reloj al momento.</li><li>Kerfstok va en la mayoría de relojes Garmin que dejan poner apps, también sin pantalla táctil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Cuenta seguidora de Sibionics + CGM Connect</h4><p class="n">Sin confirmar · iPhone o Android</p>
+<ol><li>Crea una cuenta nueva de Sibionics y configúrala como seguidora.</li><li>En tu cuenta principal, comparte los datos con esa cuenta nueva.</li><li>En el Garmin, instala «CGM Connect watchface» y entra con el correo y la contraseña de la cuenta seguidora.</li><li>En el reloj, pon el widget o la esfera de CGM Connect; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por la nube: necesita cobertura.</p>
+<h3>Otro sensor → Reloj Garmin</h3>
+<h4>Mi app Glucose Dash (gratis)</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>Pasa tus lecturas a Nightscout (con Eversense, Nocturne sirve) o, con un móvil Android, a xDrip+ o Juggluco.</li><li>Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).</li><li>En los ajustes, elige tu fuente (Nightscout, o xDrip+/Juggluco) y entra con tu cuenta.</li><li>En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos.</li></ol>
+<p class="n">⏱ Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.</p>
+<h4>xDrip+ o Juggluco local, sin Internet</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.</li><li>En el Garmin, instala CGM+ y elige como fuente «xDrip+ (local)». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.</li><li>En el reloj, pon el widget o la esfera de CGM+; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.</p>
+<h4>Eversense (también con iPhone): Eversense NOW → Nocturne → Garmin</h4><p class="n">Se puede · con más pasos · iPhone o Android</p>
+<ol><li>En tu app de Eversense, invita a un seguidor con otro correo y acepta la invitación en la app Eversense NOW.</li><li>Date de alta en nocturne.run (hace de Nightscout, ya montado). Es de pago: 5 $ al mes o 50 $ al año.</li><li>En Nocturne, ve a Ajustes › Connectors &amp; Apps › Eversense, entra con la cuenta seguidora de Eversense NOW y actívalo.</li><li>En el Garmin, instala desde Connect IQ un campo de datos que lea Nightscout y pon la dirección de tu Nocturne (tu-nombre.nocturne.run) y su token.</li><li>En el reloj, pon el widget o la esfera de la app; en los modos de deporte, añade su campo de datos.</li></ol>
+<p class="n">⏱ Va por la nube de Eversense y por Nocturne: necesita cobertura en el móvil.</p>
+</details>
+<details id="todo-apple"><summary>Glucosa en Apple Watch <small>(con iPhone)</small></summary>
+<h3>FreeStyle Libre 2 → Apple Watch</h3>
+<h4>LibreLinkUp + GlucoWatch en el reloj</h4><p class="n">Se puede · fácil · solo iPhone</p>
+<ol><li>En la app de Libre, invita a una cuenta de LibreLinkUp (puedes ser tú mismo con otro correo).</li><li>Instala GlucoWatch desde la App Store del propio Apple Watch (no desde la del iPhone).</li><li>Entra con tu cuenta de LibreLinkUp y añade su dato de glucosa a la esfera del reloj.</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera.</li></ol>
+<p class="n">⏱ Va por la nube de Abbott: de 5 a 15 minutos por detrás, y necesita cobertura.</p>
+<h4>Zukka (xDrip4iOS) lee el Libre 2 y lo pasa al reloj</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 2 o 2 Plus europeo.</li><li>En Zukka, activa los datos para el reloj y añade su dato de glucosa a la esfera.</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera.</li></ol>
+<p class="n">⏱ Por Bluetooth y sin cobertura, pero el dato de la esfera no siempre se refresca al momento.</p>
+<h3>FreeStyle Libre 3 → Apple Watch</h3>
+<h4>LibreLinkUp + GlucoWatch en el reloj</h4><p class="n">Se puede · fácil · solo iPhone</p>
+<ol><li>En la app de Libre, invita a una cuenta de LibreLinkUp (puedes ser tú mismo con otro correo).</li><li>Instala GlucoWatch desde la App Store del propio Apple Watch (no desde la del iPhone).</li><li>Entra con tu cuenta de LibreLinkUp y añade su dato de glucosa a la esfera del reloj.</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera.</li></ol>
+<p class="n">⏱ Va por la nube de Abbott: de 5 a 15 minutos por detrás, y necesita cobertura.</p>
+<h4>Zukka (xDrip4iOS) lee el Libre 3 y lo pasa al reloj</h4><p class="n">Se puede · con más pasos · solo iPhone</p>
+<ol><li>En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store). Puede leer el Libre 3 directamente o, si prefieres no tocar la app oficial, seguirte por LibreLinkUp.</li><li>En Zukka, activa los datos para el reloj y añade su dato de glucosa a la esfera.</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera.</li></ol>
+<p class="n">⏱ Va por la nube de Abbott: de 5 a 15 minutos por detrás, y necesita cobertura.</p>
+<h3>Dexcom → Apple Watch</h3>
+<h4>App de Dexcom en el Apple Watch</h4><p class="n">Se puede · fácil · solo iPhone</p>
+<ol><li>La app Dexcom G7 (o G6) del iPhone trae su app para el reloj: instálala desde la app Watch del iPhone.</li><li>Añade a la esfera del reloj el dato de glucosa de Dexcom: verás el número y la flecha de tendencia.</li><li>Con el G7 puedes elegir «Directo al reloj» al empezar un sensor nuevo: el reloj recibe del sensor aunque te dejes el iPhone (Apple Watch Series 6 o posterior, watchOS 10).</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves girando la corona hasta la esfera.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Medtronic → Apple Watch</h3>
+<h4>Simplera: su app tiene Apple Watch</h4><p class="n">Sin confirmar · solo iPhone</p>
+<ol><li>La app de Medtronic para el Simplera trae vista para el Apple Watch: instálala desde la app Watch del iPhone.</li><li>Depende del país y del modelo (Simplera o Guardian): compruébalo en el buscador de compatibilidad de Medtronic.</li><li>Otra opción: Zukka (desde la versión 7.1) puede seguir tu cuenta de CareLink y poner la glucosa en la esfera. Usa una cuenta de cuidador, no la misma de tu app.</li><li>La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera.</li></ol>
+<p class="n">⏱ El reloj copia lo que tiene el iPhone.</p>
+<h4>Otra opción: vía Nightscout</h4><p class="n">Sin confirmar · solo iPhone</p>
+<ol><li>Si tu sensor no tiene app para el reloj:</li><li>Si tus lecturas llegan a Nightscout, Zukka (xDrip4iOS) puede leerlo y ponerlo en la esfera.</li><li>Cuéntame en comentarios qué sensor llevas y lo miramos.</li></ol>
+<h3>Sibionics → Apple Watch</h3>
+<h4>Otra opción: vía Nightscout</h4><p class="n">Sin confirmar · solo iPhone</p>
+<ol><li>No he encontrado una app de Sibionics para el Apple Watch (Sibionics vende su propio reloj, el SiWatch).</li><li>Si tus lecturas llegan a Nightscout, Zukka (xDrip4iOS) puede leerlo y ponerlo en la esfera.</li><li>Cuéntame en comentarios qué sensor llevas y lo miramos.</li></ol>
+<h3>Otro sensor → Apple Watch</h3>
+<h4>Si llevas Eversense: su app tiene Apple Watch</h4><p class="n">Se puede · fácil · solo iPhone</p>
+<ol><li>La app Eversense 365 (o Eversense) del iPhone enseña tu glucosa en el Apple Watch.</li><li>El reloj es una segunda pantalla: los datos siguen llegando al iPhone.</li></ol>
+<p class="n">⏱ El reloj copia lo que tiene el iPhone.</p>
+<h4>Con otros sensores: vía Nightscout</h4><p class="n">Sin confirmar · solo iPhone</p>
+<ol><li>Si tu sensor no tiene app para el reloj:</li><li>Si tus lecturas llegan a Nightscout, Zukka (xDrip4iOS) puede leerlo y ponerlo en la esfera.</li><li>Cuéntame en comentarios qué sensor llevas y lo miramos.</li></ol>
+</details>
+<details id="todo-wearos"><summary>Glucosa en Samsung o Pixel Watch <small>(y otros Wear OS)</small></summary>
+<h3>FreeStyle Libre 2 → Samsung o Pixel Watch</h3>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige LibreLinkUp (por la nube) o xDrip+/Juggluco en el móvil (sin Internet).</li><li>Otra opción: la versión de Juggluco para Wear OS, que puede conectarse al sensor directamente desde el reloj.</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.</p>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>FreeStyle Libre 3 → Samsung o Pixel Watch</h3>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige LibreLinkUp (por la nube) o xDrip+/Juggluco en el móvil (sin Internet).</li><li>Otra opción: la versión de Juggluco para Wear OS, que puede conectarse al sensor directamente desde el reloj.</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.</p>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Dexcom → Samsung o Pixel Watch</h3>
+<h4>App de Dexcom G7 en el reloj Wear OS</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Dexcom tiene app de G7 para Wear OS: búscala en la tienda del reloj (Samsung Galaxy Watch 4 o posterior).</li><li>Añade a la esfera el dato de glucosa de Dexcom (o su mosaico).</li><li>En el Pixel Watch no es oficial: usa la opción de GlucoDataHandler.</li><li>«Directo al reloj» (sin móvil) es solo para Apple Watch: en Wear OS el reloj copia lo que tiene el móvil.</li></ol>
+<p class="n">⏱ Va a través del móvil por Bluetooth: casi en directo.</p>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige Dexcom Share (por la nube) o xDrip+/Juggluco en el móvil (sin Internet).</li><li>Otra opción: la versión de Juggluco para Wear OS, que puede conectarse al sensor directamente desde el reloj.</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.</p>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Medtronic → Samsung o Pixel Watch</h3>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige xDrip+ en el móvil, con xDrip+ como «CareLink Follower» (por la nube de CareLink).</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura.</p>
+<h4>xDrip+ como seguidor de CareLink → pulsera</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» (añade antes un seguidor en tu app de Medtronic).</li><li>Desde xDrip+, pásala a la pulsera como con cualquier sensor: WatchDrip+ para Xiaomi y Amazfit.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura.</p>
+<h3>Sibionics → Samsung o Pixel Watch</h3>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige Juggluco en el móvil, que lee tu Sibionics GS1 (sin Internet).</li><li>Otra opción: la versión de Juggluco para Wear OS, que puede conectarse al sensor directamente desde el reloj.</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.</p>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Otro sensor → Samsung o Pixel Watch</h3>
+<h4>GlucoDataHandler en el reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>Instala GlucoDataHandler en el móvil y en el reloj.</li><li>Como fuente, elige Nightscout (por la nube) o xDrip+/Juggluco en el móvil (sin Internet).</li><li>En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja.</li></ol>
+<p class="n">⏱ Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.</p>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+</details>
+<details id="todo-amazfit"><summary>Glucosa en Reloj Amazfit <small>(Balance, T-Rex, Bip, Cheetah…)</small></summary>
+<h3>FreeStyle Libre 2 → Reloj Amazfit</h3>
+<h4>Amazfit: app GlucoseX</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de tu sensor, activa el seguimiento: invita a una cuenta en LibreLinkUp.</li><li>En la app Zepp, abre la tienda de apps de Amazfit e instala GlucoseX (es gratis).</li><li>Entra con tu cuenta de LibreLinkUp: verás la glucosa, la flecha de tendencia y las últimas lecturas.</li><li>En los entrenos, GlucoseX añade su propia pantalla con la glucosa. No se puede poner como un campo más en otra pantalla.</li><li>Por ahora, solo en estos modelos: Active 3 Premium, Bip 6, Bip Max, Balance 2, Balance 3, Balance Ultra, Cheetah 2 Pro, Cheetah 2 Ultra, T-Rex 3, T-Rex 3 Pro, T-Rex Ultra 2 y T-Rex Dual Solar.</li></ol>
+<p class="n">⏱ Va por la nube de Libre o de Dexcom: necesita cobertura en el móvil.</p>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>FreeStyle Libre 3 → Reloj Amazfit</h3>
+<h4>Amazfit: app GlucoseX</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de tu sensor, activa el seguimiento: invita a una cuenta en LibreLinkUp.</li><li>En la app Zepp, abre la tienda de apps de Amazfit e instala GlucoseX (es gratis).</li><li>Entra con tu cuenta de LibreLinkUp: verás la glucosa, la flecha de tendencia y las últimas lecturas.</li><li>En los entrenos, GlucoseX añade su propia pantalla con la glucosa. No se puede poner como un campo más en otra pantalla.</li><li>Por ahora, solo en estos modelos: Active 3 Premium, Bip 6, Bip Max, Balance 2, Balance 3, Balance Ultra, Cheetah 2 Pro, Cheetah 2 Ultra, T-Rex 3, T-Rex 3 Pro, T-Rex Ultra 2 y T-Rex Dual Solar.</li></ol>
+<p class="n">⏱ Va por la nube de Libre o de Dexcom: necesita cobertura en el móvil.</p>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Dexcom → Reloj Amazfit</h3>
+<h4>Amazfit: app GlucoseX</h4><p class="n">Se puede · fácil · iPhone o Android</p>
+<ol><li>En la app de tu sensor, activa el seguimiento: Dexcom Share con al menos un seguidor (Dexcom Follow).</li><li>En la app Zepp, abre la tienda de apps de Amazfit e instala GlucoseX (es gratis).</li><li>Entra con tu cuenta de Dexcom: verás la glucosa, la flecha de tendencia y las últimas lecturas.</li><li>En los entrenos, GlucoseX añade su propia pantalla con la glucosa. No se puede poner como un campo más en otra pantalla.</li><li>Por ahora, solo en estos modelos: Active 3 Premium, Bip 6, Bip Max, Balance 2, Balance 3, Balance Ultra, Cheetah 2 Pro, Cheetah 2 Ultra, T-Rex 3, T-Rex 3 Pro, T-Rex Ultra 2 y T-Rex Dual Solar.</li></ol>
+<p class="n">⏱ Va por la nube de Libre o de Dexcom: necesita cobertura en el móvil.</p>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Medtronic → Reloj Amazfit</h3>
+<h4>xDrip+ como seguidor de CareLink → pulsera</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» (añade antes un seguidor en tu app de Medtronic).</li><li>Desde xDrip+, pásala a la pulsera como con cualquier sensor: WatchDrip+ para Xiaomi y Amazfit.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura.</p>
+<h3>Sibionics → Reloj Amazfit</h3>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Otro sensor → Reloj Amazfit</h3>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+</details>
+<details id="todo-pulsera"><summary>Glucosa en Pulsera Xiaomi u otra <small>(Smart Band, Fitbit…)</small></summary>
+<h3>FreeStyle Libre 2 → Pulsera Xiaomi u otra</h3>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Libre 2 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento.</li><li>Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China.</li><li>Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>FreeStyle Libre 3 → Pulsera Xiaomi u otra</h3>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Libre 3 y le pasa los datos a xDrip+.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento.</li><li>Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China.</li><li>Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil.</li><li>Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Dexcom → Pulsera Xiaomi u otra</h3>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ lee el Dexcom G6 o G7.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento.</li><li>Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China.</li><li>Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Medtronic → Pulsera Xiaomi u otra</h3>
+<h4>xDrip+ como seguidor de CareLink → pulsera</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» (añade antes un seguidor en tu app de Medtronic).</li><li>Desde xDrip+, pásala a la pulsera como con cualquier sensor: WatchDrip+ para Xiaomi y Amazfit.</li></ol>
+<p class="n">⏱ Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura.</p>
+<h3>Sibionics → Pulsera Xiaomi u otra</h3>
+<h4>Juggluco (y xDrip+) en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: Juggluco lee el Sibionics GS1 directamente.</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento.</li><li>Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China.</li><li>Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+<h3>Otro sensor → Pulsera Xiaomi u otra</h3>
+<h4>xDrip+ en la pulsera o reloj</h4><p class="n">Se puede · con más pasos · solo Android</p>
+<ol><li>En el móvil Android: xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X).</li><li>En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.</li><li>Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.</li><li>Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).</li><li>También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.</li><li>Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento.</li><li>Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China.</li><li>Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil.</li></ol>
+<p class="n">⏱ Por Bluetooth: casi en directo y sin cobertura.</p>
+</details>
+<details id="todo-suunto"><summary>Glucosa en Suunto, Coros o Polar <small>(relojes deportivos)</small></summary>
+<h3>FreeStyle Libre 2 → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+<h3>FreeStyle Libre 3 → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+<h3>Dexcom → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+<h3>Medtronic → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+<h3>Sibionics → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+<h3>Otro sensor → Suunto, Coros o Polar</h3>
+<h4>Con Suunto, Coros o Polar, de momento no</h4><p class="n">Hoy no se puede · iPhone o Android</p>
+<ol><li>Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.</li><li>Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.</li><li>Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.</li><li>Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit.</li></ol>
+</details>
+<p class="n">Revisado el 23 de diciembre de 2026.</p></section>
+<!--/seo-guia-->
+<script type="application/json" id="reportes">{"lista":[{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Garmin Edge 530","nota":"LibreLinkUp en el móvil + CGM Connect en el Garmin","fecha":"2026-08-21","quien":"seguidor"},{"sensor":"libre2","equipo":"karoo","ok":true,"modelo":"Hammerhead Karoo 2","nota":"xDrip + Nightscout + app en el Karoo, con Android","fecha":"2026-08-19","quien":"Pablo"},{"sensor":"libre3","equipo":"karoo","ok":true,"modelo":"Hammerhead karoo 2","nota":"Glukamoon","fecha":"2026-11-25","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 520","nota":"Cgm Connect","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"wearos","ok":true,"modelo":"Samsung","nota":"Glucodatahandler","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"edge","ok":true,"modelo":"Edge 1040","nota":"Gglance","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Reloj Garmin Explore 2","nota":"Jugglocu","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"dexcom","equipo":"amazfit","ok":true,"modelo":"Amazfit BP6","nota":"GlucosaX","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Garmin 55 reloj","nota":"","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"sibionics","equipo":"garmin","ok":true,"modelo":"Forerunner 55","nota":"Sibionics GS1","fecha":"2026-11-28","quien":"seguidor"},{"sensor":"medtronic","equipo":"garmin","ok":true,"modelo":"Garmin con iPhone","nota":"Simplera: Guardian Monitor → Nightscout → app de Connect IQ","fecha":"2026-12-01","quien":"seguidor"},{"sensor":"libre2","equipo":"garmin","ok":true,"modelo":"Garmin 255","nota":"CGM Connect","fecha":"2026-12-01","quien":"seguidor"},{"sensor":"dexcom","equipo":"edge","ok":false,"modelo":"Edge 1040","nota":"Dexcom g7","fecha":"2026-12-04","quien":"seguidor"},{"sensor":"libre2","equipo":"karoo","ok":true,"modelo":"Karoo2","nota":"Xdrip4ios","fecha":"2026-12-08","quien":"seguidor"},{"sensor":"dexcom","equipo":"edge","ok":true,"modelo":"Edge 1040","nota":"Dexcom","fecha":"2026-12-08","quien":"seguidor"},{"sensor":"dexcom","equipo":"edge","ok":true,"modelo":"Edge 1050","nota":"Cgm connect tambien me funciona y puede que actualize al gps mas rapido que la d","fecha":"2026-12-08","quien":"seguidor"},{"sensor":"dexcom","equipo":"suunto","ok":true,"modelo":"Coros pace4","nota":"","fecha":"2026-12-08","quien":"seguidor","dudoso":true},{"sensor":"otro","equipo":"edge","ok":true,"modelo":"Edge 840","nota":"Eversense 365 con iPhone: Eversense NOW → nocturne.run → campo de datos de Connect IQ","fecha":"2026-12-08","quien":"seguidor"},{"sensor":"otro","equipo":"garmin","ok":true,"modelo":"fēnix 6X Pro","nota":"Eversense 365 con iPhone: Eversense NOW → nocturne.run → campo de datos de Connect IQ","fecha":"2026-12-08","quien":"seguidor"}]}</script>
+<script id="main">
+(function () {
+"use strict";
+const REVISADO = "23 de diciembre de 2026";
+const F = {
+  dexcom: { t: "Dexcom: Garmin", u: "https://www.dexcom.com/en-GB/integrations-and-connectivity/lifestyle-devices/garmin" },
+  garminForo: { t: "Foro de Garmin (G7 sin datos)", u: "https://forums.garmin.com/apps-software/mobile-apps-web/f/connect-iq-store-ios/329932/dexcom-g7-not-working-with-existing-gc-dexcom-data-field-and-glance-app/1613430" },
+  sugar: { t: "Sugar Sense (the5krunner)", u: "https://the5krunner.com/2026/09/02/sugar-sense-libre-dexcom-and-nightscout-glucose-on-garmin/" },
+  cgmplus: { t: "CGM+ (watchface.io)", u: "https://watchface.io/docs/cgm/intro" },
+  wfCampos: { t: "Campos CGM en Garmin (watchface.io)", u: "https://watchface.io/docs/cgm-glucose-monitors" },
+  xdrip: { t: "Nightscout: la glucosa en tu reloj (xDrip+)", u: "https://nightscout.github.io/nightscout/wearable/" },
+  watchdrip: { t: "WatchDrip+: Smart Band 8 Pro, 9, 10 y Redmi Watch", u: "https://bigdigital.home.blog/2024/11/28/xiaomi-89-support/" },
+  wahooXdrip: { t: "xDrip+ en el Wahoo (GitHub)", u: "https://github.com/NightscoutFoundation/xDrip/discussions/3101" },
+  wahooForo: { t: "Foro de Wahoo: glucosa en el ELEMNT", u: "https://wahoox.forum.wahoofitness.com/t/how-to-view-glucose-levels-with-wahoo-elemnt/13540" },
+  juggluco: { t: "Juggluco (wiki)", u: "https://www.github.com/j-kaltes/Juggluco/wiki" },
+  hhExt: { t: "Hammerhead: extensiones nativas", u: "https://support.hammerhead.io/hc/en-us/articles/51862101013019-Native-Hammerhead-Extensions" },
+  enhanced: { t: "Enhance-d Club Glucose para Karoo", u: "https://github.com/haspden/Enhance_d_Club_Glucose_Karoo/releases" },
+  bikeradar: { t: "BikeRadar (cierre de Supersapiens)", u: "https://www.bikeradar.com/advice/continuous-glucose-monitoring" },
+  glucosex: { t: "Notebookcheck: GlucoseX para Amazfit", u: "https://www.notebookcheck.org/Una-nueva-aplicacion-lleva-las-lecturas-de-los-monitores-continuos-de-glucosa-a-muchos-relojes-inteligentes-Amazfit.1456108.0.html" },
+  glucosexEn: { t: "Gadgets & Wearables: modelos compatibles", u: "https://gadgetsandwearables.com/?p=18602979" },
+  dexcomAW: { t: "Dexcom España: relojes y Directo al reloj", u: "https://www.dexcom.com/es-es/faqs/smartwatch-and-accessories" },
+  libreAW: { t: "Diabetech: app de Libre para Apple Watch (EE. UU.)", u: "https://www.diabetech.info/p/freestyle-libre-app-gets-apple-watch-app-ai-food-assistant" },
+  xdrip4ios: { t: "xDrip4iOS: Apple Watch", u: "https://xdrip4ios.readthedocs.io/en/latest/display/appleWatch/" },
+  gdh: { t: "GlucoDataHandler (GitHub)", u: "https://github.com/pachi81/GlucoDataHandler" },
+  wearSamsung: { t: "TechRepublic: apps de glucosa para Galaxy Watch", u: "https://www.techrepublic.com/es/article/news-best-samsung-watch-cgm-apps/" },
+  medtronic: { t: "Medtronic: apps compatibles", u: "https://medtronic-diabetes.com/en-gb/check-compatibility-app" },
+  carelink: { t: "Nightscout: xDrip+ como seguidor de CareLink", u: "https://nightscout.readthedocs.io/en/latest/uploader/xdripcarelink.html" },
+  kerfstok: { t: "Kerfstok: Juggluco en el reloj Garmin (GitHub)", u: "https://github.com/j-kaltes/Kerfstok" },
+  jugWatch: { t: "Juggluco: todas las formas de pasarla al reloj", u: "https://www.juggluco.nl/Jugglucohelp/watchinfo.html" },
+  sugarApp: { t: "Sugar Sense en la tienda de Garmin", u: "https://apps.garmin.com/en-US/apps/dab2d770-df9a-4a25-900f-11ca19b16486" },
+  x4iGarmin: { t: "xDrip4iOS: Garmin y otros relojes", u: "https://xdrip4ios.readthedocs.io/en/latest/display/otherSmartwatches/" },
+  glukamon: { t: "GluKaMon (Gluroo): fuentes y modo sin Internet", u: "https://gluroo.com/blog/life-with-diabetes/announcing-glukamon-compatible-with-gluroo/" },
+  eversense: { t: "Eversense: Apple Watch y apps compatibles", u: "https://www.eversensecgm.com/partners/" },
+  guardianMon: { t: "Guardian Monitor (App Store)", u: "https://apps.apple.com/app/guardian-monitor/id1546989938" },
+  gd: { t: "Glucose Dash (pablomuelas.cc)", u: "https://pablomuelas.cc/glucose-dash/" },
+  nocEver: { t: "Nocturne: conectar Eversense", u: "https://nocturne.run/guides/connect-eversense-to-nocturne" },
+  nocToken: { t: "Nocturne: dirección y token (compatible con Nightscout)", u: "https://nocturne.run/guides/nocturne-url-and-api-tokens" },
+  dexcomD2W: { t: "Dexcom España: qué relojes tienen «Directo al reloj»", u: "https://www.dexcom.com/es-es/faqs/que-relojes-inteligentes-tienen-compatibilidad-con-el-modo-directo-al-reloj" },
+};
+const PREG = "https://pablomuelas.cc/preguntas/";
+const TIENDA = {
+  lluI: ["LibreLinkUp (App Store)", "https://apps.apple.com/app/librelinkup/id1234323923"],
+  lluA: ["LibreLinkUp (Google Play)", "https://play.google.com/store/search?q=LibreLinkUp&c=apps"],
+  ciq: ["Tienda Connect IQ de Garmin", "https://apps.garmin.com/"],
+  dexI: ["Dexcom G7 (App Store)", "https://apps.apple.com/app/id1569432518"],
+  dexA: ["Dexcom G7 (Google Play)", "https://play.google.com/store/apps/details?id=com.dexcom.g7"],
+  xdrip: ["xDrip+ (descarga oficial)", "https://github.com/NightscoutFoundation/xDrip/releases"],
+  jug: ["Juggluco", "https://www.juggluco.nl/"],
+  gdh: ["GlucoDataHandler (Google Play)", "https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler"],
+  shug: ["Zukka (App Store)", "https://apps.apple.com/es/app/zukka/id6743448282"],
+  gwatch: ["GlucoWatch (en la App Store del Apple Watch)", "https://apps.apple.com/es/app/glucowatch/id1609222678"],
+  hh: ["Extensiones de Hammerhead", "https://support.hammerhead.io/hc/en-us/articles/51862101013019-Native-Hammerhead-Extensions"],
+  enh: ["Enhance-d Club Glucose", "https://github.com/haspden/Enhance_d_Club_Glucose_Karoo/releases"],
+  gmon: ["Guardian Monitor (App Store)", "https://apps.apple.com/app/guardian-monitor/id1546989938"],
+  kerf: ["Kerfstok (Garmin)", "https://github.com/j-kaltes/Kerfstok"],
+  noc: ["Nocturne", "https://nocturne.run/"],
+  gdG: ["Glucose Dash (Connect IQ)", "https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada"],
+  gdC: ["Glucose Dash Comida (Connect IQ)", "https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7"],
+  gdM: ["Glucose Dash Mini (Connect IQ)", "https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b"],
+  gdR: ["Glucose Dash Reloj (Connect IQ)", "https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279"],
+  gdE: ["Glucose Dash Esfera (Connect IQ)", "https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2"],
+  gdV: ["Glucose Dash Vistazo (Connect IQ)", "https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58"],
+  gdK: ["Glucose Dash para Karoo (GitHub)", "https://github.com/pablomuelascc/glucose-dash/releases"],
+  gdKM: ["Glucose Dash Mini para Karoo (GitHub)", "https://github.com/pablomuelascc/glucose-dash-mini/releases"],
+};
+function tiendas(r) {
+  const ios = sel.m === "iphone", libre = sel.s === "libre2" || sel.s === "libre3", T = TIENDA;
+  const M = {
+    libre_nube: [ios ? T.lluI : T.lluA, T.ciq], dexcom_oficial: [ios ? T.dexI : T.dexA, T.ciq],
+    xdrip_local: sel.s === "libre3" ? [T.jug, T.xdrip, T.ciq] : [T.xdrip, T.ciq],
+    sibi: [T.ciq], glukamon: [T.hh], pablo: sel.s === "medtronic" ? [T.xdrip, T.hh] : [T.xdrip], enhanced: [T.xdrip, T.enh],
+    aw_dexcom: [T.dexI], aw_shuggah: sel.s === "libre3" ? [T.lluI, T.shug] : [T.shug], aw_gwatch: [T.lluI, T.gwatch], aw_no: [T.shug], aw_med: [T.shug],
+    wear_dexcom: [T.dexA], wear_gdh: libre ? [T.gdh, T.lluA] : (sel.s === "medtronic" ? [T.gdh, T.xdrip] : [T.gdh]),
+    pulsera: (sel.s === "libre3" || sel.s === "sibionics") ? [T.jug, T.xdrip] : [T.xdrip], pulsera_no: [T.xdrip],
+    wahoo_xdrip: [T.xdrip], kerfstok: [T.jug, T.kerf], ios_ns: [T.shug, T.ciq],
+    med: [T.xdrip, T.ciq], med_ios: [T.gmon, T.ciq], ever_noc: [T.noc, T.ciq],
+    gd_edge: libre ? [ios ? T.lluI : T.lluA, T.gdG, T.gdC, T.gdM] : sel.s === "sibionics" ? [T.jug, T.gdG, T.gdC, T.gdM] : [T.gdG, T.gdC, T.gdM],
+    gd_reloj: libre ? [ios ? T.lluI : T.lluA, T.gdR, T.gdE, T.gdV] : sel.s === "sibionics" ? [T.jug, T.gdR, T.gdE, T.gdV] : [T.gdR, T.gdE, T.gdV],
+    gd_karoo: libre ? [ios ? T.lluI : T.lluA, T.gdK, T.gdKM] : sel.s === "sibionics" ? [T.jug, T.gdK, T.gdKM] : [T.gdK, T.gdKM], sibi_jug: [T.jug, T.ciq],
+  };
+  const cl = claseDe(modelo, sel.e);
+  if (r.id === "gd_edge" && cl) M.gd_edge = M.gd_edge.filter(x => cl === "grande" ? x !== T.gdM : x !== T.gdG && x !== T.gdC);
+  const l = M[r.id]; if (!l) return null;
+  const p = h("p", { class: "apps" }, h("span", {}, "Descargar: "));
+  l.forEach(([t, u]) => p.append(h("a", { class: "app", href: u, target: "_blank", rel: "noopener" }, t + " ↗")));
+  if (r.id === "glucosex") return null;
+  return p;
+}
+// «Edge 840», «fenix 7», «apple watch»… → equipo (los mismos patrones que REPORTE en el minipc)
+const PATRON_EQ = [["edge", /\bedge\b|\bexplore\b|\b(130|520|530|540|550|820|830|840|850|1000|1030|1040|1050|1060)\b/], ["karoo", /karoo|hammerhead/], ["wahoo", /wahoo|elemnt|\bbolt\b|\broam\b/],
+  ["chinos", /bryton|magene|igpsport|coospo|geoid/], ["apple", /apple\s*watch|\biwatch|watch\s*(series|ultra|se)\b/],
+  ["wearos", /wear\s*os|galaxy watch|pixel watch|samsung|ticwatch/], ["amazfit", /amazfit|zepp|t-?rex|cheetah|\bbip\b|balance/],
+  ["pulsera", /xiaomi|pulsera|band\b|fitbit|huawei/], ["suunto", /suunto|coros|polar/],
+  ["garmin", /fenix|forerunner|epix|venu|instinct|vivoactive|enduro|garmin/]];
+const PATRON_S = [["libre3", /libre\s*3/], ["libre2", /libre\s*2|libre\b(?!\s*3)/], ["dexcom", /dexcom|\bg6\b|\bg7\b|one\s*\+/],
+  ["medtronic", /medtronic|guardian|simplera/], ["sibionics", /sibionics|\bgs1\b/]];
+const sinTildes = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const equipoDe = t => (PATRON_EQ.find(([, rx]) => rx.test(sinTildes(t))) || [])[0];
+const sensorDe = t => (PATRON_S.find(([, rx]) => rx.test(sinTildes(t))) || [])[0];
+// Modelo escrito en el buscador: qué app le vale a ese Edge (23/12/2026). "" = no se sabe
+let modelo = "";
+function claseDe(t, e) {
+  const m = sinTildes(t || "");
+  if (e === "edge") {
+    if (/explore\s*2|\b(840|850|1040|1050|1060)\b/.test(m)) return "grande";
+    if (/520\s*(plus|\+)|explore|\bmtb\b|\b(530|540|550|820|830|1030)\b/.test(m)) return /explore\s*3|\bmtb\b|\b(540|550)\b/.test(m) ? "mini" : "mini5";
+    if (/\b(130|520|1000|200|500|510|800|810)\b/.test(m)) return "no";
+  }
+  if (e === "garmin" && /forerunner\s*(30|35|45)s?\b/.test(m)) return "no";
+  return "";
+}
+const PREG_DE = { edge: "garmin", garmin: "garmin", karoo: "gps", wahoo: "otros-gps", chinos: "otros-gps", suunto: "otros-gps",
+  apple: "reloj", wearos: "reloj", amazfit: "reloj", pulsera: "reloj" };
+const SENSORES = [
+  { id: "libre2", n: "FreeStyle Libre 2", s: "o 2 Plus" },
+  { id: "libre3", n: "FreeStyle Libre 3", s: "o 3 Plus" },
+  { id: "dexcom", n: "Dexcom", s: "G6, G7 u ONE+" },
+  { id: "medtronic", n: "Medtronic", s: "Guardian, Simplera" },
+  { id: "sibionics", n: "Sibionics", s: "GS1" },
+  { id: "otro", n: "Otro sensor", s: "Eversense, Accu-Chek, Linx…" },
+];
+const EQUIPOS = [
+  { id: "edge", n: "Garmin Edge", s: "530 o superior" },
+  { id: "karoo", n: "Hammerhead Karoo", s: "2 o 3" },
+  { id: "wahoo", n: "Wahoo", s: "Elemnt, Bolt, Roam" },
+  { id: "chinos", n: "Bryton, Magene, iGPSport…", s: "Coospo, Geoid" },
+  { id: "garmin", n: "Reloj Garmin", s: "Fenix, Forerunner, Venu…" },
+  { id: "apple", n: "Apple Watch", s: "con iPhone" },
+  { id: "wearos", n: "Samsung o Pixel Watch", s: "y otros Wear OS" },
+  { id: "amazfit", n: "Reloj Amazfit", s: "Balance, T-Rex, Bip, Cheetah…" },
+  { id: "pulsera", n: "Pulsera Xiaomi u otra", s: "Smart Band, Fitbit…" },
+  { id: "suunto", n: "Suunto, Coros o Polar", s: "relojes deportivos" },
+];
+const MOVILES = [{ id: "android", n: "Android", s: "" }, { id: "iphone", n: "iPhone", s: "" }];
+const COBERTURA = [{ id: "da", n: "Me da igual", s: "voy con cobertura" }, { id: "sin", n: "Sí, sin cobertura", s: "puertos, monte" }];
+const NIVEL = { ok: "Se puede · fácil", mid: "Se puede · con más pasos", no: "Hoy no se puede", unk: "Sin confirmar" };
+const ORDEN = { ok: 0, mid: 1, unk: 2, no: 3 };
+
+function sitio(e, app) {
+  return e === "edge" ? `En el Edge, añade el campo de datos de ${app} a una pantalla de entreno.`
+                      : `En el reloj, pon el widget o la esfera de ${app}; en los modos de deporte, añade su campo de datos.`;
+}
+function rutas(s, e) {
+  const L = [], libre = s === "libre2" || s === "libre3";
+  const lector = s === "libre3" ? "Juggluco lee el Libre 3 y le pasa los datos a xDrip+" :
+                 s === "libre2" ? "xDrip+ lee el Libre 2 directamente" :
+                 s === "dexcom" ? "xDrip+ lee el Dexcom G6 o G7" :
+                 s === "sibionics" ? "Juggluco lee el Sibionics GS1 directamente" :
+                 s === "medtronic" ? "xDrip+, en modo «CareLink Follower», coge tus lecturas de la nube de CareLink" :
+                 "xDrip+ o Juggluco leen tu sensor si es compatible (Juggluco también lee Accu-Chek SmartGuide, CareSens Air y Aidex X)";
+  // Glucose Dash, mi app (09/12/2026): primera opción en el Edge y en el Karoo
+  const gdFuente = libre ? "En la app de Libre, en «Conectar» o «Compartir», invita a una cuenta de LibreLinkUp. Instala LibreLinkUp en tu móvil (iPhone o Android), entra con esa cuenta, acepta la invitación y comprueba que ves tu glucosa." :
+    s === "dexcom" ? "Ten la app de Dexcom en el móvil con Dexcom Share activado (con al menos un seguidor)." :
+    s === "medtronic" ? "Pasa tus lecturas a Nightscout: con Android, xDrip+ en modo «CareLink Follower»; con iPhone, Guardian Monitor." :
+    s === "sibionics" ? "En el móvil Android, Juggluco lee el Sibionics GS1: activa su servidor web." :
+    "Pasa tus lecturas a Nightscout (con Eversense, Nocturne sirve) o, con un móvil Android, a xDrip+ o Juggluco.";
+  const gdElige = `En los ajustes, elige tu fuente (${libre ? "LibreLinkUp" : s === "dexcom" ? "Dexcom" : s === "sibionics" ? "Juggluco" : "Nightscout, o xDrip+/Juggluco"})${libre ? " y pon el email y la contraseña de LibreLinkUp" : s === "sibionics" ? "" : " y entra con tu cuenta"}.`;
+  const gdRetraso = libre ? "Por la nube de Abbott (LibreLinkUp): puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura." :
+    s === "dexcom" ? "Por la nube de Dexcom: necesita cobertura en el móvil." :
+    s === "sibionics" ? "Del móvil al GPS sin pasar por Internet: casi en directo." :
+    "Por Nightscout necesita cobertura; con xDrip+ o Juggluco en el móvil, no.";
+  const gd = (id, pasos, extra) => Object.assign({ id, nivel: (libre || s === "dexcom") ? "ok" : "mid", android: s === "sibionics",
+    internet: s !== "sibionics", t: "Mi app Glucose Dash (gratis)", pasos, retraso: gdRetraso }, extra);
+  if (e === "edge") L.push(gd("gd_edge", [gdFuente,
+      "Desde la tienda Connect IQ, instala Glucose Dash si tienes un Edge 840, 850, 1040, 1050, 1060 o Explore 2. Con los demás Edge compatibles (540, 550, Explore 3, MTB, 530, 830, 1030…), Glucose Dash Mini: solo la glucosa.",
+      "En el móvil, abre Garmin Connect → tu Edge → Actividades y aplicaciones → Campos de datos → la app → Ajustes. " + gdElige.replace("En los ajustes, elige", "Elige"), sitio(e, "Glucose Dash")],
+    { nota: "Es mi app, gratis y en beta. La grande enseña también potencia, pulso y velocidad, y su compañera Glucose Dash Comida apunta lo que comes con un toque. En los Edge antiguos (520 Plus, 820, Explore 820, Explore, 530, 830, 1030) solo vale la Mini, y la glucosa llega cada 5 minutos, no cada minuto.",
+      f: [F.gd] }));
+  if (e === "garmin") L.push(gd("gd_reloj", [gdFuente,
+      "Desde la tienda Connect IQ, instala la que quieras: Glucose Dash Reloj (para tus actividades, con aviso por vibración), Glucose Dash Esfera (la hora y tu glucosa todo el día) o Glucose Dash Vistazo (en la lista de vistazos).",
+      gdElige, "En el reloj, añade Reloj como campo en las pantallas de datos de tu actividad, elige Esfera como esfera o añade Vistazo a la lista de vistazos."],
+    { nota: "Son mis apps, gratis y en beta. Acaban de salir y solo las he probado en el simulador de Garmin, no en un reloj de verdad: si algo no va, tienes las otras formas de abajo. En la esfera y el vistazo la glucosa llega cada 5 minutos. Van en muchos Forerunner, fēnix, epix, Enduro, Venu y vívoactive; en la tienda ves si está el tuyo.",
+      f: [F.gd] }));
+  if (e === "edge" || e === "garmin") {
+    if (libre) L.push({ id: "libre_nube", nivel: "ok", android: false, internet: true,
+      t: "LibreLinkUp + una app de Connect IQ",
+      pasos: ["En el móvil (iPhone o Android), instala LibreLinkUp y añádete como seguidor desde la app de Libre.",
+              "Desde la tienda Connect IQ, instala en el Garmin una app de glucosa: CGM Connect (la que uso con seguidores), Sugar Sense (tiene campo para Edge y Libre 3) o CGM+.",
+              "Entra en la app con tu cuenta de LibreLinkUp.", sitio(e, "la app")],
+      retraso: "Llega por la nube de Abbott: puede ir de 5 a 15 minutos por detrás y el móvil necesita cobertura.",
+      nota: "Sugar Sense es gratis de instalar, pero para ver la glucosa en directo en el Garmin pide su suscripción Premium (unos 40 $ al año, con 7 días de prueba). En los Edge, su campo de datos va en el 540, 550, 840, 850, 1040, 1050, Explore 2 y MTB.",
+      cita: "Con la app LibreLinkUp en el móvil y la app CGM Connect en el Garmin. Varios seguidores ya lo tienen puesto. ¡Es fácil!",
+      f: [F.sugar, F.sugarApp, F.cgmplus, F.wfCampos] });
+    if (s === "dexcom") L.push({ id: "dexcom_oficial", nivel: "ok", android: false, internet: true,
+      t: "App oficial de Dexcom para Garmin",
+      pasos: ["Ten la app de Dexcom G6 o G7 en el móvil, con Internet y cerca del sensor y del Garmin.",
+              "Desde Connect IQ, instala la app de Dexcom. En los Edge solo funciona el campo de datos, no el widget.",
+              sitio(e, "Dexcom"), "Si sale «--», activa Dexcom Share con al menos un seguidor."],
+      retraso: "Va por la nube de Dexcom: necesita cobertura en el móvil.",
+      cita: "Con el Dexcom tienes que tenerlo «fácil», porque tienes un método directo.",
+      nota: "En el grupo NightScout España hay quien tiene cortes con la app oficial y le va más fino con xDrip+ en modo «Companion App», que coge los datos de la app de Dexcom (solo Android).",
+      f: [F.dexcom, F.garminForo] });
+    if (libre || s === "dexcom" || s === "otro" || s === "sibionics") L.push({ id: s === "sibionics" ? "sibi_jug" : "xdrip_local", nivel: "mid", android: true, internet: false,
+      t: s === "sibionics" ? "Juggluco local, sin Internet" : "xDrip+ o Juggluco local, sin Internet",
+      pasos: [`En el móvil Android: ${lector}.`,
+              s === "sibionics" ? "En Juggluco, activa su servidor web (hace de xDrip+ y de Nightscout dentro del móvil)."
+                                : "En xDrip+, activa el servicio web (Ajustes › Ajustes de inter-app › xDrip+ Web Service). Si usas Juggluco, activa su servidor web: hace lo mismo.",
+              `En el Garmin, instala CGM+ y elige como fuente «${s === "sibionics" ? "Juggluco" : "xDrip+ (local)"}». Otras que usan en el grupo NightScout España: la esfera CGM Gauge y el campo de datos «xDrip+/Spike»; busca «xdrip» en Connect IQ.`, sitio(e, "CGM+")],
+      retraso: "Va del móvil al Garmin por Bluetooth: casi en directo y sin cobertura.",
+      f: s === "libre3" || s === "sibionics" ? [F.xdrip, F.cgmplus, F.juggluco, F.jugWatch] : [F.xdrip, F.cgmplus] });
+    if (e === "garmin" && (libre || s === "dexcom" || s === "sibionics")) L.push({ id: "kerfstok", nivel: "mid", android: true, internet: false,
+      t: "Juggluco + Kerfstok: directo al reloj",
+      pasos: [`En el móvil Android, instala Juggluco y conéctalo a tu ${s === "dexcom" ? "Dexcom G7 u ONE+ (el G6 no)" : s === "sibionics" ? "Sibionics GS1" : s === "libre3" ? "Libre 3 o 3 Plus" : "Libre 2 o 2 Plus"}.`,
+              "En el reloj Garmin, instala Kerfstok desde la tienda Connect IQ.",
+              "En Juggluco, activa el envío a Kerfstok: cada lectura nueva llega al reloj al momento.",
+              "Kerfstok va en la mayoría de relojes Garmin que dejan poner apps, también sin pantalla táctil."],
+      retraso: "Por Bluetooth: casi en directo y sin cobertura.",
+      nota: "Es gratis y de código abierto, pero no oficial. Solo una app puede leer el sensor a la vez: Juggluco sustituye a la app de tu sensor.",
+      f: [F.kerfstok, F.jugWatch] });
+    if (libre || s === "dexcom") L.push({ id: "ios_ns", nivel: "mid", iphone: true, internet: true,
+      t: "Con iPhone y sin depender de LibreLinkUp: xDrip4iOS → Nightscout",
+      pasos: [`En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu ${s === "dexcom" ? "Dexcom G6 o G7" : s === "libre3" ? "Libre 3 o 3 Plus" : "Libre 2 o 2 Plus europeo"}.`,
+              "En Zukka, activa la subida a tu Nightscout.",
+              "En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).", sitio(e, "la app")],
+      retraso: "Va por Internet: con iPhone no hay forma de pasarla al Garmin sin cobertura.",
+      nota: "Solo compensa si ya tienes Nightscout. Si no, la primera opción es más fácil.", f: [F.x4iGarmin, F.xdrip4ios] });
+    if (s === "sibionics") L.push({ id: "sibi", nivel: "unk", android: false, internet: true,
+      t: "Cuenta seguidora de Sibionics + CGM Connect",
+      pasos: ["Crea una cuenta nueva de Sibionics y configúrala como seguidora.", "En tu cuenta principal, comparte los datos con esa cuenta nueva.",
+              "En el Garmin, instala «CGM Connect watchface» y entra con el correo y la contraseña de la cuenta seguidora.", sitio(e, "CGM Connect")],
+      retraso: "Va por la nube: necesita cobertura.", nota: "Es lo que le propuse a un seguidor; si te funciona, cuéntamelo.", f: [] });
+    if (s === "medtronic") L.push({ id: "med", nivel: "mid", android: true, internet: true,
+      t: "xDrip+ como seguidor de CareLink + CGM+",
+      pasos: ["Medtronic no tiene app para Garmin. El camino es por la nube de CareLink.",
+              "En tu app de Medtronic (MiniMed o Simplera), añade un «compañero» o seguidor de CareLink.",
+              "En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» con esa cuenta.",
+              "En xDrip+, activa el servicio web local o la subida a Nightscout.",
+              "En el Garmin, instala CGM+ con fuente «xDrip+ (local)» o «Nightscout».", sitio(e, "CGM+")],
+      retraso: "Va por la nube de CareLink: suele llegar con menos de 10 minutos de retraso y necesita cobertura.",
+      nota: "No es oficial y CareLink cambia a veces su acceso. Si te funciona, cuéntamelo.", f: [F.carelink, F.cgmplus, F.medtronic] });
+    if (s === "medtronic") L.push({ id: "med_ios", nivel: "mid", iphone: true, internet: true,
+      t: "Con iPhone: Guardian Monitor → Nightscout → Garmin",
+      pasos: ["En tu app de Medtronic (Simplera o MiniMed), añade un «compañero» o seguidor de CareLink.",
+              "En el iPhone, instala Guardian Monitor y entra con esa cuenta de CareLink.",
+              "En Guardian Monitor, activa la sincronización con tu Nightscout.",
+              "En el Garmin, instala un campo de datos que lea Nightscout (CGM+ o Sugar Sense con fuente Nightscout).", sitio(e, "la app")],
+      retraso: "Va por la nube de CareLink y por Nightscout: necesita cobertura en el móvil.",
+      cita: "Se puede atravesar de Guardian Monitor a Nightscout y a su vez a un Garmin Connect IQ.",
+      nota: "Me lo ha pasado un seguidor que lo usa con su Simplera y su iPhone.",
+      f: [F.guardianMon, F.cgmplus, F.medtronic] });
+    if (s === "otro") L.push({ id: "ever_noc", nivel: "mid", android: false, internet: true,
+      t: "Eversense (también con iPhone): Eversense NOW → Nocturne → Garmin",
+      pasos: ["En tu app de Eversense, invita a un seguidor con otro correo y acepta la invitación en la app Eversense NOW.",
+              "Date de alta en nocturne.run (hace de Nightscout, ya montado). Es de pago: 5 $ al mes o 50 $ al año.",
+              "En Nocturne, ve a Ajustes › Connectors & Apps › Eversense, entra con la cuenta seguidora de Eversense NOW y actívalo.",
+              "En el Garmin, instala desde Connect IQ un campo de datos que lea Nightscout y pon la dirección de tu Nocturne (tu-nombre.nocturne.run) y su token.", sitio(e, "la app")],
+      retraso: "Va por la nube de Eversense y por Nocturne: necesita cobertura en el móvil.",
+      nota: "Me lo ha pasado un seguidor que lo usa con su Eversense 365 y su iPhone en un Edge 840 y un fēnix 6X Pro. Nocturne es de código abierto: también se puede montar gratis en un servidor propio, con más trabajo.",
+      f: [F.nocEver, F.nocToken, F.wfCampos] });
+  }
+  if (e === "karoo") {
+    L.push(gd("gd_karoo", [gdFuente,
+      "Descarga Glucose Dash desde GitHub (el archivo app-release.apk), o Glucose Dash Mini si solo quieres la glucosa y su gráfica, e instálala en el Karoo con la app Hammerhead Companion. Las versiones nuevas le llegan solas.",
+      gdElige, "En el Karoo, añade el campo de Glucose Dash a una página de entreno."],
+    { nota: "Es mi app, gratis y en beta: es la que uso yo. Además de la glucosa, enseña potencia, pulso y velocidad, avisa con un pitido si bajas o subes y apunta lo que comes con un toque. Con su app del móvil (Android), la glucosa de xDrip+ le llega al Karoo por Bluetooth, sin Internet.",
+      f: [F.gd] }));
+    const fuente = libre ? "LibreLinkUp" : s === "dexcom" ? "Dexcom Share" : "Nightscout o xDrip/Juggluco";
+    L.push({ id: "glukamon", nivel: (libre || s === "dexcom") ? "ok" : "mid", android: !(libre || s === "dexcom"), internet: true,
+      t: "GluKaMon: extensión oficial de Hammerhead",
+      pasos: ["Desde la app Hammerhead Companion, instala la extensión GluKaMon en el Karoo.", `Elige como fuente ${fuente} y entra con tu cuenta.`,
+              "Añade el campo de glucosa a tu pantalla de datos.", "Por la nube, el Karoo necesita Internet: con su SIM o compartiendo datos del móvil.",
+              "Sin cobertura: con Android, GluKaMon también lee xDrip+ o Juggluco del móvil por el punto de acceso, aunque no haya Internet.",
+              "Guarda la glucosa en el archivo de la salida: intervals.icu la enseña después junto a los vatios."],
+      retraso: "Por la nube necesita cobertura; con xDrip+ o Juggluco del móvil, no.", nota: "Es el camino más sencillo que existe hoy para el Karoo; no hace falta Nightscout.",
+      f: [F.hhExt, F.glukamon] });
+    if (libre || s === "dexcom" || s === "otro" || s === "sibionics" || s === "medtronic") L.push({ id: "pablo", nivel: "mid", android: true, internet: true,
+      t: "Mi montaje: Nightscout → Karoo",
+      pasos: [`En el móvil Android: ${lector}.`, "En Juggluco (o en xDrip+), activa la subida a Nightscout (tu propia web con tus lecturas).",
+              "En el Karoo, instala una app o extensión que lea Nightscout (mi app Glucose Dash, en beta, o GluKaMon) y añade el campo."],
+      retraso: "Va por Internet; a cambio tienes todo tu historial en Nightscout.",
+      cita: "Uso el sensor FreeStyle Libre 2, que se conecta con la app del móvil Juggluco, y ahí sube los datos a Nightscout. Luego mi GPS (Hammerhead Karoo 2) lee los datos de mi Nightscout con Glucose Dash.",
+      f: s === "medtronic" ? [F.xdrip, F.carelink] : [F.xdrip] });
+    L.push({ id: "enhanced", nivel: "mid", android: true, internet: false,
+      t: "Enhance-d Club Glucose con xDrip+ dentro del Karoo",
+      pasos: ["Instala xDrip+ en el propio Karoo (carga lateral) y haz que lea tu sensor.", "Instala Enhance-d Club Glucose y elige «xDrip+ local»."],
+      retraso: "Sin Internet: lee xDrip+ en el mismo Karoo.", nota: "Es la opción más técnica; hay quien no consigue instalar xDrip+ en el Karoo.",
+      f: [F.enhanced] });
+  }
+  if (e === "wahoo" && s !== "medtronic" && s !== "sibionics") L.push({ id: "wahoo_xdrip",
+    nivel: s === "dexcom" ? "mid" : "unk", android: true, internet: false,
+    t: "Solo Bolt y Roam de primera generación: xDrip+ dentro del Wahoo",
+    pasos: ["El ELEMNT Bolt y el Roam de primera generación llevan Android por dentro: se les puede instalar una versión pequeña de xDrip+ con un cable USB desde un móvil Android.",
+            "xDrip+ crea en el Wahoo un campo «Glucose» que añades a tus pantallas.",
+            s === "dexcom" ? "Hay quien lo usa así con un Dexcom G6; con el G7 hay casos en los que no aparece el campo."
+                           : "Con Libre no he encontrado a nadie que lo tenga funcionando: tómalo como algo por probar.",
+            "Con el Bolt v2 y el Roam v2 no ha funcionado a quien lo ha intentado. Cada vez que cambias de sensor puede tocar repetir la instalación."],
+    retraso: "Sin cobertura: el Wahoo lee el sensor él mismo.",
+    nota: "Es un apaño de la comunidad, no algo oficial de Wahoo: puede dejar de ir con una actualización.", f: [F.wahooXdrip, F.wahooForo] });
+  if (e === "wahoo") L.push({ id: "wahoo", nivel: "no", android: false, internet: true, t: "Bolt v2, Roam v2 y los Wahoo nuevos: hoy no",
+    pasos: ["La única integración oficial era Supersapiens (solo Bolt v2 y Roam v2), y Supersapiens cerró en marzo de 2024.",
+            "Alternativa: llévala en un reloj Garmin o en una pulsera."],
+    cita: "No tengo ningún compañero de grupeta con wahoo para pedirle el GPS e investigar :/", f: [F.bikeradar] });
+  if (e === "chinos") L.push({ id: "chinos", nivel: "no", android: false, internet: false, t: "Con estos GPS, hoy no se puede",
+    pasos: ["Bryton, Magene, iGPSport, Coospo y Geoid no dejan instalar apps ni campos de glucosa.", "Alternativa: llévala en un reloj o una pulsera.",
+            "Si tu GPS enseña las notificaciones del móvil, pon una alerta de glucosa cada 5 minutos y te saltará en pantalla."],
+    cita: "Con Bryton a día de hoy no se puede. Otras marcas como Magene, Geoid o Coospo tampoco. Wahoo, Garmin y Hammerhead Karoo sí.", f: [] });
+  if (e === "suunto") L.push({ id: "suunto", nivel: "no", android: false, internet: false, t: "Con Suunto, Coros o Polar, de momento no",
+    pasos: ["Usan su propio sistema y no hay ninguna app para ver la glucosa en el reloj.",
+            "Si tu reloj enseña las notificaciones del móvil, pon una alerta de glucosa alta y baja y te saltará en la muñeca.",
+            "Lo he vuelto a buscar en noviembre de 2026: en el foro de Suunto lo piden desde hace años y no hay app; de Coros y Polar no hay nada.",
+            "Alternativa: un reloj Garmin, un Apple Watch, un Wear OS o un Amazfit."], f: [] });
+  if (e === "apple") {
+    if (s === "dexcom") L.push({ id: "aw_dexcom", nivel: "ok", iphone: true, internet: false,
+      t: "App de Dexcom en el Apple Watch",
+      pasos: ["La app Dexcom G7 (o G6) del iPhone trae su app para el reloj: instálala desde la app Watch del iPhone.",
+              "Añade a la esfera del reloj el dato de glucosa de Dexcom: verás el número y la flecha de tendencia.",
+              "Con el G7 puedes elegir «Directo al reloj» al empezar un sensor nuevo: el reloj recibe del sensor aunque te dejes el iPhone (Apple Watch Series 6 o posterior, watchOS 10).",
+              "La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves girando la corona hasta la esfera."],
+      retraso: "Por Bluetooth: casi en directo y sin cobertura.", f: [F.dexcomAW] });
+    if (libre) L.push({ id: "aw_gwatch", nivel: "ok", iphone: true, internet: true,
+      t: "LibreLinkUp + GlucoWatch en el reloj",
+      pasos: ["En la app de Libre, invita a una cuenta de LibreLinkUp (puedes ser tú mismo con otro correo).",
+              "Instala GlucoWatch desde la App Store del propio Apple Watch (no desde la del iPhone).",
+              "Entra con tu cuenta de LibreLinkUp y añade su dato de glucosa a la esfera del reloj.",
+              "La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera."],
+      retraso: "Va por la nube de Abbott: de 5 a 15 minutos por detrás, y necesita cobertura.",
+      nota: "Es lo que más recomiendan en el grupo de Telegram NightScout España para Libre y Apple Watch, porque no toca la app oficial. Otras parecidas: FLwatch y Sweet Dreams. No son oficiales.",
+      f: [F.libreAW] });
+    if (libre) L.push({ id: "aw_shuggah", nivel: "mid", iphone: true, internet: s === "libre3",
+      t: s === "libre2" ? "Zukka (xDrip4iOS) lee el Libre 2 y lo pasa al reloj" : "Zukka (xDrip4iOS) lee el Libre 3 y lo pasa al reloj",
+      pasos: [s === "libre2" ? "En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store) y conéctalo a tu Libre 2 o 2 Plus europeo."
+                             : "En el iPhone, instala Zukka (la versión gratis de xDrip4iOS en la App Store). Puede leer el Libre 3 directamente o, si prefieres no tocar la app oficial, seguirte por LibreLinkUp.",
+              "En Zukka, activa los datos para el reloj y añade su dato de glucosa a la esfera.",
+              "La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera."],
+      retraso: s === "libre2" ? "Por Bluetooth y sin cobertura, pero el dato de la esfera no siempre se refresca al momento."
+                              : "Va por la nube de Abbott: de 5 a 15 minutos por detrás, y necesita cobertura.",
+      nota: "Zukka no es oficial. Shuggah, que era la que se usaba antes, ahora es de pago y ya no está en la App Store española. Si lees el sensor con Zukka, la app oficial deja de recibirlo. Abbott ya tiene app de Libre para Apple Watch, pero a noviembre de 2026 solo en EE. UU.",
+      f: [F.xdrip4ios, F.libreAW] });
+    if (s === "medtronic") L.push({ id: "aw_med", nivel: "unk", iphone: true, internet: false,
+      t: "Simplera: su app tiene Apple Watch",
+      pasos: ["La app de Medtronic para el Simplera trae vista para el Apple Watch: instálala desde la app Watch del iPhone.",
+              "Depende del país y del modelo (Simplera o Guardian): compruébalo en el buscador de compatibilidad de Medtronic.",
+              "Otra opción: Zukka (desde la versión 7.1) puede seguir tu cuenta de CareLink y poner la glucosa en la esfera. Usa una cuenta de cuidador, no la misma de tu app.",
+              "La app Entreno de Apple no tiene campo de glucosa: mientras pedaleas, la ves en la esfera."],
+      retraso: "El reloj copia lo que tiene el iPhone.", f: [F.medtronic] });
+    if (s === "otro") L.push({ id: "aw_ever", nivel: "ok", iphone: true, internet: false,
+      t: "Si llevas Eversense: su app tiene Apple Watch",
+      pasos: ["La app Eversense 365 (o Eversense) del iPhone enseña tu glucosa en el Apple Watch.", "El reloj es una segunda pantalla: los datos siguen llegando al iPhone."],
+      retraso: "El reloj copia lo que tiene el iPhone.", f: [F.eversense] });
+    if (s === "medtronic" || s === "sibionics" || s === "otro") L.push({ id: "aw_no", nivel: "unk", iphone: true, internet: true,
+      t: s === "otro" ? "Con otros sensores: vía Nightscout" : "Otra opción: vía Nightscout",
+      pasos: [s === "sibionics" ? "No he encontrado una app de Sibionics para el Apple Watch (Sibionics vende su propio reloj, el SiWatch)." : "Si tu sensor no tiene app para el reloj:",
+              "Si tus lecturas llegan a Nightscout, Zukka (xDrip4iOS) puede leerlo y ponerlo en la esfera.",
+              "Cuéntame en comentarios qué sensor llevas y lo miramos."], f: [F.xdrip4ios] });
+  }
+  if (e === "wearos") {
+    if (s === "dexcom") L.push({ id: "wear_dexcom", nivel: "mid", android: true, internet: false,
+      t: "App de Dexcom G7 en el reloj Wear OS",
+      pasos: ["Dexcom tiene app de G7 para Wear OS: búscala en la tienda del reloj (Samsung Galaxy Watch 4 o posterior).",
+              "Añade a la esfera el dato de glucosa de Dexcom (o su mosaico).", "En el Pixel Watch no es oficial: usa la opción de GlucoDataHandler.",
+              "«Directo al reloj» (sin móvil) es solo para Apple Watch: en Wear OS el reloj copia lo que tiene el móvil."],
+      retraso: "Va a través del móvil por Bluetooth: casi en directo.",
+      nota: "No he podido confirmar qué relojes salen como compatibles en España: compruébalo en la app de Dexcom.", f: [F.dexcomAW, F.dexcomD2W, F.wearSamsung] });
+    if (libre || s === "dexcom" || s === "otro" || s === "sibionics" || s === "medtronic") L.push({ id: "wear_gdh", nivel: "mid", android: true, internet: s === "medtronic",
+      t: "GlucoDataHandler en el reloj",
+      pasos: ["Instala GlucoDataHandler en el móvil y en el reloj.",
+              s === "medtronic" ? "Como fuente, elige xDrip+ en el móvil, con xDrip+ como «CareLink Follower» (por la nube de CareLink)." :
+              s === "sibionics" ? "Como fuente, elige Juggluco en el móvil, que lee tu Sibionics GS1 (sin Internet)." :
+              `Como fuente, elige ${libre ? "LibreLinkUp" : s === "dexcom" ? "Dexcom Share" : "Nightscout"} (por la nube) o xDrip+/Juggluco en el móvil (sin Internet).`,
+              s === "sibionics" || libre || s === "dexcom" ? "Otra opción: la versión de Juggluco para Wear OS, que puede conectarse al sensor directamente desde el reloj." : "",
+              "En el reloj, mantén pulsada la esfera, toca «Personalizar» y elige GlucoDataHandler en uno de sus huecos: verás la glucosa con su flecha. Si quieres, también te avisa en la muñeca cuando sube o baja."].filter(Boolean),
+      retraso: s === "medtronic" ? "Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura." : "Con xDrip+ o Juggluco, casi en directo y sin cobertura; con LibreLinkUp o Dexcom Share, de 5 a 15 minutos por detrás y con cobertura.",
+      nota: "Si tu reloj ya tiene Wear OS 6 (One UI 8 en Samsung), las esferas de Watchmaker con glucosa dejaron de funcionar: usa GlucoDataHandler. Hay también un reloj hecho por la comunidad de xDrip+, el BlueJay, que se conecta al sensor sin móvil.",
+      f: s === "medtronic" ? [F.gdh, F.carelink] : [F.gdh, F.jugWatch, F.wearSamsung] });
+  }
+  if (e === "pulsera" || e === "amazfit" || e === "wearos") {
+    if (e === "amazfit" && (libre || s === "dexcom")) L.push({ id: "glucosex", nivel: "ok", android: false, internet: true,
+      t: "Amazfit: app GlucoseX",
+      pasos: [`En la app de tu sensor, activa el seguimiento: ${libre ? "invita a una cuenta en LibreLinkUp" : "Dexcom Share con al menos un seguidor (Dexcom Follow)"}.`,
+              "En la app Zepp, abre la tienda de apps de Amazfit e instala GlucoseX (es gratis).",
+              `Entra con tu cuenta de ${libre ? "LibreLinkUp" : "Dexcom"}: verás la glucosa, la flecha de tendencia y las últimas lecturas.`,
+              "En los entrenos, GlucoseX añade su propia pantalla con la glucosa. No se puede poner como un campo más en otra pantalla.",
+              "Por ahora, solo en estos modelos: Active 3 Premium, Bip 6, Bip Max, Balance 2, Balance 3, Balance Ultra, Cheetah 2 Pro, Cheetah 2 Ultra, T-Rex 3, T-Rex 3 Pro, T-Rex Ultra 2 y T-Rex Dual Solar."],
+      retraso: "Va por la nube de Libre o de Dexcom: necesita cobertura en el móvil.",
+      nota: "Salió en noviembre de 2026 y aún no la he probado. Si la usas, cuéntame qué tal. Con otro Amazfit, mira la opción de xDrip+.",
+      f: [F.glucosex, F.glucosexEn] });
+    if (s !== "medtronic") L.push({ id: "pulsera", nivel: "mid", android: true, internet: false,
+      t: s === "libre3" || s === "sibionics" ? "Juggluco (y xDrip+) en la pulsera o reloj" : "xDrip+ en la pulsera o reloj",
+      pasos: [`En el móvil Android: ${lector}.`, "En xDrip+, activa la integración con tu reloj o pulsera y pon la esfera de glucosa.",
+              "Mi Band 2 a 4: directamente desde xDrip+. Mi Band 5 a 7, Smart Band 8 Pro, 9 y 10 y Redmi Watch 4 y 6: con la app WatchDrip+, que coge la glucosa de xDrip+ o de Juggluco.",
+              "Mi Band 4 a 7 y Amazfit Band 5, otra opción: Juggluco → Gadgetbridge, que la pasa como si fuera el tiempo (más rápido, menos datos).",
+              e === "amazfit" ? "Amazfit con WatchDrip+: en la app Zepp activa el modo desarrollador e instala la mini app de WatchDrip+ con su código QR. En el grupo NightScout España lo tienen funcionando en Bip (S, Lite, 5, 5 Unity, 6 y Max), GTR 2 a 4, GTS 2 a 4, T-Rex Pro, 2, 3, 3 Pro, Ultra y Ultra 2, Cheetah, Falcon, Active, Active 2 y 3 Premium, Active Edge y Balance 1 y 2." :
+              "También vale para la mayoría de Amazfit, Wear OS y Samsung Galaxy Watch.",
+              e === "pulsera" ? "Fitbit (Versa, Versa 2, 3 y 4, Sense, Ionic): Fitbit quitó en Europa la descarga de esferas. En el grupo NightScout España la siguen bajando con una VPN que diga que estás en otro país; las que usan son Glance y Sentinel. Puede dejar de funcionar en cualquier momento." : "",
+              e === "pulsera" ? "Huawei: con Libre o Dexcom solo te llegan las notificaciones del móvil, no la glucosa en la esfera. Huawei tiene su propio sensor (Sense G1), de momento solo en China." : "",
+              e === "pulsera" ? "Relojes chinos con Android completo (los «Ultra» que llevan Play Store): se les puede instalar xDrip+ como en un móvil." : "",
+              s === "libre3" || s === "libre2" ? "Con Wear OS, Juggluco puede conectarse al sensor directamente desde el reloj." : ""].filter(Boolean),
+      retraso: "Por Bluetooth: casi en directo y sin cobertura.", cita: "Yo antes tenía la glucosa puesta en una Xiaomi Mi Band 4",
+      f: [F.xdrip, F.watchdrip, F.juggluco, F.jugWatch] });
+    else L.push({ id: "pulsera_no", nivel: "mid", android: true, internet: true, t: "xDrip+ como seguidor de CareLink → pulsera",
+      pasos: ["En un móvil Android, instala xDrip+ y elige como fuente «CareLink Follower» (añade antes un seguidor en tu app de Medtronic).",
+              "Desde xDrip+, pásala a la pulsera como con cualquier sensor: WatchDrip+ para Xiaomi y Amazfit."],
+      retraso: "Va por la nube de CareLink: menos de 10 minutos de retraso y con cobertura.", f: [F.carelink, F.watchdrip] });
+  }
+  return L;
+}
+
+// estado
+let REP = { lista: [] };
+try { REP = JSON.parse(document.getElementById("reportes").textContent) || REP; } catch (_) {}
+const RESET = (document.head.querySelector("style") || {}).textContent || "";
+const CSS = document.getElementById("css").textContent;
+const MAIN = document.getElementById("main").textContent;
+let sel = { s: "libre2", e: "edge", m: "android", c: "da" };
+try { sel = Object.assign(sel, JSON.parse(localStorage.getItem("guia2") || "{}")); } catch (_) {}
+try { const k = location.hash.slice(1);
+  if (EQUIPOS.some(x => x.id === k)) sel.e = k; else if (SENSORES.some(x => x.id === k)) sel.s = k; } catch (_) {}
+let puedeEscribir = false, artifactNS = null;
+
+const app = document.getElementById("app");
+const _rc = app.replaceChildren.bind(app);         // replaceChildren escribe «null» si le llega un null: se filtran
+app.replaceChildren = (...a) => _rc(...a.filter(x => x != null && x !== false));
+function h(tag, attrs, ...hijos) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v);
+  }
+  for (const c of hijos.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+function chips(lista, clave) {
+  return h("div", { class: "chips", role: "group" }, lista.map(x => h("button", {
+    type: "button", class: "chip", id: `${clave}-${x.id}`, "aria-pressed": String(sel[clave] === x.id),
+    onclick: () => { sel[clave] = x.id; if (clave === "e") modelo = ""; try { localStorage.setItem("guia2", JSON.stringify(sel)); } catch (_) {} pinta(); }
+  }, x.n, x.s ? h("small", {}, x.s) : null)));
+}
+function fuentes(f) {
+  if (!f || !f.length) return h("p", { class: "fuentes" }, "Fuente: lo que he respondido yo a seguidores. Revisado el " + REVISADO + ".");
+  const p = h("p", { class: "fuentes" }, "Fuentes: ");
+  f.forEach((x, i) => { if (i) p.append(" · "); p.append(h("a", { href: x.u, target: "_blank", rel: "noopener" }, x.t)); });
+  p.append(". Revisado el " + REVISADO + ".");
+  return p;
+}
+function cuerpo(r) {
+  return [h("ol", {}, r.pasos.map(p => h("li", {}, p))), tiendas(r),
+    r.retraso ? h("p", { class: "retraso" }, "⏱ " + r.retraso) : null,
+    r.cita ? h("p", { class: "cita" }, "«" + r.cita + "»") : null,
+    r.nota ? h("p", { class: "fuentes" }, r.nota) : null, fuentes(r.f)];
+}
+function tagsDe(r) {
+  return h("div", { class: "tags" }, h("span", { class: "estado " + r.nivel }, NIVEL[r.nivel]),
+    r.nivel !== "no" && !r.no ? h("span", { class: "tag" }, r.android ? "solo Android" : r.iphone ? "solo iPhone" : "iPhone o Android") : null,
+    r.nivel !== "no" && !r.no ? h("span", { class: "tag" }, r.internet ? "necesita cobertura" : "funciona sin cobertura") : null);
+}
+// En la web, el minipc mete aquí el formulario de Google de Pablo ({url, e: {sensor, modelo, ok, app, ve?, contacto?}}); sin él, «Copiar».
+const FORM = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScFBKkM44WvJ5UhWHWuy4QMLGbwJVffXJYrPt8Nmcumi_RNcA/formResponse", "e": {"sensor": "entry.1026453143", "modelo": "entry.1618550381", "ok": "entry.363465425", "app": "entry.762181683"}};
+function reporteForm() {
+  const S = SENSORES.find(x => x.id === sel.s), E = EQUIPOS.find(x => x.id === sel.e);
+  const ok = h("select", { id: "mr-ok", "aria-label": "¿Te funciona?" }, h("option", { value: "1" }, "Me funciona"), h("option", { value: "0" }, "No me funciona"));
+  const sen = h("select", { id: "mr-sensor", "aria-label": "Tu sensor" },
+    SENSORES.filter(x => x.id !== "otro").map(x => h("option", { value: x.n }, x.n)),
+    h("option", { value: "" }, "Otro sensor (escríbelo)"));
+  sen.value = S && S.id !== "otro" ? S.n : "";
+  const senOtro = h("input", { id: "mr-sensor-otro", maxlength: "40", placeholder: "¿Qué sensor? Linx, Eversense, Libre 2 Plus…" });
+  senOtro.hidden = sen.value !== "";
+  sen.addEventListener("change", () => { senOtro.hidden = sen.value !== ""; if (!senOtro.hidden) senOtro.focus(); });
+  const mod = h("input", { id: "mr-modelo", maxlength: "60", placeholder: "Tu GPS o reloj: Edge 840, Fenix 7, Karoo 2…" });
+  const como = h("input", { id: "mr-como", maxlength: "100", placeholder: "CGM Connect, xDrip+, GluKaMon…" });
+  const ve = h("select", { id: "mr-ve", "aria-label": "¿Qué ves en la pantalla?" }, h("option", { value: "" }, "Elige una opción"),
+    ["El número", "El número y la flecha", "Una gráfica", "Solo avisos o notificaciones"].map(t => h("option", { value: t }, t)));
+  const contacto = h("input", { id: "mr-contacto", maxlength: "80", autocomplete: "off", placeholder: "@tuinstagram o tu email" });
+  const conContacto = !!FORM;   // si el formulario no tiene pregunta propia, va dentro de «App» y el minipc lo separa (nunca se publica)
+  const campoVe = h("label", { class: "campo" }, h("span", {}, "¿Qué ves en la pantalla?"), ve);
+  const pintaOk = () => { campoVe.hidden = ok.value !== "1"; };
+  ok.addEventListener("change", pintaOk);
+  const trampa = h("input", { id: "mr-web", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", class: "trampa" });  // solo la rellenan robots
+  const msg = h("p", { class: "msg", role: "status" });
+  const datos = () => {
+    let m = mod.value.trim();
+    if (!m || equipoDe(m) !== sel.e) m = (E ? E.n.split(/[,(]/)[0].trim() : "") + (m ? " " + m : "");
+    const funciona = ok.value === "1", visto = funciona ? ve.value : "";
+    let app = como.value.trim();
+    if (visto && !(FORM && FORM.e && FORM.e.ve)) app += (app ? " · " : "") + "ve: " + visto;   // sin pregunta propia en el formulario, va con la app
+    const cto = conContacto ? contacto.value.trim() : "";
+    if (cto && !FORM.e.contacto) app += (app ? " · " : "") + "contacto: " + cto;
+    return { sensor: sen.value || senOtro.value.trim() || "otro sensor", modelo: m, ok: funciona ? "funciona" : "no funciona", app, ve: visto,
+      contacto: FORM && FORM.e.contacto ? cto : "" };
+  };
+  const copiar = async () => {
+    if (!revisa()) return;
+    const d = datos(), txt = `REPORTE ${d.sensor} + ${d.modelo}: ${d.ok}${d.app ? " con " + d.app : ""}`;
+    let copiado = false;
+    try { await navigator.clipboard.writeText(txt); copiado = true; } catch (_) {}
+    msg.replaceChildren(copiado ? "Copiado ✓ Pégamelo en un mensaje a " : "Copia este texto y mándamelo en un mensaje a ",
+      h("a", { href: "https://ig.me/m/pablomuelascc", target: "_blank", rel: "noopener" }, "@pablomuelascc"), " y lo añado aquí:",
+      h("code", {}, txt));
+  };
+  const revisa = () => {
+    if (!mod.value.trim()) { msg.textContent = "Escribe tu modelo, por ejemplo «Edge 840» o «Fenix 7»."; mod.focus(); return false; }
+    if (ok.value === "1" && !como.value.trim()) { msg.textContent = "Si te funciona, dime con qué app (CGM Connect, xDrip+, la app de Dexcom…): así puedo explicarlo en la guía."; como.focus(); return false; }
+    if (ok.value === "1" && !ve.value) { msg.textContent = "Dime qué ves en la pantalla: el número, la flecha, una gráfica o solo avisos."; ve.focus(); return false; }
+    return true;
+  };
+  const enviar = async () => {
+    if (trampa.value) return;
+    if (!revisa()) return;
+    let n = 0; try { n = +(localStorage.getItem("guia-envios") || 0); } catch (_) {}
+    if (n >= 5) { msg.textContent = "Ya me has mandado varios reportes. ¡Gracias! Si quieres contarme más, escríbeme por Instagram."; return; }
+    const d = datos(), cuerpo = new URLSearchParams();
+    for (const k of ["sensor", "modelo", "ok", "app", "ve", "contacto"]) if (FORM.e[k] && d[k]) cuerpo.append(FORM.e[k], d[k]);
+    btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      await fetch(FORM.url, { method: "POST", mode: "no-cors", body: cuerpo });
+      try { localStorage.setItem("guia-envios", String(n + 1)); } catch (_) {}
+      msg.textContent = "¡Gracias! Me llega a mí, lo reviso y, si encaja, sale aquí en unos días.";
+      mod.value = ""; como.value = ""; ve.value = ""; contacto.value = "";
+    } catch (_) {
+      msg.textContent = "No se ha podido enviar. Prueba a copiarlo y mandármelo por Instagram:"; await copiar();
+    } finally { btn.disabled = false; }
+  };
+  const btn = h("button", { type: "button" }, FORM ? "Enviar mi reporte" : "Copiar mi reporte");
+  btn.addEventListener("click", FORM ? enviar : copiar);
+  const etq = (t, el) => h("label", { class: "campo" }, h("span", {}, t), el);
+  return h("div", { class: "mireporte" }, h("h4", {}, "¿La has probado? Cuéntamelo"),
+    h("div", { class: "fila" }, etq("Sensor", sen), etq("GPS o reloj", mod)), senOtro,
+    h("div", { class: "fila" }, etq("¿Te funciona?", ok), etq("Con qué app", como)), h("div", { class: "fila" }, campoVe),
+    conContacto ? etq("Tu contacto (opcional): por si tengo una duda sobre tu reporte", contacto) : null, trampa, btn, msg,
+    FORM ? h("p", { class: "msg" }, conContacto
+      ? "En la guía solo sale el sensor, el modelo, si te funciona y cómo. Tu contacto no se publica: solo lo veo yo. Lo reviso todo antes de publicarlo."
+      : "Solo guardo el sensor, el modelo, si te funciona y la app. Lo reviso yo antes de publicarlo.") : null);
+}
+function seguidores() {
+  const mios = REP.lista.filter(x => x.sensor === sel.s && x.equipo === sel.e);
+  const conf = mios.filter(x => !x.dudoso), dudas = mios.length - conf.length;
+  const si = conf.filter(x => x.ok).length, no = conf.length - si;
+  const caja = h("section", { class: "card seg", "aria-labelledby": "seg-t" },
+    h("h3", { id: "seg-t" }, "Lo que dicen los seguidores"),
+    h("p", { class: "cuenta" }, mios.length ? `✔ ${si} le funciona · ✖ ${no} no le funciona` + (dudas ? ` · ${dudas} sin confirmar` : "") : "Todavía nadie me ha contado esta combinación."),
+    mios.length ? h("ul", {}, mios.slice().reverse().map(x => h("li", {}, (x.dudoso ? "🟡 " : x.ok ? "✔ " : "✖ ") + x.modelo,
+      h("span", {}, (x.dudoso ? " · sin confirmar: " + (x.ok ? "dice que le funciona" : "dice que no le funciona") : "") + (x.nota ? " · " + x.nota : "") + " · " + x.fecha.split("-").reverse().join("/"))))) : null,
+    dudas ? h("p", { class: "fuentes" }, "🟡 Me lo ha contado una persona y aún no lo he podido comprobar. ¿Lo usas así? Cuéntamelo aquí abajo.") : null,
+    reporteForm());
+  if (puedeEscribir) {
+    const f = h("form", { class: "nuevo", "aria-label": "Añadir lo que te ha contado un seguidor" },
+      h("label", { for: "r-ok" }, "Resultado", h("select", { id: "r-ok" }, h("option", { value: "1" }, "Le funciona"), h("option", { value: "0" }, "No le funciona"))),
+      h("label", { for: "r-modelo" }, "Modelo", h("input", { id: "r-modelo", required: "", maxlength: "60", placeholder: "Edge 840, Karoo 3…" })),
+      h("label", { for: "r-nota" }, "Cómo (opcional)", h("input", { id: "r-nota", maxlength: "120", placeholder: "Sugar Sense, sin xDrip…" })),
+      h("button", { type: "submit" }, "Añadir"),
+      h("p", { class: "msg", id: "r-msg" }, "Solo lo ves tú. Mejor mándalo con REPORTE por Instinct o Telegram: así sale también en pablomuelas.cc."));
+    f.addEventListener("submit", guardar);
+    caja.append(f);
+  }
+  return caja;
+}
+async function guardar(ev) {
+  ev.preventDefault();
+  const msg = document.getElementById("r-msg"), modelo = document.getElementById("r-modelo").value.trim();
+  if (!modelo) { msg.textContent = "Escribe el modelo del GPS o reloj."; return; }
+  const nuevo = { sensor: sel.s, equipo: sel.e, ok: document.getElementById("r-ok").value === "1", modelo: modelo.slice(0, 60),
+    nota: document.getElementById("r-nota").value.trim().slice(0, 120), fecha: new Date().toISOString().slice(0, 10), quien: "seguidor" };
+  const estado = { lista: REP.lista.concat([nuevo]) };
+  msg.textContent = "Guardando…";
+  try {
+    await artifactNS.publish(documento(estado));
+  } catch (e) {
+    msg.textContent = e && e.code === "conflict" ? "Alguien guardó a la vez: la página se recarga, vuelve a añadirlo." :
+      "No se ha podido guardar (" + ((e && e.code) || "error") + ").";
+    if (e && (e.code === "not_writer" || e.code === "not_granted")) { puedeEscribir = false; pinta(); }
+  }
+}
+function documento(estado) {
+  const json = JSON.stringify(estado).replace(/</g, "\\u003c");
+  const cierra = "<" + "/script>";
+  return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" +
+    RESET + "</style></head><body>" +
+    "<title>¿Cómo veo mi glucosa en el GPS o en el reloj?</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" +
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap\">\n" +
+    "<style id=\"css\">" + CSS + "</style>\n<div class=\"wrap\" id=\"app\"><p>Cargando la guía…</p></div>\n" +
+    "<script type=\"application/json\" id=\"reportes\">" + json + cierra + "\n<script id=\"main\">" + MAIN + cierra + "</body></html>";
+}
+function buscador() {
+  const inp = h("input", { id: "busca-modelo", "aria-label": "Busca tu GPS, reloj o sensor", type: "search", maxlength: "60", placeholder: "Escribe tu modelo: Edge 540, Fenix 7, Galaxy Watch 6, Libre 3…", autocomplete: "off" });
+  const msg = h("p", { class: "msg", role: "status" });
+  const ir = () => {
+    const t = inp.value.trim(); if (!t) return;
+    const e = equipoDe(t), s = sensorDe(t);
+    if (!e && !s) { msg.textContent = "No lo reconozco: elige abajo el que más se parezca."; return; }
+    if (e) { sel.e = e; modelo = t.replace(/^garmin\s+/i, ""); } if (s) sel.s = s;
+    try { localStorage.setItem("guia2", JSON.stringify(sel)); } catch (_) {}
+    pinta();
+    const n = document.getElementById("busca-modelo"); if (n) n.value = t;
+    const r = document.querySelector("section.card"); if (r) r.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ir(); } });
+  return h("div", { class: "busca" }, inp, h("button", { type: "button", onclick: ir }, "Buscar"), msg);
+}
+function pinta() {
+  const todas = rutas(sel.s, sel.e);
+  let validas = todas.filter(r => !(r.android && sel.m === "iphone") && !(r.iphone && sel.m === "android"));
+  validas.sort((a, b) => (sel.c === "sin" ? (a.internet - b.internet) : 0) || (ORDEN[a.nivel] - ORDEN[b.nivel]) || (a.android - b.android));
+  const quitadas = todas.length - validas.length;
+  let principal = validas[0];
+  if (!principal) principal = sel.m === "android" ?
+    { nivel: "no", android: false, internet: false, t: "El Apple Watch solo funciona con iPhone",
+      pasos: ["El Apple Watch no se puede usar con un móvil Android.", "Con Android, mira un Samsung o Pixel Watch, un Amazfit o un reloj Garmin."], f: [] } :
+    { nivel: "no", android: false, internet: false, t: "Con iPhone, esta combinación no",
+      pasos: ["Todos los caminos para esta combinación necesitan un móvil Android" + (sel.e === "wearos" ? ": los relojes Wear OS ya no funcionan con iPhone." : " (xDrip+ o Juggluco)."),
+              "Con iPhone, lo más fácil es un Apple Watch, un reloj o un Edge de Garmin, o un Amazfit con GlucoseX."], f: [] };
+  // si escribió su modelo: una sola app, o decirle que no vale
+  const clase = claseDe(modelo, sel.e), nomMod = (modelo.match(/(?:edge|forerunner)?\s*(?:explore\s*\d*|mtb|\d{2,4}s?)(?:\s*(?:plus|\+|pro))?/i) || [modelo])[0].trim();
+  if (clase === "no") {
+    validas = [];
+    principal = sel.e === "edge" ?
+      { id: "gd_no", nivel: "unk", no: true, android: false, internet: false, t: `En el ${/^\d/.test(nomMod) ? "Edge " + nomMod : nomMod} no va mi app`,
+        pasos: ["Ese Edge no tiene memoria suficiente o es demasiado antiguo, y no tengo confirmado ningún otro campo de glucosa que le valga.",
+                "Lo más seguro es llevar la glucosa en un reloj o en una pulsera: elígelo arriba y te digo cómo.",
+                "Si a ti te funciona con alguna app, cuéntamelo aquí abajo y lo añado."], f: [F.gd] } :
+      { id: "gd_no", nivel: "unk", no: true, android: false, internet: false, t: `El ${nomMod} solo puede enseñar avisos`,
+        pasos: ["Es un modelo básico que no deja instalar apps de Connect IQ: solo enseña las notificaciones del móvil.",
+                "Si la app de tu sensor, o xDrip+ en Android, muestra la glucosa como notificación, puedes verla como aviso."], f: [] };
+  } else if (clase && principal.id === "gd_edge") {
+    const mini = clase !== "grande", app_ = mini ? "Glucose Dash Mini" : "Glucose Dash";
+    principal = Object.assign({}, principal, { t: `Para tu ${/^\d/.test(nomMod) ? "Edge " + nomMod : nomMod}: ${app_} (mi app, gratis)`,
+      pasos: principal.pasos.map((p, i) => i === 1 ? `Desde la tienda Connect IQ, instala ${app_}.` : p),
+      nota: mini ? "Es mi app, gratis y en beta. Enseña solo la glucosa, con su flecha y su gráfica." + (clase === "mini5" ? " En tu Edge la glucosa llega cada 5 minutos, no cada minuto." : "")
+        : "Es mi app, gratis y en beta. Enseña también potencia, pulso y velocidad, y su compañera Glucose Dash Comida apunta lo que comes con un toque. Si solo quieres la glucosa, también te vale la Mini." });
+  }
+  const avisoCob = sel.c === "sin" && principal.internet;
+  app.replaceChildren(
+    h("header", {}, h("p", { class: "who" }, h("a", { href: "/", style: "color:inherit;text-decoration:none" }, "← @pablomuelascc"), " · diabetes tipo 1 + ciclismo"), h("h1", {}, "¿Cómo veo mi glucosa en el GPS o en el reloj?"),
+      h("p", { class: "lead" }, "Contesta cuatro preguntas y te digo el camino más sencillo para tu equipo, con lo que me han contado los seguidores y lo que dicen las marcas.")),
+    h("div", { class: "screen", "aria-label": "Ejemplo de pantalla de ciclocomputador con la glucosa" },
+      h("div", { class: "cell" }, h("span", {}, "KM"), h("b", {}, "48,2")), h("div", { class: "cell" }, h("span", {}, "VATIOS"), h("b", {}, "197")),
+      h("div", { class: "cell glu" }, h("span", {}, "GLUCOSA"), h("b", {}, "124 ", h("small", {}, "→")))),
+    h("section", { class: "q" }, h("h2", {}, h("em", {}, "1"), "¿Qué sensor llevas?"), chips(SENSORES, "s")),
+    h("section", { class: "q" }, h("h2", {}, h("em", {}, "2"), "¿Dónde la quieres ver?"), buscador(), chips(EQUIPOS, "e")),
+    h("section", { class: "q" }, h("h2", {}, h("em", {}, "3"), "¿Qué móvil tienes?"), chips(MOVILES, "m")),
+    h("section", { class: "q" }, h("h2", {}, h("em", {}, "4"), "¿Necesitas verla sin cobertura?"), chips(COBERTURA, "c")),
+    h("section", { class: "card", "aria-live": "polite" }, tagsDe(principal),
+      (() => { const n = REP.lista.filter(x => x.sensor === sel.s && x.equipo === sel.e && x.ok).length;
+        return n && !principal.no ? h("p", { class: "funcionan" }, `✔ A ${n} seguidor${n > 1 ? "es" : ""} ya le${n > 1 ? "s" : ""} funciona esta combinación${(principal.id || "").startsWith("gd_") && !REP.lista.some(x => x.sensor === sel.s && x.equipo === sel.e && x.ok && /glucose\s*dash/i.test(x.nota || "")) ? " (con otras apps, no con la mía)" : ""}`) : null; })(),
+      h("h2", {}, principal.t), cuerpo(principal),
+      /^libre/.test(sel.s) && /^(edge|karoo)$/.test(sel.e) && !principal.no ? h("p", { class: "fuentes" }, "Con más detalle y qué hacer si no sale nada: ",
+        h("a", { href: `https://pablomuelas.cc/glucosa-gps/libre-${sel.e === "edge" ? "garmin" : "karoo"}/` }, `FreeStyle Libre en el ${sel.e === "edge" ? "Garmin Edge" : "Karoo"}, paso a paso →`)) : null,
+      PREG_DE[sel.e] ? h("p", { class: "fuentes" }, "Más dudas sobre esto: ", h("a", { href: PREG + "#" + PREG_DE[sel.e], target: "_blank", rel: "noopener" }, "lo que más me preguntáis →")) : null,
+      avisoCob ? h("p", { class: "retraso mid" }, "Ojo: este camino necesita cobertura. Para puertos sin señal, mira las otras opciones o usa un móvil Android.") : null,
+      quitadas ? h("p", { class: "fuentes" }, `Hay ${quitadas} camino${quitadas > 1 ? "s" : ""} más que solo funciona${quitadas > 1 ? "n" : ""} con ${sel.m === "iphone" ? "Android" : "iPhone"}.`) : null),
+    validas.length > 1 ? h("section", { class: "alt" }, h("h3", {}, "Otras formas"),
+      validas.slice(1).map(r => h("details", {}, h("summary", {}, r.t, h("span", { class: "estado " + r.nivel }, NIVEL[r.nivel])), tagsDe(r), cuerpo(r)))) : null,
+    seguidores(),
+    h("section", { class: "card", "aria-labelledby": "fallos-t" }, h("h3", { id: "fallos-t" }, "Si no te funciona"),
+      h("ul", {},
+        h("li", {}, "Sale «--» o nada: el móvil necesita Internet y la app (LibreLinkUp, Dexcom o Garmin Connect) abierta en segundo plano. Con Dexcom, activa Share con al menos un seguidor."),
+        h("li", {}, "Va con retraso: lo que pasa por la nube (LibreLinkUp, Dexcom Share, Nightscout) puede ir de 5 a 15 minutos por detrás. xDrip+ o Juggluco en local van casi en directo."),
+        h("li", {}, "Se corta de vez en cuando: quita el ahorro de batería a esas apps en el móvil y deja el móvil cerca del sensor."),
+        h("li", {}, "Garmin: solo valen los modelos que admiten Connect IQ. Los más básicos, como el Forerunner 45, solo enseñan las notificaciones del móvil."),
+        h("li", {}, "Solo una app puede conectarse por Bluetooth al sensor a la vez: si usas xDrip+ o Juggluco, la app oficial deja de recibir del sensor."),
+        h("li", {}, "Lo que ves en el GPS o en el reloj es para mirar, no para decidir dosis: si algo no te cuadra con cómo te encuentras, mídete en el dedo."))),
+    h("footer", {},
+      h("span", {}, h("b", {}, "Así lo tengo yo: "), "FreeStyle Libre 2 → Juggluco en el móvil (Android) → Nightscout → Hammerhead Karoo 2, con mi app ",
+        h("a", { href: "https://pablomuelas.cc/glucose-dash/", target: "_blank", rel: "noopener" }, "Glucose Dash"), " (también para Garmin Edge y relojes Garmin, ya en la ",
+        h("a", { href: "https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada", target: "_blank", rel: "noopener" }, "tienda de Garmin"), ")."),
+      h("span", {}, "Casi todas son apps de terceros, no oficiales (las de Dexcom sí lo son). Esta guía no sustituye a tu equipo médico."),
+      h("span", {}, "¿Más dudas? ", h("a", { href: PREG, target: "_blank", rel: "noopener" }, "Lo que más me preguntáis"), "."),
+      h("span", {}, "Revisado el " + REVISADO + ". ¿Algo ha cambiado o tu combinación no sale? ",
+        h("a", { href: "https://www.instagram.com/pablomuelascc/", target: "_blank", rel: "noopener" }, "Escríbeme en Instagram"), "."),
+      h("span", { class: "derechos" }, "© 2026 Pablo Muelas (@pablomuelascc). Los textos, los datos y las fotos de esta página son míos: no se pueden copiar ni reutilizar sin mi permiso.")));
+}
+pinta();
+(async () => {
+  try {
+    const [user, art] = await Promise.all([window.claude?.use?.("user") ?? null, window.claude?.use?.("artifact") ?? null]);
+    artifactNS = art;
+    puedeEscribir = !!(art && user && (await user.canEdit()));
+    if (puedeEscribir) pinta();
+  } catch (_) {}
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+// Glucosa para el manillar. Sin configurar enseña una curva de EJEMPLO. La dirección y el token se guardan solo en este aparato.
+// Solo enseña lecturas: nada de dosis ni consejos.
+const CLAVE='shibuya-bici-nightscout',lee=()=>{try{return JSON.parse(localStorage.getItem(CLAVE))}catch{return null}};
+export const color=v=>v>180?(v>250?'#7a1fc4':'#9b3fe0'):v<54?'#e0212b':v<63?'#f0761b':v<70?'#e8b400':'#17a34a';
+const FL={DoubleUp:'⇈',SingleUp:'↑',FortyFiveUp:'↗',Flat:'→',FortyFiveDown:'↘',SingleDown:'↓',DoubleDown:'⇊'};
+export function creaGlucosa(alCambiar){let cfg=lee(),pts=[],flecha='→',error='',ultimo=0;
+ const ejemplo=()=>{const t=Date.now();pts=[];for(let i=36;i>=0;i--){const m=t/6e4-i*5;pts.push([t-i*3e5,Math.round(124+34*Math.sin(m/47)+14*Math.sin(m/19))])}const d=pts.at(-1)[1]-pts.at(-2)[1];flecha=d>6?'↗':d<-6?'↘':'→'};
+ const url=c=>{const u=new URL(c.url);if(u.protocol!=='https:')throw Error('La dirección tiene que empezar por https://');u.pathname=u.pathname.replace(/\/+$/,'')+'/api/v1/entries/sgv.json';u.search='';u.searchParams.set('count','60');u.searchParams.set('find[date][$gte]',Date.now()-3*36e5);if(c.token)u.searchParams.set('token',c.token);return u};
+ const pide=async c=>{const r=await fetch(url(c),{signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'});if(r.status===401||r.status===403)throw Error('Nightscout pide un token válido');if(!r.ok)throw Error('Nightscout contesta '+r.status);const j=await r.json();if(!Array.isArray(j))throw Error('Eso no parece Nightscout');const l=j.filter(e=>e.sgv>20&&e.date).sort((a,b)=>a.date-b.date);if(!l.length)throw Error('Conecta, pero no hay lecturas de las últimas 3 horas');return l};
+ const pon=l=>{pts=l.map(e=>[e.date,e.sgv]);flecha=FL[l.at(-1).direction]||''};
+ const paso=async()=>{if(!cfg?.url){ejemplo();alCambiar();return}try{pon(await pide(cfg));error=''}catch(e){error=e.name==='TypeError'||e.name==='TimeoutError'?'No contesta':e.message}ultimo=Date.now();alCambiar()};
+ queueMicrotask(paso);setInterval(()=>!document.hidden&&paso(),60000);document.addEventListener('visibilitychange',()=>!document.hidden&&Date.now()-ultimo>6e4&&paso());
+ return{get real(){return!!cfg?.url},get cfg(){return cfg},get error(){return error},get pts(){return pts},get min(){return pts.length?Math.round((Date.now()-pts.at(-1)[0])/6e4):null},
+ /* pasados 15 min no se enseña como actual */get valor(){return pts.length&&Date.now()-pts.at(-1)[0]<9e5?pts.at(-1)[1]:null},get flecha(){return flecha},
+ async prueba(c){const l=await pide(c);cfg=c;localStorage.setItem(CLAVE,JSON.stringify(c));pon(l);error='';alCambiar();return l.at(-1).sgv},quita(){localStorage.removeItem(CLAVE);cfg=null;error='';ejemplo();alCambiar()},
+ grafica(x,X,Y,W,H){const t1=Date.now(),t0=t1-3*36e5,ym=Math.max(200,...pts.map(p=>p[1]+15)),y=v=>Y+H-(v-40)/(ym-40)*H;x.fillStyle='#17a34a22';x.fillRect(X,y(180),W,y(70)-y(180));x.lineWidth=2;x.setLineDash([5,5]);for(const[v,c]of[[180,'#9b3fe0'],[70,'#e0212b']]){x.strokeStyle=c;x.beginPath();x.moveTo(X,y(v));x.lineTo(X+W,y(v));x.stroke()}x.setLineDash([]);for(const[t,v]of pts){if(t<t0)continue;x.fillStyle=color(v);x.beginPath();x.arc(X+(t-t0)/(t1-t0)*W,y(v),3.6,0,7);x.fill()}}}}
