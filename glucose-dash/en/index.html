@@ -87,7 +87,28 @@ footer{font-size:.85rem;color:#545d68;border-top:1px solid #d3d8de;padding-top:1
 <details><summary>Nothing shows up</summary><p>Check the source in the settings first: it starts on Nightscout. Then check that your glucose shows up in LibreLinkUp, Dexcom or Nightscout on your phone.</p></details>
 <details><summary>I see error -101 or -300</summary><p>-101: Garmin Connect is busy or asleep; open it on your phone and remove its battery restrictions. -300: the phone is taking too long to answer.</p></details>
 <details><summary>How much is it?</summary><p>Nothing. It's in beta: if something fails, write to me on <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">Instagram</a>.</p></details></section>
-<section><h2>Privacy</h2><p>There is no server of mine. Your login stays on your device or in the app's Garmin Connect settings, and only goes to the service you choose. No ads, no tracking. The full policy is <a href="/glucose-dash/privacidad/" hreflang="es">here, in Spanish</a>.</p></section>
+<style>
+.red{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.red img{border-radius:50%;border:0;background:#000}
+figcaption b{display:block;color:#00082e;font-size:.95rem}
+form{display:flex;flex-direction:column;gap:14px;background:#ebeff2;border-top:4px solid #c8e928;border-radius:4px;padding:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700}label small{font-weight:400;color:#545d68}
+.fotos figure{max-width:300px}
+input,textarea{font:inherit;font-weight:400;width:100%;min-height:44px;padding:10px;border:1px solid #545d68;border-radius:4px;background:#fff;color:#00082e}textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #678802;outline-offset:2px}
+form button{align-self:flex-start}form .btn.pri{background:#c8e928}.trampa{position:absolute;left:-9999px}
+</style><section id="propuestas"><h2>What would you improve?</h2><p>I make this app myself, and many things came from what riders told me. Tell me what is missing, what gets in your way or what you would like to see. I read them all.</p>
+<form id="propon"><label>Your idea<textarea name="idea" required minlength="10" maxlength="1000" placeholder="For example: a bigger glucose number"></textarea></label>
+<label>Your watch or bike computer <small>Optional.</small><input name="aparato" maxlength="40" autocomplete="off" placeholder="For example: fēnix 6X Pro"></label>
+<label>Your Instagram or email <small>Optional, in case I need to ask you something. Only I can see it.</small><input name="contacto" maxlength="80" autocomplete="off" placeholder="@"></label>
+<label class="trampa" aria-hidden="true">web <input name="web" tabindex="-1" autocomplete="off"></label>
+<button class="btn pri" type="submit">Send my idea</button><p class="estado" role="status" aria-live="polite" hidden></p><p class="peq">It reaches me through a Google form. Please don't include health data or passwords. <a href="/glucose-dash/privacidad/#propuestas" hreflang="es">What I do with it (in Spanish)</a>.</p></form></section>
+<script>(function(){var C={"url": "https://docs.google.com/forms/d/e/1FAIpQLScFBKkM44WvJ5UhWHWuy4QMLGbwJVffXJYrPt8Nmcumi_RNcA/formResponse", "sensor": "entry.1026453143", "modelo": "entry.1618550381", "ok": "Sent! Thank you for helping me improve it.", "app": "entry.762181683", "donde": "Página en inglés", "corta": "Tell me a bit more, one sentence is enough.", "yendo": "Sending…", "mal": "It could not be sent. Check your connection and try again: your text is still there.", "si": "propuesta", "eok": "entry.363465425"},f=document.getElementById("propon"),e=f.querySelector(".estado"),b=f.querySelector("button");
+function di(t){e.textContent=t;e.hidden=false}
+f.addEventListener("submit",function(ev){ev.preventDefault();var i=f.idea.value.trim(),a=f.aparato.value.trim(),c=f.contacto.value.trim();
+if(i.length<10){di(C.corta);f.idea.focus();return}if(f.web.value){di(C.ok);return}
+var d=new URLSearchParams();d.append(C.sensor,"Glucose Dash");d.append(C.modelo,C.donde+(a?" · "+a:""));d.append(C.eok,C.si);d.append(C.app,i+(c?" · contacto: "+c:""));
+b.disabled=true;di(C.yendo);fetch(C.url,{method:"POST",mode:"no-cors",body:d}).then(function(){f.reset();di(C.ok)}).catch(function(){di(C.mal)}).then(function(){b.disabled=false})})})();</script>
+<section><h2>Privacy</h2><p>There is no server of mine. Your login stays on your device or in the app's Garmin Connect settings, and only goes to the service you choose. The ideas you send me here go through a Google form. No ads, no tracking. The full policy is <a href="/glucose-dash/privacidad/" hreflang="es">here, in Spanish</a>.</p></section>
 <p class="nota"><b>Not a medical device.</b> Glucose Dash shows your sensor's data for information only. Don't make treatment decisions with it: always check your sensor, your meter or the official app.</p>
 <footer><span>Garmin, Hammerhead, FreeStyle Libre and Dexcom belong to their owners. This is an independent app.</span><span>© 2026 Pablo Muelas (@pablomuelascc)</span></footer>
 </div>
