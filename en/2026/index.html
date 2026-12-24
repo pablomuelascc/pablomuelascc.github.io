@@ -599,7 +599,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     const total = del.reduce((t, s) => t + s._p.length, 0) || 1; const dur = mesMapa == null ? 11000 : Math.min(6000, 1800 + total * 2); const t0 = performance.now();   // todo el año, más despacio (Pablo, 25/11/2026)
     fondo();
     let hecho = 0;                                   // se pinta solo lo nuevo de cada fotograma
-    const paso = now => { const k = Math.ceil(Math.min(1, (now - t0) / dur) * total); let base = 0;
+    const paso = now => { const k = Math.ceil(Math.max(0, Math.min(1, (now - t0) / dur)) * total); let base = 0;
       for (const s of del) { const n = s._p.length;
         if (k > base && hecho < base + n) { const desde = Math.max(0, hecho - base), hasta = Math.min(n - 1, k - base);
           cx.lineCap = "round"; cx.lineWidth = 3;
