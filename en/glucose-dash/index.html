@@ -466,6 +466,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .cual a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .alreloj .envol{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center}
 .alreloj .cab{margin:0}.alreloj img{width:100%;height:auto;border-radius:50%}
+.alreloj img.edge{border-radius:10px;max-width:220px;margin:0 auto}
 @media (max-width:760px){.alreloj .envol{grid-template-columns:1fr;gap:24px}.alreloj img{max-width:220px}}
 #mini .paso{margin-top:32px;max-width:760px}
 </style>
@@ -676,51 +677,15 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   </div>
 </section>
 
-<section class="oscuro" id="garmin-vista">
+<section class="oscuro alreloj" id="garmin-vista">
   <div class="envol">
     <div class="cab">
       <p class="ceja">Garmin Edge</p>
       <h2>The same on your Garmin.</h2>
-      <p class="entra">Two data fields (the slots on your Edge screens), now on Connect IQ, Garmin's app store: Glucose Dash and Glucose Dash Food. For the touchscreen Edge 1040, 1050, 1060, 840, 850, Explore 2, Explore 3 and Explore 3 Plus.</p>
-      <p class="entra">Since version 1.1.0 it has 15 panels and you choose up to 10 in the Garmin Connect settings. It's already in the Garmin store. The new ones are below (screenshots from the Garmin simulator, in miles).</p>
-      <p class="entra">The latest, in the store since 24 December: <b>Glucose Dash 1.2.0, Food 1.1.0 and Mini 1.1.0</b>. Update them from Connect IQ.</p>
-      <ul class="lista">
-        <li>Fixed: rides reached the phone app with 0 km and 0 m of climbing.</li>
-        <li>High glucose now shows in purple (it used to be yellow) and the screen says LOW or HIGH in words.</li>
-        <li>If the last reading is old, it tells you when it's from.</li>
-        <li>Full-screen alerts in Glucose Dash and the Mini. You have to turn them on in the Edge: activity profile settings → Alerts → add a Connect IQ one. The 520 Plus, 820 and Explore don't have them.</li>
-        <li>The Mini beeps if you're low or dropping. You can turn it off in the settings.</li>
-        <li>Glucose Dash and Food now also work on the Edge Explore 3 and Explore 3 Plus.</li>
-      </ul>
-      <details><summary>What changed in earlier versions</summary><p>A bit earlier (Glucose Dash 1.1.4, Food 1.0.5 and Mini 1.0.7): if Garmin Connect doesn't answer, rides and food no longer get stuck on their way to the phone. What you log in Food with no signal goes up to Nightscout later, even if you've already saved the ride. And what you eat waits up to 30 days for you to open the phone app. For that last part you need the next version of the phone app, which isn't on Google Play yet: with the current one, open it within 2 days.</p>
-      <p>December updates (Glucose Dash 1.1.3, Food 1.0.4 and Mini 1.0.6): they get into LibreLinkUp even if Abbott asks for a new version of its app. The Edge saves every ride and every intake to send them to the phone app again if they didn't arrive (some of you still aren't getting the ride: I'm looking into it). If LibreLinkUp or Dexcom fail, it tells you what to do. And the Mini also sends the ride to the phone app on the new Edge units (the ones that get glucose every minute).</p></details>
-      <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">The three fields for the Edge</a></div>
+      <p class="entra">Glucose Dash has 15 panels on the Edge, and you pick up to 10: glucose, climb, route, food, workout… They work on the touchscreen Edge 840, 850, 1040, 1050, 1060, Explore 2 and Explore 3 / 3 Plus. Got a different one? Then you want <a href="#mini" style="color:var(--lima)">the Mini</a>.</p>
+      <div class="botones" style="margin-bottom:0"><a class="boton" href="/en/glucose-dash/edge/">See the 15 panels</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">The three fields for the Edge</a></div>
     </div>
-    <div class="carrusel" data-carrusel>
-      <div class="pista" tabindex="0" aria-label="Screens on a Garmin Edge">
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_1.jpg" alt="Garmin: glucose 85 in green with the Analysis panel" loading="lazy" width="284" height="474"><h3>Glucose</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_2.jpg" alt="Garmin: speed in zone 3 with the Ride panel" loading="lazy" width="284" height="474"><h3>Speed</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_3.jpg" alt="Garmin: heart rate in zone 1" loading="lazy" width="284" height="474"><h3>Heart rate</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_4.jpg" alt="Garmin: power in zone 5" loading="lazy" width="284" height="474"><h3>Power</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_5.jpg" alt="Garmin: Glucose panel with the last 3 hours" loading="lazy" width="284" height="474"><h3>Glucose panel</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_6.jpg" alt="Garmin: Effort panel" loading="lazy" width="284" height="474"><h3>Effort panel</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_7.jpg" alt="Garmin: Weather panel" loading="lazy" width="284" height="474"><h3>Weather panel</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g_8.jpg" alt="Garmin: Analysis panel" loading="lazy" width="284" height="474"><h3>Analysis panel</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_subida.jpg" alt="Garmin: Climb panel" loading="lazy" width="284" height="373"><h3>Climb <span class="beta">NEW</span></h3><p>Gradient, VAM and the climb you're on.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_bajada.jpg" alt="Garmin: Descent panel" loading="lazy" width="284" height="373"><h3>Descent <span class="beta">NEW</span></h3><p>Gradient, speed and the descent you're on.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_ruta.jpg" alt="Garmin: Route panel" loading="lazy" width="284" height="373"><h3>Route <span class="beta">NEW</span></h3><p>Distance to go, arrival time, next point and whether you go off route.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_alimentacion.jpg" alt="Garmin: Food panel" loading="lazy" width="284" height="373"><h3>Food <span class="beta">NEW</span></h3><p>Eaten (one tap logs the intake), burned, balance and “eat now” with a beep.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_vuelta.jpg" alt="Garmin: Lap panel" loading="lazy" width="284" height="373"><h3>Lap <span class="beta">NEW</span></h3><p>This lap against the last one.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_entreno.jpg" alt="Garmin: Workout panel" loading="lazy" width="284" height="373"><h3>Workout <span class="beta">NEW</span></h3><p>The current Edge workout step, with its target in colour.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_bici.jpg" alt="Garmin: Bike panel" loading="lazy" width="284" height="373"><h3>Bike <span class="beta">NEW</span></h3><p>Gear and teeth, shifts, Edge battery, cadence and sunset.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_resultados.jpg" alt="Garmin: Results panel" loading="lazy" width="284" height="373"><h3>Results <span class="beta">NEW</span></h3><p>The climbs you finish, with their time, power and VAM.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_pulso_glucosa.jpg" alt="Garmin: Heart rate · Power · Glucose panel" loading="lazy" width="284" height="373"><h3>Heart rate · Power · Glucose <span class="beta">NEW</span></h3><p>The last 3 hours in two lanes, like on the Karoo.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/g2_resumen.jpg" alt="Garmin: Summary panel" loading="lazy" width="284" height="373"><h3>Summary <span class="beta">NEW</span></h3><p>Your ride so far, with NP. It shows up when you pause.</p></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/gc_3.jpg" alt="Garmin: Glucose Dash food, first page of meals" loading="lazy" width="284" height="474"><h3>Food</h3></div>
-        <div class="ficha garmin"><img src="/glucose-dash/img/gc_2.jpg" alt="Garmin: meal history" loading="lazy" width="284" height="474"><h3>History</h3></div>
-      </div>
-      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
-    </div>
+    <a href="/en/glucose-dash/edge/" tabindex="-1" aria-hidden="true"><img class="edge" src="/glucose-dash/img/c_dash.jpg" alt="" loading="lazy" width="282" height="470"></a>
   </div>
 </section>
 
