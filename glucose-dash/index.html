@@ -67,13 +67,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .marca{font:800 1.35rem/1 var(--f-tit);text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .marca b{color:var(--lima)}
 .barra nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
-.barra nav a{color:#dfe6f1;text-decoration:none}
+.barra nav a{white-space:nowrap;color:#dfe6f1;text-decoration:none}
 .barra nav a:hover{color:var(--lima)}
 .boton{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--tinta);font:700 .95rem/1 var(--f-txt);padding:12px 18px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .boton:hover{background:#d8f545}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .barra .boton{padding:9px 14px;font-size:.88rem}
-@media (max-width:860px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+@media (max-width:1180px){.barra nav{display:none}.barra .boton{margin-left:auto}}
 
 /* portada */
 .oscuro{background:var(--tinta);color:#fff}
@@ -471,6 +471,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <a href="#movil">Móvil</a>
       <a href="#instalar">Instalar</a>
       <a href="#primeros">Primeros pasos</a>
+      <a href="#dudas">Preguntas</a>
     </nav>
     <a class="boton" href="#gps" data-probar="k">Pruébala aquí</a>
   </div>
@@ -489,6 +490,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       </div>
       <p class="precio"><b>Gratis.</b> Sin cuentas, sin suscripción y sin servidores míos por medio.</p>
       <p class="precio"><b>Ya en la tienda de Garmin:</b> <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a>, <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a> y <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>. Y <a href="#relojes">tres para relojes</a>.</p>
+      <p class="precio"><b>¿Dudas?</b> Mira <a href="#dudas">las preguntas sobre la app</a>.</p>
       <p class="quien">Soy Pablo, <a href="/">@pablomuelascc</a>. Hago ciclismo con diabetes tipo 1 y quería ver mi glucosa sin sacar el móvil y apuntar cada gel sin parar. Me hice esta app y ahora la puede usar cualquiera.</p>
     </div>
 
@@ -954,6 +956,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <details><summary>Me sale «LibreLinkUp: demasiados datos» o «la entrada no cabe en este Edge»</summary><p>Pasa en los Edge antiguos (520 Plus, 820, Explore, 530, 830 y 1030), que tienen muy poca memoria para esto. Actualiza la Mini y, si tu LibreLinkUp sigue a varias personas, usa una cuenta que siga solo a una. Si aun así te sale, es cosa de la app, no de tu cuenta: mándame una foto del aviso, que estoy con ello.</p></details>
       <details><summary>¿Cómo sé si tengo la última versión en el Garmin?</summary><p>El Garmin no enseña el número. Abre la app Connect IQ en el móvil y busca Glucose Dash: si sale «Actualizar», hay una más nueva. Después sincroniza el Edge.</p></details>
     </div>
+    <p class="nota">¿Tu duda va del sensor, de comer en bici o de las bajadas? Está en <a href="/preguntas/">todo lo que me preguntáis sobre la diabetes y la bici</a>.</p>
   </div>
 </section>
 
