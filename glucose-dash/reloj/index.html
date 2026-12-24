@@ -72,7 +72,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .barra .boton{padding:9px 14px;font-size:.88rem}
 @media (max-width:1180px){.barra .envol{flex-wrap:wrap;row-gap:0}.barra .volver,.barra .boton{margin-block:9px}.barra .boton{margin-left:auto}
 .barra nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #1c2b57}
-.barra nav::-webkit-scrollbar{display:none}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+.barra nav::-webkit-scrollbar{display:none}.barra nav{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
 section[id],[id].paso{scroll-margin-top:118px}}
 @media (min-width:1181px){section[id],[id].paso{scroll-margin-top:64px}}
 
@@ -466,7 +466,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .tres{margin-top:0}#libre{scroll-margin-top:130px}.relojes-l{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:80ch}.relojes-l li{border-left:4px solid var(--lima);padding-left:14px}
 </style>
 
-<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:5px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
 <body>
 <!--idioma--><nav class="idioma" aria-label="Idioma"><b aria-current="true">Español</b><a href="/en/glucose-dash/reloj/" lang="en" hreflang="en">English</a></nav><!--/idioma-->
 <header class="barra">
@@ -474,7 +474,6 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <a class="volver" href="/" title="Ir a la portada de pablomuelas.cc">← @pablomuelascc</a>
     <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
     <nav aria-label="Secciones">
-      <a href="/glucose-dash/">En el GPS</a>
       <a href="#pantallas">Pantallas</a>
       <a href="#cuales">Qué relojes</a>
       <a href="#instalar">Instalar</a>
@@ -503,7 +502,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 </section>
 <section id="apps">
   <div class="envol">
-    <div class="cab"><p class="ceja">Las tres apps</p><h2>¿Cuándo la quieres ver?</h2></div>
+    <div class="cab"><p class="ceja">Las tres apps</p><h2>¿Cuándo la quieres ver?</h2><p class="entra">Son nuevas y solo las he probado en el simulador de Garmin, no en un reloj de verdad: no te fíes solo de sus avisos. Si pruebas alguna, cuéntame qué tal en <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p></div>
     <div class="tres">
       <div class="paso">
         <p class="ceja">Campo de datos · para entrenar</p>
@@ -579,7 +578,6 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       </ol>
       <p class="compat">En la esfera y el vistazo la glucosa llega cada 5 minutos, que es lo mínimo que deja Garmin.</p>
     </div>
-    <p class="nota">Son nuevas y solo las he probado en el simulador de Garmin, no en un reloj de verdad: no te fíes solo de sus avisos. Si pruebas alguna en tu reloj, cuéntame qué tal en <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
     <div class="sanitario"><b>No es un producto sanitario.</b> Enseña los datos de tu sensor solo como información. No tomes decisiones de tratamiento con ella: mira siempre tu sensor, tu glucómetro o la app oficial.</div>
   </div>
 </section>

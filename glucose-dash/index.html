@@ -72,8 +72,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .barra .boton{padding:9px 14px;font-size:.88rem}
 @media (max-width:1180px){.barra .envol{flex-wrap:wrap;row-gap:0}.barra .volver,.barra .boton{margin-block:9px}.barra .boton{margin-left:auto}
 .barra nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #1c2b57}
-.barra nav::-webkit-scrollbar{display:none}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
-section[id],[id].paso{scroll-margin-top:118px}}
+.barra nav::-webkit-scrollbar{display:none}.barra nav{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+section[id],[id].paso,h3[id]{scroll-margin-top:118px}}
 @media (min-width:1181px){section[id],[id].paso{scroll-margin-top:64px}}
 
 /* portada */
@@ -101,7 +101,7 @@ section[id],[id].paso{scroll-margin-top:118px}}
 .top{cursor:pointer;position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
 .st{position:absolute;right:3cqw;top:1.8cqw;font:600 3.6cqw/1 var(--f-tit);color:#e6e9ee;display:flex;gap:3cqw}
 .chips{position:absolute;left:2.4cqw;top:7.5cqw;display:flex;gap:1.3cqw}
-.chip{font:700 3.7cqw/1 var(--f-tit)!important;padding:1.7cqw 2.4cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
+.chip{font:700 3.3cqw/1 var(--f-tit)!important;padding:1.7cqw 1.9cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
 .chip.on{background:var(--zc)!important;color:#000!important}
 .cap{position:absolute;right:3cqw;top:7cqw;text-align:right;line-height:1}
 .cap small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
@@ -457,7 +457,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .cualgps label{font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
 .cualgps select{font:600 1rem/1.2 var(--f-txt);min-height:48px;padding:8px 12px;border-radius:8px;border:2px solid var(--lima);background:#fff;color:var(--tinta);width:100%}
 .cualgps select:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cualgps p{color:#dfe6f1;font-size:.98rem}.cualgps p a{color:var(--lima);font-weight:700}
+.cualgps p{color:#dfe6f1;font-size:.98rem}.cualgps p a{color:var(--lima);font-weight:700}.cualgps p a.boton{display:flex;justify-content:center;color:var(--tinta);margin:10px 0 8px;min-height:44px;align-items:center}
 .oscuro details{color:var(--tinta);max-width:75ch;margin-top:14px}
 .cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;padding:5px;border:1px solid #2a3a68;border-radius:12px;margin-bottom:26px}
 .cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
@@ -470,7 +470,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 #mini .paso{margin-top:32px;max-width:760px}
 </style>
 
-<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:5px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
 <body>
 <!--idioma--><nav class="idioma" aria-label="Idioma"><b aria-current="true">Español</b><a href="/en/glucose-dash/" lang="en" hreflang="en">English</a></nav><!--/idioma-->
 <header class="barra">
@@ -478,15 +478,14 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <a class="volver" href="/" title="Ir a la portada de pablomuelas.cc">← @pablomuelascc</a>
     <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
     <nav aria-label="Secciones">
-      <a href="#como">Uso</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#dudas">Preguntas</a>
       <a href="#paneles">Paneles</a>
       <a href="#comidas">Comidas</a>
       <a href="#mini">Mini</a>
-      <a href="/glucose-dash/reloj/">En el reloj</a>
       <a href="#movil">Móvil</a>
-      <a href="#instalar">Instalar</a>
+      <a href="#como">Uso</a>
       <a href="#primeros">Primeros pasos</a>
-      <a href="#dudas">Preguntas</a>
     </nav>
     <a class="boton" href="#gps" data-probar="k">Pruébala aquí</a>
   </div>
@@ -516,8 +515,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
           <option value="no">Edge 130, 1000 u otra marca</option>
         </select>
         <div role="status" aria-live="polite">
-          <p data-gps="dash" hidden>Te toca <b>Glucose Dash</b>, la completa: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">está en la tienda de Garmin ↗</a>. Luego mira <a href="#garmin">cómo se pone</a>.</p>
-          <p data-gps="mini" hidden>Te toca <b>Glucose Dash Mini</b>, solo con la glucosa: <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">está en la tienda de Garmin ↗</a>. Luego mira <a href="#mini">cómo se pone</a>.</p>
+          <p data-gps="dash" hidden>Te toca <b>Glucose Dash</b>, la completa. <a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Instalar desde Connect IQ ↗</a> Luego mira <a href="#ponergarmin">cómo se pone en el Edge</a>.</p>
+          <p data-gps="mini" hidden>Te toca <b>Glucose Dash Mini</b>, solo con la glucosa. <a class="boton" href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Instalar desde Connect IQ ↗</a> Luego mira <a href="#ponermini">cómo se pone en el Edge</a>.</p>
           <p data-gps="karoo" hidden>Van las dos, la completa y la Mini. Se instalan <a href="#karoo">con un archivo, así</a>.</p>
           <p data-gps="no" hidden>En ese no va mi app. En <a href="/glucosa-gps/">mi guía</a> te digo qué puedes hacer.</p>
         </div>
@@ -752,10 +751,11 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para ver más</span></div>
       </div>
       <div class="paso">
-        <h3>Cómo ponerla</h3>
+        <h3 id="ponermini">Cómo ponerla</h3>
         <ol>
           <li>En el móvil, abre <b>Connect IQ</b>, busca «Glucose Dash Mini» e instálala.</li>
-          <li>En <b>Ajustes</b> elige tu fuente de glucosa: Nightscout, LibreLinkUp, Dexcom Share o xDrip+ / Juggluco. Luego espera: la primera lectura puede tardar hasta 5 minutos.</li>
+          <li>En <b>Ajustes</b>, elige de dónde saca la glucosa. Luego espera: la primera lectura puede tardar hasta 5 minutos.
+            <ul><li>Si llevas <b>FreeStyle Libre</b>, elige LibreLinkUp. <a href="/glucosa-gps/libre-garmin/">Así se prepara</a>.</li><li>Si llevas <b>Dexcom</b>, elige Dexcom Share.</li><li>Si ya usas Nightscout, xDrip+ o Juggluco, elige el tuyo.</li></ul></li>
           <li>En el Edge, ponla en un hueco de una de tus pantallas de datos. Si la quieres entera, en una página de un solo campo.</li>
           <li>Lleva el móvil con Garmin Connect: es por donde el Edge lee la glucosa.</li>
         </ol>
@@ -767,6 +767,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         </ul>
         <p class="compat">Edge 520 Plus, 530, 540, 550, 820, 830, 840, 850, 1030 / 1030 Plus / Bontrager, 1040, 1050, 1060, Explore, Explore 820, Explore 2, Explore 3 / 3 Plus y MTB. En los Edge antiguos (520 Plus, 820, Explore 820, Explore, 530, 830, 1030) la glucosa llega cada 5 minutos, no cada minuto. El 130 y el 130 Plus no tienen memoria para el campo.</p>
         <div class="botones" style="margin-bottom:0"><a class="boton" href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini ↗</a></div>
+        <p class="compat">¿Quieres verla sin empezar una actividad? <a href="/glucose-dash/widget/">Glucose Dash Vistazo</a> va también en muchos Edge.</p>
         <p class="compat">¿Tienes un Hammerhead Karoo? También hay Glucose Dash Mini para Karoo, solo con la glucosa y su gráfica: <a href="https://github.com/pablomuelascc/glucose-dash-mini/releases/latest" target="_blank" rel="noopener">descárgala en GitHub</a> e instálala como Glucose Dash (más abajo, en Instalar). Se instala junto a la completa.</p>
       </div>
     </div>
@@ -918,10 +919,10 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <p>En el Karoo, <b>Ajustes → Móvil</b> te da un código de 6 cifras. En el móvil, elige «Tu GPS: Karoo» y escríbelo. Tus salidas pasan al móvil por la WiFi de casa, y el móvil le devuelve al Karoo lo que ha aprendido de tus alimentos para el panel Comer.</p>
       </div>
       <div class="paso">
-        <h3>En el Garmin Edge</h3>
+        <h3 id="ponergarmin">En el Garmin Edge</h3>
         <ol>
           <li>En el móvil, abre <b>Garmin Connect</b> → tu Edge → Actividades y aplicaciones → Campos de datos → <b>Glucose Dash</b> → Ajustes.</li>
-          <li>Elige tu fuente de glucosa (las mismas cuatro que en el Karoo) y los paneles que quieres ver.</li>
+          <li>Elige de dónde saca la glucosa y los paneles que quieres ver. Con <b>FreeStyle Libre</b> es LibreLinkUp (<a href="/glucosa-gps/libre-garmin/">así se prepara</a>) y con <b>Dexcom</b>, Dexcom Share. Si ya usas Nightscout, xDrip+ o Juggluco, elige el tuyo.</li>
           <li>En el Edge: perfil de actividad → Pantallas de datos → añade una pantalla de <b>1 campo</b> → Connect IQ → <b>Glucose Dash</b>.</li>
           <li>Haz lo mismo con <b>Glucose Dash Comida</b> en otra pantalla de 1 campo, con tus alimentos y tu fuente en sus ajustes. La Mini también tiene los suyos.</li>
           <li>Lleva el móvil cerca con Garmin Connect: la glucosa le llega al Edge a través del móvil.</li>
@@ -1481,7 +1482,7 @@ document.getElementById("qgps").addEventListener("change",function(){var v=this.
 (function(){
   function centra(obj){
     var r=obj.getBoundingClientRect(),alto=window.innerHeight||document.documentElement.clientHeight,
-        y=(window.pageYOffset||document.documentElement.scrollTop)+r.top-Math.max(70,(alto-r.height)/2);
+        y=(window.pageYOffset||document.documentElement.scrollTop)+r.top-Math.max(window.innerWidth<1181?200:130,(alto-r.height)/2);
     try{window.scrollTo({top:y,behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
     setTimeout(function(){var r2=obj.getBoundingClientRect();if(r2.bottom<0||r2.top>alto)window.scrollTo(0,(window.pageYOffset||0)+r2.top-80)},900);
   }

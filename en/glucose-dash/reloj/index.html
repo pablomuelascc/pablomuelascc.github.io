@@ -72,7 +72,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .barra .boton{padding:9px 14px;font-size:.88rem}
 @media (max-width:1180px){.barra .envol{flex-wrap:wrap;row-gap:0}.barra .volver,.barra .boton{margin-block:9px}.barra .boton{margin-left:auto}
 .barra nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #1c2b57}
-.barra nav::-webkit-scrollbar{display:none}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+.barra nav::-webkit-scrollbar{display:none}.barra nav{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
 section[id],[id].paso{scroll-margin-top:118px}}
 @media (min-width:1181px){section[id],[id].paso{scroll-margin-top:64px}}
 
@@ -466,14 +466,14 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .tres{margin-top:0}#libre{scroll-margin-top:130px}.relojes-l{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:80ch}.relojes-l li{border-left:4px solid var(--lima);padding-left:14px}
 </style>
 
-<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:5px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
 <body>
 <!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucose-dash/reloj/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
 <header class="barra">
   <div class="envol">
     <a class="volver" href="/en/" title="Go to the pablomuelas.cc home page">← @pablomuelascc</a> <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
     <nav aria-label="Sections">
-      <a href="/en/glucose-dash/">On the GPS</a> <a href="#pantallas">Screens</a> <a href="#cuales">Which watches</a> <a href="#instalar">Install</a> <a href="#dudas">Questions</a>
+      <a href="#pantallas">Screens</a> <a href="#cuales">Which watches</a> <a href="#instalar">Install</a> <a href="#dudas">Questions</a>
     </nav>
     <a class="boton" href="#apps">The three apps</a>
   </div>
@@ -497,14 +497,14 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 </section>
 <section id="apps">
   <div class="envol">
-    <div class="cab"><p class="ceja">The three apps</p><h2>When do you want to see it?</h2></div>
+    <div class="cab"><p class="ceja">The three apps</p><h2>When do you want to see it?</h2><p class="entra">They're new and I've only tried them in the Garmin simulator, not on a real watch, so don't rely only on their alerts. If you try any, tell me how it goes at <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p></div>
     <div class="tres">
       <div class="paso">
         <p class="ceja">Data field · for training</p>
         <h3>Glucose Dash Watch</h3>
         <p>You see it while you record an activity, next to your heart rate or your pace: cycling, running, hiking. It warns you with a vibration if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
         <p class="compat">On the watch: activity settings → Data Screens → choose a field → Connect IQ.</p>
-        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Watch app in the store ↗</a></div>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Glucose Dash Watch in the store ↗</a></div>
       </div>
       <div class="paso">
         <p class="ceja">Watch face · for all day</p>
@@ -516,7 +516,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <div class="paso">
         <p class="ceja">Glance · for when you look for it</p>
         <h3>Glucose Dash Glance</h3>
-        <p>A glance (before, a widget) is each card that appears when you swipe the screen from your watch face. Here you have your glucose without changing watch face, and you log what you eat. It also passes it on to the watch faces you make with Face It.</p>
+        <p>A glance (formerly called a widget) is one of the cards that appear when you swipe the screen from your watch face. Here you have your glucose without changing watch face, and you log what you eat. It also passes it on to the watch faces you make with Face It.</p>
         <p class="compat">On the watch: go to your glances and add it to the list.</p>
         <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See the Glance</a></div>
       </div>
@@ -525,13 +525,13 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 </section>
 <section class="oscuro" id="pantallas">
   <div class="envol">
-    <div class="cab"><p class="ceja">Screens</p><h2>This is how it looks.</h2><p class="entra">Screenshots from the Garmin simulator, with sample data.</p></div>
+    <div class="cab"><p class="ceja">Screens</p><h2>This is how it looks.</h2><p class="entra">Screenshots from the Garmin simulator, with sample data. They're in Spanish, but the apps are in English too.</p></div>
     <div class="carrusel" data-carrusel>
       <div class="pista" tabindex="0" aria-label="Glucose Dash on Garmin watches">
         <div class="ficha reloj"><img src="/glucose-dash/img/w_campo.jpg" alt="Garmin watch with glucose 142 dropping, change over 5 and 15 minutes and a 3-hour graph" loading="lazy" width="500" height="488"><h3>Watch · full screen</h3><p>In your activity: your glucose, how much it's changed over 5 and 15 minutes, 3 hours of graph, plus low, high and % in range.</p></div>
         <div class="ficha reloj"><img src="/glucose-dash/img/r_hueco.jpg" alt="Watch with glucose 63 in several slots" loading="lazy" width="400" height="400" style="border-radius:50%"><h3>Watch · in a slot</h3><p>Next to your other activity data.</p></div>
         <div class="ficha reloj"><img src="/glucose-dash/img/r_aviso.jpg" alt="Full-screen purple alert: very high, 262" loading="lazy" width="400" height="400" style="border-radius:50%"><h3>Watch · the alert</h3><p>Full screen. You turn it on in the activity alerts.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_manda.jpg" alt="Watch face with the time 10:42 and glucose 142 in large, dropping" loading="lazy" width="500" height="488"><h3>Watch face · Glucose first</h3><p>Glucose is the biggest thing. The time sits on top.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_manda.jpg" alt="Watch face with the time 10:42 and glucose 142 in large, dropping" loading="lazy" width="500" height="488"><h3>Watch face · Glucose First</h3><p>Glucose is the biggest thing. The time sits on top.</p></div>
         <div class="ficha reloj"><img src="/glucose-dash/img/w_anillo.jpg" alt="Watch face with a coloured ring showing the last 3 hours of glucose" loading="lazy" width="500" height="488"><h3>Watch face · 3-hour ring</h3><p>The edge of the watch is your last 3 hours, with the colour of each reading.</p></div>
         <div class="ficha reloj"><img src="/glucose-dash/img/w_clasica.jpg" alt="Watch face with the time in large, glucose 142, graph and steps" loading="lazy" width="500" height="488"><h3>Watch face · Classic</h3><p>The time in large, the glucose below, the graph and your steps.</p></div>
         <div class="ficha reloj"><img src="/glucose-dash/img/w_deportiva.jpg" alt="Sport watch face with the time, glucose 142, 72% in range and low 62" loading="lazy" width="500" height="488"><h3>Watch face · Sport</h3><p>Time and glucose on one line, a big graph, % in range and low.</p></div>
@@ -573,7 +573,6 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       </ol>
       <p class="compat">On the watch face and the glance, glucose arrives every 5 minutes, which is the minimum Garmin allows.</p>
     </div>
-    <p class="nota">They're new and I've only tried them on the Garmin simulator, not on a real watch: don't rely only on their alerts. If you try one on your watch, tell me how it goes on <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
     <div class="sanitario"><b>It's not a medical device.</b> It shows your sensor data for information only. Don't make treatment decisions with it: always check your sensor, your meter or the official app.</div>
   </div>
 </section>

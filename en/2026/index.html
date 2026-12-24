@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 
-<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/2026/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/2026/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/2026/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/2026/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/2026/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/2026/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:5px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
 <body>
 <!--idioma--><nav class="idioma" aria-label="Language"><a href="/2026/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
@@ -164,7 +164,7 @@ a.st,footer a{color:#00082e;text-decoration:underline;text-decoration-color:#678
 
   <section aria-labelledby="t-cal">
     <h2 id="t-cal">One little square per ride</h2>
-    <p class="muted">The colour is the time with glucose in range (70–180 mg/dL (10.0 mmol/L)) during the ride. Tap a square to see that ride.</p>
+    <p class="muted">The colour is the time with glucose in range (70–180 mg/dL, 3.9–10.0 mmol/L) during the ride. Tap a square to see that ride.</p>
     <div class="cal-box"><div class="cal" id="cal" role="grid" aria-label="Year calendar"></div></div>
     <div class="ley" id="ley"></div>
     <div class="det" id="det" role="status" aria-live="polite">Tap a coloured square.</div>
@@ -208,7 +208,7 @@ a.st,footer a{color:#00082e;text-decoration:underline;text-decoration-color:#678
     <h2 id="t-lista">All rides</h2>
     <div class="fil" id="fil" role="group" aria-label="Filter by month"></div>
     <label class="barra muted" for="orden">Sort:
-      <select id="orden"><option value="fecha">most recent</option><option value="peor">worst in range first</option>
+      <select id="orden"><option value="fecha">most recent</option><option value="peor">least time in range first</option>
       <option value="mejor">best in range first</option><option value="km">most km</option></select></label>
     <div class="tbl"><table>
       <thead><tr><th>Day</th><th>Km</th><th>Climbing</th><th>Time</th><th>In range</th><th>Average (mg/dL)</th><th>At the start</th><th>At the finish</th></tr></thead>
@@ -218,7 +218,7 @@ a.st,footer a{color:#00082e;text-decoration:underline;text-decoration-color:#678
   </section>
 
   <footer>
-    <span>I only count outdoor rides (no indoor trainer). The glucose is from my sensor during each ride. The estimated HbA1c (GMI) comes from my glucose over the whole day, each month.</span> <span>Time in range comes from the sensor readings during each ride (one every 5 minutes or so), so very short rides have only a few. Tap the date of a ride to see its ride page (with the link to Strava).</span> <span>This is my data, not medical advice.</span> <span id="otros"></span> <span><a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.strava.com/athletes/92446924" target="_blank" rel="noopener">Strava</a> · <a href="/en/glucosa-gps/">How do I see my glucose on my GPS or watch?</a> · <a href="/en/glucose-dash/">Glucose Dash</a></span> <span class="derechos">© 2026 Pablo Muelas (@pablomuelascc). The texts, data and photos on this page are mine. They can't be copied or reused without my permission.</span>
+    <span>I only count outdoor rides (no indoor trainer). The glucose is from my sensor during each ride. The estimated HbA1c (GMI) comes from my glucose over the whole day, each month.</span> <span>Time in range comes from the sensor readings during each ride (one every 5 minutes or so), so very short rides have only a few. Tap the date of a ride to see its ride page (with the link to Strava).</span> <span>This is my data, not medical advice.</span> <span id="otros"></span> <span><a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.strava.com/athletes/92446924" target="_blank" rel="noopener">Strava</a> · <a href="/en/glucosa-gps/">How do I see my glucose on my GPS or watch?</a> · <a href="/en/glucose-dash/">Glucose Dash</a></span> <span class="derechos">© 2026 Pablo Muelas (@pablomuelascc). The text, data and photos on this page are mine. They can't be copied or reused without my permission.</span>
   </footer>
 </div>
 
@@ -303,7 +303,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   function linea(s) {
     let t = `${n1(s.km)} km · ${n0(s.desn)} m · ${hm(s.horas)}`;
     if (s.rango != null) t += ` · ${n0(s.rango)}% in range (average glucose ${s.media} mg/dL)`;
-    else if (s.sin_g) t += ` · no time in range: ${s.sin_g}`;
+    else if (s.sin_g) t += ` · glucose not shown: ${s.sin_g}`;
     if (s.g0 != null && s.g1 != null) t += ` · I set off at ${s.g0} and finished at ${s.g1}`;
     if (s.tomas && s.tomas.length) t += ` · I ate: ${s.tomas.map(txtToma).join(", ")}`;
     return t;
@@ -469,7 +469,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   const subida = top("desn"); if (subida) R.push(["The one with the most climbing", n0(subida.desn) + " m", fecha(subida.f) + ` · ${n1(subida.km)} km`, subida]);
   const conG30 = conG.filter(s => s.horas >= 0.75);
   if (conG30.length) { const w = conG30.reduce((a, s) => s.rango < a.rango ? s : a);
-    R.push(["The ride with the worst range", n0(w.rango) + "%", `${fecha(w.f)} · ${n1(w.km)} km · average glucose ${w.media} mg/dL`, w]); }
+    R.push(["The ride with the least time in range", n0(w.rango) + "%", `${fecha(w.f)} · ${n1(w.km)} km · average glucose ${w.media} mg/dL`, w]); }
   const buenas = conG.filter(s => s.km >= 60 && s.rango >= 99.5);
   if (buenas.length) { const b = top("km", buenas); R.push(["Long rides (60 km or more) with 100% in range", String(buenas.length), `The longest: ${n1(b.km)} km, ${fecha(b.f)}`, b]); }
   const kmMes = MES.map((_, i) => sum(S.filter(s => +s.f.slice(5, 7) === i + 1), "km")); const mm = kmMes.indexOf(Math.max(...kmMes));
