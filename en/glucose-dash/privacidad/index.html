@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glucose Dash privacy | @pablomuelascc</title>
+<meta name="description" content="What data Glucose Dash uses (Karoo, Garmin and Android) and where it goes.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:#111}
+main{max-width:680px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.fecha{color:#666;font-size:.9rem;margin:0 0 24px}
+h2{font-size:1.1rem;margin:28px 0 6px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+a{color:#0a58ca}
+footer{margin-top:36px;font-size:.9rem;color:#666}
+</style>
+<!-- auto:tema -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style id="tema-sport">/* Hallmark · theme: sport · privacidad */
+html,body{overflow-x:clip}
+.who{position:relative;z-index:2}   /* el «← @pablomuelascc» por encima del título grande, que lo tapaba */
+::selection{background:#c8e928;color:#00082e}
+html{scrollbar-color:#273e5c #ebeff2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:#f6f9fc;color:#00082e;font-family:"Albert Sans", system-ui, -apple-system, sans-serif}
+h1,h2,h3{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #678802;outline-offset:2px}
+</style>
+<!-- /auto:tema -->
+
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/privacidad/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/privacidad/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/privacidad/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<body>
+<!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucose-dash/privacidad/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
+<main>
+<h1>Glucose Dash privacy</h1>
+<p class="fecha">Last updated: 24 December 2026</p>
+
+<p>Glucose Dash is a free app I make myself, Pablo Muelas (<a href="https://www.instagram.com/pablomuelascc/">@pablomuelascc</a>), for Hammerhead Karoo, Garmin Edge, Garmin watches and Android phones. <b>It has no server of its own:</b> I don't receive or store any of your data.</p>
+
+<h2>Your data, where it is</h2>
+<p>Glucose Dash has no server of its own that stores your data, and the person who makes it doesn't receive it. Your rides, your glucose and your food are stored on your phone. They only leave it in the cases explained here: if you connect a service, if you share something, and to request the maps.</p>
+
+<h2>What data it uses</h2>
+<ul>
+  <li><b>Your sensor account</b> that you enter in the settings: the Nightscout address and secret, or the username and password for LibreLinkUp, Dexcom Share, Medtronic CareLink or Medtrum EasyFollow.</li>
+  <li><b>Your glucose readings</b>, which it reads from that account or from xDrip+/Juggluco on your phone.</li>
+  <li><b>What you log that you eat</b> (food, grams, time and km).</li>
+  <li><b>The ride data</b> your device already has: time, distance, power, heart rate, position and altitude.</li>
+  <li><b>Health Connect</b> (only in the phone app and only if you give it permission): your workouts from the last 30 days, with their distance, climbing and route.</li>
+  <li><b>Strava</b> (only if you connect your account): your new activities, to add your glucose to them.</li>
+  <li><b>intervals.icu</b> (only if you connect your account): your planned workouts, your FTP, your weight and your zones.</li>
+  <li><b>Your location</b> (only while you record a ride with your phone).</li>
+  <li><b>Turbo trainer and sensors</b> (only if you use them): power, cadence, heart rate and speed from the turbo trainer, power meter, heart rate strap or cadence sensor, over Bluetooth.</li>
+</ul>
+
+<h2>Where it goes</h2>
+<ul>
+  <li>Your account and your passwords are stored on your device (on the Karoo, in the app settings in Garmin Connect or on your phone) and <b>are only sent to the service you chose</b>: your Nightscout, Abbott's LibreView, Dexcom, Medtronic CareLink or Medtrum EasyFollow.</li>
+  <li>With CareLink, you log in on Medtronic's page inside the app. The app only stores the permission Medtronic gives you, not your password.</li>
+  <li>On Garmin, requests go through the Garmin Connect app on your phone, like any app from the Connect IQ store.</li>
+  <li>Your food is stored in your ride file and, if you use Nightscout, in your Nightscout.</li>
+  <li>The rides the phone app collects are stored on your phone. They come from the Karoo over your home WiFi, from the Garmin through Garmin Connect, or over Bluetooth between your phone and your Karoo.</li>
+  <li>The phone app stores your glucose readings from the last 40 days <b>on your phone</b>, so it can draw the glucose for past rides.</li>
+  <li>If you turn on “Live glucose”, your glucose shows as a notification on your phone. If your watch or your GPS mirrors your phone's notifications, it will see it too.</li>
+  <li>What you share (images, the text for Strava, the turbo trainer FIT file) only leaves when you send it, to the app you choose.</li>
+</ul>
+
+<h2>Recording with your phone</h2>
+<p>If you record a ride with your phone, the app uses its exact location (GPS) while the recording lasts, also with the screen off and with a permanent notice on show. Outside a recording it doesn't use your location. On the turbo trainer it connects to your sensors over Bluetooth and stores watts, heart rate, cadence and speed. Everything is stored on your phone.</p>
+
+<h2>Maps</h2>
+<p>To draw maps, the app asks public third-party servers. It doesn't send them your name or your glucose, but, like any website, they see your internet address and what is requested from them:</p>
+<ul>
+  <li><b>Esri</b>: the map images of your ride's area, and of the map for drawing routes.</li>
+  <li><b>OpenStreetMap (Overpass servers)</b>: when a route is prepared for the 3D world, the points it goes through, to bring houses, fields and streets. If the route is one of your rides, what's near its start and end isn't sent, up to the distance you choose in Settings (700 m unless you change it). A GPX of yours or a route you draw is sent whole.</li>
+  <li><b>AWS (Amazon)</b>: the relief of that route's area.</li>
+  <li><b>BRouter</b>: when you draw a route, the points you tap on the map.</li>
+  <li><b>Nominatim (OpenStreetMap)</b>: what you type to search for a place.</li>
+</ul>
+
+<h2>intervals.icu</h2>
+<p>Optional. If you connect it, the app keeps your intervals.icu ID and key on your phone and uses them only with that service: it brings your planned workouts, FTP, weight and zones, and uploads each session you record, with the route, power, heart rate, your glucose, what you ate, and how you felt and your note if you add them. Uploading is on by default and you can turn it off in Settings › intervals.icu, or disconnect the account. What was already uploaded is deleted in intervals.icu.</p>
+
+<h2>Health Connect</h2>
+<p>Optional and read-only: workouts, distance, climbing and route of the last 30 days, to show them with your glucose. They're saved on your phone. They aren't uploaded to Strava or intervals.icu, used for ads or sold. To draw the map of that ride, the pictures of the area are asked from Esri. You can remove the permission in Health Connect at any time.</p>
+<p>The use of information received from Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect Permissions policy</a>, including the Limited Use requirements.</p>
+
+<h2>Strava</h2>
+<p>Optional. If you connect it, the app keeps a Strava permission on your phone (not your password), uploads the sessions you record and adds a summary of your glucose at the end of the description of your new activities. If your bike computer's ride arrives later, or your food changes, it corrects that summary for a week, without touching what you wrote. Whoever can see that activity will see it. Disconnecting withdraws the permission; what was already written is deleted in Strava.</p>
+
+<h2>Passwords</h2>
+<p>Passwords, keys and permissions are kept in the app's private area on your phone, are used only with their own service, and don't move to another phone in Android's backup: you'll have to type them again.</p>
+
+<h2>Backups and logs</h2>
+<p>If you export your rides, the file carries them whole: also where they start and end, your glucose and your food. The trainer log carries the names of your sensors, your phone model, and the power, heart rate and times of your sessions. The app warns you first, and they only leave if you send them yourself.</p>
+
+<h2 id="propuestas">Suggestions from the website</h2>
+<p>This isn't from the app, but from the “What would you improve?” form on the Glucose Dash page. If you fill it in, I get what you write: where you use the app, your suggestion and, if you want to leave it, your contact. It goes through a Google form and I keep it to improve the app.</p>
+<p>Your contact is optional, only I see it and I use it only to ask you about your suggestion. If you want me to delete it, tell me through the channels below.</p>
+<h2>What it doesn't do</h2>
+<ul>
+  <li>It has no accounts, no ads, no analytics and no tracking.</li>
+  <li>It doesn't sell your data or use it for ads. It only leaves in the cases explained above.</li>
+  <li>It sends nothing to me or to any server of mine.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<p>It's on your devices: delete the app or its data and it's gone. Whatever reached your Nightscout, your ride file, Garmin Connect, Strava or intervals.icu is managed in those services.</p>
+
+<h2>It's not a medical device</h2>
+<p>Glucose Dash is a sports app, not a medical device. It doesn't diagnose, treat, cure or prevent any disease. Don't use it to decide on a treatment: ask a healthcare professional.</p>
+
+<h2>Contact</h2>
+<p>By direct message on <a href="https://www.instagram.com/pablomuelascc/">Instagram</a> or by email to <a href="mailto:pablomuelascc@gmail.com">pablomuelascc@gmail.com</a>.</p>
+
+
+<footer><a href="/en/glucose-dash/">← Glucose Dash guide</a> · <a href="/en/">pablomuelas.cc</a></footer>
+</main>
+</body>
+</html>

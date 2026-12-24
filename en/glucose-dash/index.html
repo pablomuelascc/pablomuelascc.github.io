@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glucose Dash: your glucose on the Hammerhead Karoo and the Garmin Edge | @pablomuelascc</title>
+<link rel="canonical" href="https://pablomuelas.cc/en/glucose-dash/">
+<script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Glucose Dash","url":"https://pablomuelas.cc/en/glucose-dash/","applicationCategory":"SportsApplication","operatingSystem":"Hammerhead Karoo, Garmin Connect IQ, Android","description":"Free app to see your glucose in full colour on the Karoo or the Garmin Edge, with Nightscout, LibreLinkUp or Dexcom, low alerts and one tap to log what you eat.","inLanguage":["es","en"],"author":{"@type":"Person","name":"Pablo Muelas","alternateName":"@pablomuelascc","url":"https://pablomuelas.cc/en/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<meta name="description" content="Free app to see your glucose in full colour on the Karoo or the Garmin Edge, with Nightscout, LibreLinkUp or Dexcom, low alerts and one tap to log what you eat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glucose Dash: your glucose on the Karoo and the Garmin">
+<meta property="og:description" content="Glucose Dash, the app by @pablomuelascc: your glucose, power, heart rate and speed in full colour on a Hammerhead Karoo or a Garmin Edge, and one tap to log what you eat.">
+<meta property="og:url" content="https://pablomuelas.cc/en/glucose-dash/">
+<meta property="og:image" content="https://pablomuelas.cc/og/glucose-dash.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style>
+/* Tema Sport de pablomuelas.cc, siempre en claro. Una columna; franjas azul tinta para lo que pasa en el aparato, claro para leer. */
+:root{
+  --tinta:#00082e;      /* azul tinta: fondos de las franjas oscuras y texto */
+  --tinta2:#0d1a44;     /* paneles dentro de las franjas */
+  --lima:#c8e928;       /* acento */
+  --lima-txt:#678802;   /* acento legible sobre claro */
+  --fondo:#f6f9fc;
+  --blanco:#ffffff;
+  --gris:#545d68;
+  --linea:#d3d8de;
+  --suave:#9fb0c8;      /* texto secundario sobre tinta */
+  --ok:#00c46a; --alto:#ffd400; --bajo:#ff5a3c; --naranja:#ff8a3d; --azul:#4aa3ff;
+  --f-tit:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-txt:"Albert Sans",system-ui,-apple-system,sans-serif;
+  --f-dat:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 var(--f-txt)}
+::selection{background:var(--lima);color:var(--tinta)}
+a{color:var(--tinta);text-decoration-color:var(--lima-txt);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lima-txt);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-tit);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,6vw,3rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.envol{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ceja{font:600 .78rem/1 var(--f-dat);letter-spacing:.08em;text-transform:uppercase;color:#566f00}
+.oscuro .ceja{color:var(--lima)}
+.entra{color:var(--gris);max-width:62ch;font-size:1.08rem}
+.oscuro .entra{color:var(--suave)}
+section{padding-block:72px}
+.cab{display:grid;gap:12px;margin-bottom:32px}
+
+/* barra de arriba */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--tinta)}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--tinta);color:#fff;border-bottom:1px solid #1c2b57}
+.barra .envol{display:flex;align-items:center;gap:20px;min-height:58px}
+.volver{color:#dfe6f1;text-decoration:none;font:600 .85rem/1 var(--f-dat);white-space:nowrap;padding:8px 12px 8px 0;border-right:1px solid #2a3a68}
+.volver:hover{color:var(--lima)}
+@media (max-width:420px){.marca{display:none}}
+.marca{font:800 1.35rem/1 var(--f-tit);text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
+.marca b{color:var(--lima)}
+.barra nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
+.barra nav a{white-space:nowrap;color:#dfe6f1;text-decoration:none}
+.barra nav a:hover{color:var(--lima)}
+.boton{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--tinta);font:700 .95rem/1 var(--f-txt);padding:12px 18px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.boton:hover{background:#d8f545}
+.boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.barra .boton{padding:9px 14px;font-size:.88rem}
+@media (max-width:1180px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+
+/* portada */
+.oscuro{background:var(--tinta);color:#fff}
+.portada{padding-block:56px 72px}
+.portada .envol{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.portada h1{font-size:clamp(3rem,9vw,5.6rem);margin:14px 0 18px}
+.portada h1 em{font-style:normal;color:var(--lima)}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.precio{font:500 .88rem/1.4 var(--f-dat);color:var(--suave)}
+.precio b{color:#fff}
+.precio a{color:#fff}
+.quien{font-size:.95rem;color:var(--suave);margin-top:22px;max-width:52ch}
+.quien a{color:#fff}
+@media (max-width:860px){.portada .envol{grid-template-columns:1fr;gap:36px}}
+
+/* el Karoo dibujado en código: todo en cqw (1cqw = 1% del ancho de la pantalla) */
+.demo{display:grid;justify-items:center;gap:14px;min-width:0}
+.karoo{position:relative;width:min(100%,380px);background:#1d1f24;border-radius:30px;padding:16px 14px 30px;box-shadow:0 0 0 2px #33363d,0 30px 60px -20px rgba(0,0,0,.6)}
+.karoo::after{content:"";position:absolute;left:50%;bottom:11px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#33363d}
+.scr{container-type:inline-size;position:relative;aspect-ratio:478/700;max-width:100%;background:#000;color:#fff;border-radius:6px;overflow:hidden;font-family:var(--f-tit);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--zc:#00c46a}
+.scr button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.scr .vista[hidden]{display:none}
+.scr .vista{position:absolute;inset:0}
+.top{cursor:pointer;position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
+.st{position:absolute;right:3cqw;top:1.8cqw;font:600 3.6cqw/1 var(--f-tit);color:#e6e9ee;display:flex;gap:3cqw}
+.chips{position:absolute;left:2.4cqw;top:7.5cqw;display:flex;gap:1.3cqw}
+.chip{font:700 3.7cqw/1 var(--f-tit)!important;padding:1.7cqw 2.4cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
+.chip.on{background:var(--zc)!important;color:#000!important}
+.cap{position:absolute;right:3cqw;top:7cqw;text-align:right;line-height:1}
+.cap small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.cap b{font:800 7.4cqw/1 var(--f-tit)}
+.big{position:absolute;left:3cqw;right:20cqw;top:16.5cqw;height:30cqw;display:flex;align-items:flex-end;gap:1.4cqw;text-align:left}
+.big b{font:800 33cqw/.8 var(--f-tit);color:var(--zc);letter-spacing:-.02em;transition:color .5s}
+.big small{font:600 6.4cqw/1 var(--f-tit);color:#cfd3da;margin-bottom:1cqw}
+.ztag{position:absolute;right:4cqw;top:17cqw;background:var(--zc);color:#000;font:800 5.6cqw/1 var(--f-tit);padding:1.2cqw 2.6cqw;border-radius:1.6cqw}
+.ladder{position:absolute;right:5cqw;top:26.5cqw;width:11cqw;display:grid;gap:.9cqw}
+.ladder i{display:block;height:1.9cqw;border-radius:1cqw;background:#3a3d44}
+.flecha{position:absolute;right:5cqw;top:22cqw;width:14cqw;height:14cqw;color:var(--zc);transition:transform .6s}
+.tiles{position:absolute;left:2cqw;right:2cqw;top:47cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
+.tile{background:#1a1b1f;border-radius:2cqw;padding:1.8cqw 2.4cqw;height:17cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden}
+.tile small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.tile b{font:800 9.6cqw/1.1 var(--f-tit)}
+.tile em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.banda{position:absolute;left:0;right:0;top:66cqw;height:9cqw;display:flex;align-items:center;justify-content:space-between;padding:0 2cqw}
+.banda button{width:12cqw;height:9cqw;font:600 7cqw/1 var(--f-tit)!important;color:#cfd3da!important}
+.banda div{text-align:center;line-height:1}
+.banda div b{font:800 5cqw/1 var(--f-tit)}
+.banda div small{display:block;font:500 2.6cqw/1.3 var(--f-tit);color:#9aa2ad}
+.pan{position:absolute;left:2cqw;right:2cqw;top:76cqw;bottom:2cqw}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:100%}
+.pt{background:#16171b;border-radius:2cqw;padding:2cqw 2.6cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden;position:relative}
+.pt small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.pt b{font:800 10cqw/1.15 var(--f-tit)}
+.pt em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.barrita{height:1.4cqw;border-radius:1cqw;background:#33363d;margin-top:1.4cqw;overflow:hidden}
+.barrita i{display:block;height:100%;background:var(--tc)}
+.fila4{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;line-height:1}
+.fila4 small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fila4 b{font:800 8cqw/1.15 var(--f-tit)}
+.caja{background:#16171b;border-radius:2cqw;margin-top:1.6cqw;padding:1.6cqw}
+.caja svg{display:block;width:100%;height:auto}
+.zonas{display:grid;gap:.8cqw;margin-top:1.4cqw}
+.zonas div{display:grid;grid-template-columns:5cqw 1fr 7cqw;align-items:center;gap:1cqw;font:600 2.6cqw/1 var(--f-tit);color:#cfd3da}
+.zonas i{display:block;height:1.8cqw;border-radius:1cqw}
+.zonas span:last-child{text-align:right}
+/* comidas */
+.fcab{position:absolute;left:0;right:0;top:0;height:16cqw;background:color-mix(in srgb,var(--zc) 20%,#000);display:flex;align-items:center;justify-content:space-between;padding:0 3cqw}
+.fcab .gl{display:flex;align-items:baseline;gap:1.2cqw}
+.fcab .gl b{font:800 12cqw/1 var(--f-tit);color:var(--zc)}
+.fcab .gl small{font:600 3.6cqw/1 var(--f-tit);color:#cfd3da}
+.fcab .gl svg{width:8cqw;height:8cqw;color:var(--zc);align-self:center;transition:transform .6s}
+.fcab .hc{text-align:right;line-height:1}
+.fcab .hc small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fcab .hc b{font:800 9cqw/1.05 var(--f-tit)}
+.fcab .hc b em{font-size:4cqw;font-style:normal}
+.fcab .hc span{display:block;font:500 2.6cqw/1 var(--f-tit);color:#9aa2ad}
+.botonera{position:absolute;left:2cqw;right:2cqw;top:18cqw;bottom:11cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.8cqw}
+.comida{position:relative;background:#1a1b1f!important;border-radius:2.2cqw;border-left:1cqw solid var(--c)!important;text-align:left;padding:2.2cqw 2.6cqw!important;overflow:hidden;transition:transform .08s}
+.comida:active{transform:scale(.97)}
+.comida .nom{font:800 5cqw/1 var(--f-tit);text-transform:uppercase}
+.comida .rac{position:absolute;right:2.6cqw;top:2.6cqw;font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.comida .gr{position:absolute;left:2.6cqw;bottom:2.2cqw;font:800 13cqw/1 var(--f-tit);color:var(--c)}
+.comida .gr em{font-size:4cqw;font-style:normal;color:#9aa2ad;margin-left:.6cqw}
+.comida .x{position:absolute;right:2.4cqw;bottom:2.4cqw;background:var(--c);color:#000;font:800 3.8cqw/1 var(--f-tit);padding:1cqw 2cqw;border-radius:3cqw}
+.comida.flash::after{content:"";position:absolute;inset:0;background:var(--c);opacity:.35;animation:fl .5s forwards}
+@keyframes fl{to{opacity:0}}
+.deshacer{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;height:7.5cqw;border-radius:1.8cqw;background:#3a3d44!important;font:700 3.6cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.deshacer:disabled{opacity:.4;cursor:default}
+/* historial */
+.htit{position:absolute;left:3cqw;right:3cqw;top:18.5cqw;display:flex;justify-content:space-between;font:700 3.6cqw/1 var(--f-tit);text-transform:uppercase}
+.htit span{color:#9aa2ad;font-weight:500}
+.hlista{position:absolute;left:2cqw;right:2cqw;top:25cqw;bottom:2cqw;display:grid;grid-auto-rows:23cqw;gap:1.8cqw;align-content:start;overflow:hidden}
+.hfila{position:relative;background:#1a1b1f;border-radius:2.2cqw;border-left:1cqw solid var(--c);padding:0 3cqw;display:flex;align-items:center;gap:2cqw}
+.hfila .q{flex:1;min-width:0;line-height:1.2}
+.hfila .q b{display:block;font:700 5cqw/1.1 var(--f-tit)}
+.hfila .q small{font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.hfila .g{font:800 12cqw/1 var(--f-tit);color:var(--c)}
+.hfila .g em{font-size:4cqw;font-style:normal;color:#9aa2ad}
+.hfila .del{border:.4cqw solid #8a2a2a!important;background:#2a0f0f!important;color:#ff6b6b!important;font:700 3.6cqw/1 var(--f-tit)!important;padding:3.4cqw 2.6cqw!important;border-radius:1.8cqw;text-transform:uppercase}
+.hfila.borrar{background:#3a0f12;border:.4cqw solid #ff6b6b}
+.hfila.borrar .q b{color:#ff6b6b}
+.hvacio{position:absolute;left:4cqw;right:4cqw;top:40cqw;text-align:center;font:600 4.4cqw/1.3 var(--f-tit);color:#9aa2ad}
+/* aviso dentro de la pantalla */
+.alerta{position:absolute;left:3cqw;right:3cqw;top:14cqw;z-index:5;background:var(--ac);color:#000;border-radius:3cqw;padding:4cqw;text-align:left;box-shadow:0 2cqw 6cqw rgba(0,0,0,.6);animation:entra .25s ease-out}
+.alerta[hidden]{display:none}
+.alerta b{display:block;font:800 8.4cqw/1 var(--f-tit);text-transform:uppercase}
+.alerta span{display:block;font:600 4.2cqw/1.25 var(--f-tit);margin-top:1.6cqw}
+.alerta small{display:block;font:500 3cqw/1 var(--f-tit);margin-top:2.4cqw;opacity:.7}
+@keyframes entra{from{transform:translateY(-4cqw);opacity:0}}
+.punto{position:absolute;z-index:4;width:7cqw;height:7cqw;border-radius:50%;background:var(--lima);color:var(--tinta);font:800 4.4cqw/7cqw var(--f-tit);text-align:center;box-shadow:0 0 0 1cqw rgba(200,233,40,.3);pointer-events:none;animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 2.6cqw rgba(200,233,40,0)}}
+.p1{left:40cqw;top:28cqw}.p2{right:14cqw;top:67cqw}.p3{left:40cqw;top:40cqw}
+.yatocado .punto{display:none}
+.estado{font:500 .82rem/1.35 var(--f-dat);color:var(--suave);text-align:center;max-width:36ch;min-height:2.7em}
+.estado b{color:var(--lima)}
+.pestanas{display:flex;gap:6px;background:#0d1a44;padding:4px;border-radius:8px;flex-wrap:wrap;justify-content:center}
+.pestanas button{border:0;background:transparent;color:#dfe6f1;font:600 .85rem/1 var(--f-txt);padding:9px 12px;border-radius:6px;cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--lima);color:var(--tinta)}
+.prueba{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.prueba span{font:600 .72rem/1 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);width:100%;text-align:center}
+.prueba button{border:1.5px solid #34467a;background:transparent;color:#fff;font:600 .82rem/1 var(--f-txt);padding:8px 11px;border-radius:999px;cursor:pointer}
+.prueba button:hover{border-color:var(--lima);color:var(--lima)}
+.prueba label{font:500 .8rem var(--f-txt);color:var(--suave);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* el móvil dibujado en código (1cqw = 1% del ancho de la pantalla) */
+.movil-dos{display:grid;grid-template-columns:1fr minmax(0,340px);gap:48px;align-items:start}
+.movil-txt{display:grid;gap:14px;min-width:0}
+.m-lista{display:grid;gap:10px;margin-top:10px}
+.m-lista button{font:inherit;text-align:left;background:var(--blanco);border:1px solid var(--linea);border-left:5px solid var(--linea);border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--tinta);display:grid;gap:4px}
+.m-lista button b{font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.m-lista button span{color:var(--gris);font-size:.94rem}
+.m-lista button:hover{border-color:var(--tinta)}
+.m-lista button[aria-selected="true"]{border-color:var(--tinta);border-left-color:var(--lima);box-shadow:0 6px 18px -10px rgba(0,8,46,.35)}
+.movil-demo{display:grid;justify-items:center;gap:12px;position:sticky;top:80px}
+.m-estado{color:var(--gris)!important}
+.m-estado b{color:var(--lima-txt)!important}
+@media (max-width:860px){.movil-dos{grid-template-columns:1fr;gap:32px}.movil-demo{position:static}}
+.tel{width:min(100%,320px);background:#111;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #2a2d33,0 30px 60px -24px rgba(0,8,46,.55)}
+.msc{container-type:inline-size;position:relative;aspect-ratio:9/18.5;border-radius:30px;overflow:hidden;background:#f6f9fc;color:#00082e;font-family:var(--f-txt)}
+.msc button{font:inherit;color:inherit;cursor:pointer}
+.m-bar{position:absolute;left:0;right:0;top:0;height:8cqw;display:flex;justify-content:space-between;align-items:center;padding:0 7cqw;font:600 3.4cqw/1 var(--f-txt);color:#3b4250;z-index:2;background:#f6f9fc}
+.m-cuerpo{position:absolute;left:0;right:0;top:8cqw;bottom:15cqw;overflow-y:auto;overscroll-behavior:contain;padding:3cqw 5cqw 6cqw;scrollbar-width:none}
+.m-cuerpo::-webkit-scrollbar{display:none}
+.m-nav{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:#fff;border-top:1px solid #d3d8de;display:grid;grid-template-columns:repeat(4,1fr)}
+.m-nav button{border:0;background:none;font:600 3cqw/1.2 var(--f-txt)!important;color:#7a8494!important;display:grid;place-items:center;align-content:center;gap:.6cqw}
+.m-nav button i{font-style:normal;font-size:5cqw;line-height:1}
+.m-nav button.on{color:#00082e!important}
+.m-nav button.on i{background:#c8e928;border-radius:4cqw;padding:.4cqw 3.6cqw}
+.m-back{font:500 3.4cqw/1 var(--f-dat);color:#545d68;border:0;background:none;padding:0}
+.m-h{font:800 10cqw/1 var(--f-tit);text-transform:uppercase;margin:3cqw 0 1.6cqw}
+.m-h2{font:800 7cqw/1.02 var(--f-tit);text-transform:uppercase;margin:6cqw 0 2cqw}
+.m-sub{font-size:3.5cqw;color:#545d68;margin:0 0 3cqw;line-height:1.35}
+.m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.m-tile{background:#fff;border:1px solid #d3d8de;padding:2.2cqw 2.4cqw}
+.m-tile small{display:block;font-size:2.9cqw;color:#545d68}
+.m-tile b{font:800 6cqw/1.15 var(--f-tit)}
+.m-panel{background:#00082e;color:#fff;margin-top:4cqw;padding:3cqw 2.6cqw 2cqw;border-top:1cqw solid #c8e928}
+.m-panel .t{display:flex;justify-content:space-between;font:800 3.8cqw/1 var(--f-tit);text-transform:uppercase}
+.m-panel .t span{font:400 2.8cqw var(--f-dat);color:#9fb0c8;text-transform:none}
+.m-panel svg{display:block;width:100%;height:auto;margin-top:2cqw}
+.m-panel .bola{cursor:pointer}
+.m-hint{font:500 3cqw/1.3 var(--f-dat);color:#678802;margin:2.4cqw 0 0}
+.m-toma{background:#fff;border:1px solid #d3d8de;margin-top:3cqw;padding:3.4cqw;animation:mEntra .25s ease-out}
+@keyframes mEntra{from{opacity:0;transform:translateY(2cqw)}}
+.m-toma .cab2{display:flex;align-items:center;gap:2cqw;font:800 5.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-toma .cab2 em{font-style:normal;background:#c8e928;width:6cqw;height:6cqw;border-radius:50%;display:grid;place-items:center;font-size:3.6cqw}
+.m-toma .cab2 span{margin-left:auto;font:600 3.6cqw var(--f-tit)}
+.m-toma .cu{font:400 3cqw var(--f-dat);color:#545d68;margin:1.6cqw 0 2.4cqw}
+.m-cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.m-cajas div{background:#eef1f5;padding:1.8cqw}
+.m-cajas div.ya{background:#c8e928}
+.m-cajas small{display:block;font-size:2.6cqw;color:#545d68}
+.m-cajas b{font:800 5cqw/1.2 var(--f-tit)}
+.m-toma p{font-size:3.3cqw;line-height:1.4;margin:2.6cqw 0 0;color:#2a3140}
+.m-boton{display:block;width:100%;margin-top:4cqw;background:#c8e928!important;border:0;padding:3.4cqw!important;font:800 4.2cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.m-boton.sec{background:#fff!important;border:1.5px solid #00082e}
+.m-mapa{background:#1f2328;margin-top:3cqw;position:relative}
+.m-mapa svg{display:block;width:100%;height:auto}
+.m-mapa .cred{position:absolute;right:2cqw;bottom:1.4cqw;font:400 2.2cqw var(--f-dat);color:#8a919c}
+.m-leyenda{display:flex;flex-wrap:wrap;gap:1.4cqw 3cqw;font-size:2.9cqw;color:#545d68;margin-top:2.4cqw}
+.m-leyenda i{display:inline-block;width:3cqw;height:1.4cqw;border-radius:1cqw;margin-right:1cqw;vertical-align:middle}
+.m-fila{border-bottom:1px solid #1d2b57;padding:2.6cqw 0;cursor:pointer;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:#fff!important}
+.m-fila:last-child{border-bottom:0}
+.m-fila .a{display:flex;justify-content:space-between;align-items:baseline}
+.m-fila .a b{font:800 4.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-fila .a span{font:400 2.6cqw var(--f-dat);color:#9fb0c8}
+.m-fila .fr{display:block;font-size:2.9cqw;color:#c8e928;margin-top:.8cqw}
+.m-fila .barra{display:block;position:relative;height:5cqw;margin-top:1.6cqw}
+.m-fila .barra .eje{position:absolute;left:38%;top:0;bottom:0;width:1px;background:#4b5a82}
+.m-fila .barra .val{position:absolute;top:1cqw;height:3cqw;border-radius:1cqw}
+.m-fila .barra .num{position:absolute;top:0;font:800 4cqw/5cqw var(--f-tit)}
+.m-fila .abre{display:none;margin-top:2cqw}
+.m-fila.on .abre{display:block;animation:mEntra .25s ease-out}
+.m-fila .abre svg{display:block;width:100%;height:auto}
+.m-fila .abre p{font-size:2.9cqw;color:#c9d1dc;margin:1.4cqw 0 0}
+.m-buscar{width:100%;font:400 3.6cqw var(--f-txt);padding:3cqw;border:1px solid #9aa4b2;background:#fff;color:#00082e;margin-top:4cqw}
+.m-orden{display:flex;gap:1.6cqw;margin-top:2.4cqw;overflow-x:auto;scrollbar-width:none}
+.chip,.m-orden button,.banda button{min-height:24px}
+.m-orden button{flex:none;border:1px solid #9aa4b2;background:#fff;font:600 3.1cqw/1 var(--f-txt)!important;padding:2.4cqw 3cqw!important}
+.m-orden button.on{background:#c8e928;border-color:#678802}
+.m-sal{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d3d8de;background:none;padding:3cqw 0}
+.m-sal .a{display:flex;justify-content:space-between;align-items:center}
+.m-sal .a b{font:800 5.4cqw/1 var(--f-tit);text-transform:uppercase}
+.m-sal .a span{font:700 2.8cqw/1 var(--f-txt);padding:1.2cqw 1.8cqw}
+.m-sal small{display:block;font:400 2.9cqw var(--f-dat);color:#545d68;margin-top:1.2cqw}
+.m-vacio{font-size:3.4cqw;color:#545d68;margin-top:4cqw}
+.m-share{position:absolute;inset:0;z-index:5;background:rgba(0,8,46,.86);display:grid;place-items:center;padding:6cqw;animation:mEntra .2s}
+.m-share[hidden]{display:none}
+.m-card{width:100%;background:#00082e;color:#fff;border:1.4cqw solid #c8e928;padding:5cqw 4cqw}
+.m-card .p{display:inline-block;background:#c8e928;color:#00082e;font:800 3.2cqw/1 var(--f-tit);padding:1.2cqw 2cqw}
+.m-card h4{font:800 8cqw/1 var(--f-tit);text-transform:uppercase;margin:2.4cqw 0 3cqw}
+.m-card .cif{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.m-card .cif small{display:block;font-size:2.6cqw;color:#9fb0c8}
+.m-card .cif b{font:800 5.4cqw/1.1 var(--f-tit)}
+.m-card svg{display:block;width:100%;height:auto;margin-top:3cqw}
+.m-card .fir{font:600 3cqw var(--f-dat);color:#c8e928;margin-top:2.6cqw;text-align:right}
+.m-cerrar{margin-top:4cqw;background:#fff!important;border:0;padding:2.6cqw 6cqw!important;font:700 3.6cqw/1 var(--f-txt)!important}
+.m-share .nota2{color:#c9d1dc;font-size:2.9cqw;margin-top:2cqw;text-align:center}
+
+/* lo que dice «esto se puede tocar» */
+.prueba-ya{display:inline-flex;align-items:center;gap:8px;margin:0;background:var(--lima);color:var(--tinta);font:800 1.05rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.02em;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(200,233,40,.8);animation:llama 1.6s ease-in-out infinite}
+.prueba-ya svg{width:20px;height:20px;transform:rotate(-12deg)}
+.prueba-ya.usado{animation:none;background:transparent;color:var(--lima);box-shadow:inset 0 0 0 1.5px var(--lima)}
+#movil .prueba-ya.usado{color:var(--lima-txt);box-shadow:inset 0 0 0 1.5px var(--lima-txt)}
+@keyframes llama{50%{transform:translateY(-4px)}}
+.dedo{position:absolute;left:50%;top:40%;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;background:rgba(255,255,255,.3);border:.8cqw solid rgba(255,255,255,.95);pointer-events:none;z-index:6;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s}
+.msc .dedo{background:rgba(0,8,46,.16);border-color:rgba(0,8,46,.8)}
+.dedo.ver{opacity:1}
+.dedo.pulsa{animation:pulsa .5s ease-out}
+@keyframes pulsa{0%{transform:scale(1)}35%{transform:scale(.72);box-shadow:0 0 0 0 rgba(200,233,40,.9)}100%{transform:scale(1);box-shadow:0 0 0 9cqw rgba(200,233,40,0)}}
+.karoo.toca,.tel.toca{animation:aro 2.4s ease-in-out infinite}
+@keyframes aro{50%{box-shadow:0 0 0 2px #33363d,0 0 0 9px rgba(200,233,40,.45),0 30px 60px -20px rgba(0,0,0,.6)}}
+/* llamadas a probar */
+.boton svg{width:20px;height:20px;transform:rotate(-12deg);flex:none}
+.boton.grande{font-size:1.02rem;padding:15px 20px;box-shadow:0 10px 26px -12px rgba(200,233,40,.9)}
+.llamada{position:relative;margin:0 0 6px;background:var(--lima);color:var(--tinta);border-radius:14px;padding:12px 20px 13px;text-align:center;display:grid;gap:4px;max-width:340px;box-shadow:0 14px 30px -14px rgba(200,233,40,.9);animation:llama 1.6s ease-in-out infinite}
+.llamada::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--lima)}
+.llamada b{display:flex;align-items:center;justify-content:center;gap:8px;font:800 1.55rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.01em}
+.llamada b svg{width:24px;height:24px;transform:rotate(-12deg)}
+.llamada small{font:600 .86rem/1.3 var(--f-txt)}
+.llamada.usado{animation:none}
+.franja{background:var(--lima);padding-block:26px}
+.franja .envol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.franja-txt{font-size:1.12rem;max-width:58ch;min-width:0}
+.franja-txt b{font:800 1.5rem/1 var(--f-tit);text-transform:uppercase;margin-right:6px}
+.franja-bot{display:flex;flex-wrap:wrap;gap:10px}
+.franja .boton{background:var(--tinta);color:#fff}
+.franja .boton:hover{background:#13235a}
+.franja .boton.linea{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.karoo.foco,.tel.foco{animation:foco 1s ease-out 2}
+@keyframes foco{0%{box-shadow:0 0 0 2px #33363d,0 0 0 0 rgba(200,233,40,.95)}100%{box-shadow:0 0 0 2px #33363d,0 0 0 26px rgba(200,233,40,0)}}
+/* manual en tres toques */
+.toques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.toque{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
+.toque .n{width:34px;height:34px;border-radius:50%;background:var(--lima);font:800 1.15rem/34px var(--f-tit);text-align:center}
+.toque p{color:var(--gris)}
+@media (max-width:760px){.toques{grid-template-columns:1fr}}
+
+/* el número grande */
+.colores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.color{display:grid;gap:10px}
+.color img{border-radius:8px}
+.color h3{font-size:1.2rem}
+.color p{color:var(--gris);font-size:.95rem}
+.oscuro .color p{color:var(--suave)}
+@media (max-width:640px){.colores{grid-template-columns:1fr}}
+
+/* carruseles */
+.carrusel{position:relative}
+.pista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;min-width:0}
+.pista::-webkit-scrollbar{display:none}
+.ficha{scroll-snap-align:start;flex:0 0 auto;display:grid;gap:12px;align-content:start}
+.ficha img{border-radius:8px}
+.ficha h3{font-size:1.25rem}
+.ficha p{color:var(--gris);font-size:.95rem;max-width:36ch}
+.oscuro .ficha p{color:var(--suave)}
+.ficha.panel{width:min(78vw,340px)}
+.ficha.garmin{width:min(60vw,230px)}
+.ficha.movil{width:min(62vw,250px)}
+.ficha.movil img{border:1px solid var(--linea)}
+.mandos{display:flex;align-items:center;gap:10px;margin-top:18px}
+.mandos button{width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+.mandos button:hover{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+.mandos span{font:500 .82rem var(--f-dat);color:var(--gris);margin-left:6px}
+.oscuro .mandos span{color:var(--suave)}
+
+/* avisos */
+.avisos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aviso-k{font:inherit;text-align:left;cursor:pointer;border-top:0;border-right:0;border-bottom:0;background:#111317;color:#fff;border-radius:8px;padding:14px 16px 14px 18px;border-left:6px solid var(--c);display:grid;gap:4px}
+.aviso-k:hover{background:#1b1e24}
+.aviso-k b{font:800 1.45rem/1 var(--f-tit);text-transform:uppercase;color:var(--c)}
+.aviso-k span{font-size:.9rem;color:#c9d1dc}
+@media (max-width:860px){.avisos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.avisos{grid-template-columns:1fr}}
+
+/* comidas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dos img{border-radius:10px}
+.lista{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.lista li{padding-left:22px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:2px;background:var(--lima)}
+@media (max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* comparación */
+.tabla{overflow-x:auto;background:var(--blanco);border:1px solid var(--linea);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font:600 .76rem/1.2 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+thead th.gd{color:var(--tinta)}
+td.si{font-weight:700}
+td.si::before{content:"✓ ";color:var(--lima-txt)}
+td.no{color:var(--gris)}
+td.gd,th.gd{background:#f2fbd2}
+
+/* fuentes */
+.fuentes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fuente{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.fuente h3{font-size:1.2rem}
+.fuente p{font-size:.92rem;color:var(--gris)}
+.fuente .tag{font:600 .7rem/1 var(--f-dat);text-transform:uppercase;letter-spacing:.06em;color:var(--lima-txt)}
+@media (max-width:900px){.fuentes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fuentes{grid-template-columns:1fr}}
+.nota{font-size:.9rem;color:var(--gris);margin-top:16px;max-width:75ch}
+
+/* instalar */
+.instalar{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:24px;min-width:0}
+.paso ol{padding-left:22px;margin:14px 0 0;display:grid;gap:10px}
+.paso ul{padding-left:20px;margin:8px 0 0}
+.paso .compat{font-size:.92rem;color:var(--gris);margin-top:8px}
+@media (max-width:820px){.instalar{grid-template-columns:1fr}}
+.sanitario{background:#fff4d6;border-left:5px solid #e0a800;padding:14px 18px;border-radius:6px;margin-top:26px;max-width:80ch}
+
+/* dudas */
+.dudas{display:grid;gap:10px;max-width:780px}
+details{background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+summary::after{content:"+";float:right;font:700 1.2rem/1 var(--f-dat);color:var(--lima-txt)}
+details[open] summary::after{content:"–"}
+.dudas h3{margin:22px 0 2px}
+details p{padding:0 0 16px;color:var(--gris)}
+
+/* propuestas */
+.propon{display:grid;gap:16px;max-width:640px;margin-top:26px}
+.propon label{display:grid;gap:6px;font-weight:700}
+.propon label small{font-weight:400;color:var(--gris)}
+.propon select,.propon textarea,.propon input{font:inherit;font-weight:400;width:100%;padding:12px 14px;border:1px solid #8791a6;border-radius:8px;background:var(--blanco);color:var(--tinta)}
+.propon textarea{min-height:130px;resize:vertical}
+.propon :focus-visible{outline:3px solid var(--lima-txt);outline-offset:2px}
+.propon button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}
+.propon button[disabled]{opacity:.6;cursor:default}
+.propon .trampa{position:absolute;left:-9999px}
+.propon .aviso{font-size:.92rem;color:var(--gris);margin:0}
+.propon .estado{margin:0;font-weight:700}
+
+/* cierre */
+.cierre{text-align:left}
+.cierre .envol{display:grid;gap:18px}
+.cierre h2{font-size:clamp(2.4rem,8vw,4.2rem)}
+footer{padding-block:36px 48px;font-size:.92rem;color:var(--gris)}
+footer .envol{display:grid;gap:10px}
+footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.ficha h3 .beta{font-size:.62rem;padding:3px 6px;margin-left:6px}
+.aviso-k.fijo{cursor:default}
+.aviso-k.fijo:hover{background:#111317}
+#primeros .paso h4{margin:18px 0 0;font-size:1rem}
+#primeros code,#instalar code{font-family:var(--f-dat);background:var(--linea);padding:1px 5px;border-radius:4px}
+.beta{display:inline-block;background:var(--lima);color:var(--tinta);font:700 .72rem/1 var(--f-dat);padding:4px 7px;border-radius:4px;vertical-align:middle;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){section{padding-block:52px}}
+.ficha.reloj{width:min(66vw,260px)}
+.ficha.reloj img{width:100%;height:auto}
+.tres{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);margin-top:34px}
+@media (max-width:900px){.tres{grid-template-columns:1fr}}
+.tres .paso{color:var(--tinta);display:flex;flex-direction:column;gap:10px}
+.tres .paso .ceja{color:var(--lima-txt)}
+.tres .paso .botones{margin:auto 0 0;padding-top:8px}
+#relojes .nota a{color:var(--lima)}
+#relojes .nota{font-size:1rem;margin-top:20px;max-width:80ch}
+#mini .paso{margin-top:32px;max-width:760px}
+</style>
+
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<body>
+<!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucose-dash/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
+<header class="barra">
+  <div class="envol">
+    <a class="volver" href="/en/" title="Go to the pablomuelas.cc home page">← @pablomuelascc</a> <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
+    <nav aria-label="Sections">
+      <a href="#como">How to use</a> <a href="#paneles">Panels</a> <a href="#comidas">Food</a> <a href="#mini">Mini</a> <a href="#relojes">Watches</a> <a href="#movil">Phone</a> <a href="#instalar">Install</a> <a href="#primeros">Getting started</a> <a href="#dudas">Questions</a>
+    </nav>
+    <a class="boton" href="#gps" data-probar="k">Try it here</a>
+  </div>
+</header>
+
+<main id="arriba">
+<section class="oscuro portada">
+  <div class="envol">
+    <div>
+      <p class="ceja">Hammerhead Karoo · Garmin Edge · Garmin watches · <span class="beta">BETA</span></p>
+      <h1>Ride with <em>your glucose in sight.</em></h1>
+      <p class="entra">Your glucose, power, heart rate and speed in full colour on your GPS, with alerts that beep and one tap to log what you eat.</p>
+      <div class="botones">
+        <a class="boton grande" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Try it here: tap the GPS</a> <a class="boton linea" href="#instalar">Install it</a>
+      </div>
+      <p class="precio"><b>Free.</b> No accounts, no subscription and no servers of mine in between.</p>
+      <p class="precio"><b>Already in the Garmin store:</b> <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a>, <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food</a> and <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>. And <a href="#relojes">three for watches</a>.</p>
+      <p class="precio"><b>Questions?</b> Have a look at <a href="#dudas">the questions about the app</a>.</p>
+      <p class="quien">I'm Pablo, <a href="/en/">@pablomuelascc</a>. I ride with type 1 diabetes and I wanted to see my glucose without getting my phone out and log every gel without stopping. I made this app for myself and now anyone can use it.</p>
+    </div>
+
+    <div class="demo" id="demo">
+      <p class="llamada" id="pill-k"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>This GPS works</span></b><small>Tap it: change the number, switch panels or log some food.</small></p>
+      <div class="karoo" id="gps">
+        <div class="scr" id="scr" aria-label="Glucose Dash running with simulated data">
+          <div class="vista" id="v-principal">
+            <div class="top">
+              <div class="st"><span id="d-hora">10:42</span><span>19°</span></div>
+              <div class="chips" role="group" aria-label="Big number">
+                <button class="chip" data-m="pot">Power</button><button class="chip" data-m="vel">Speed</button><button class="chip" data-m="hr">Heart rate</button><button class="chip on" data-m="glu">Glucose</button>
+              </div>
+              <div class="cap"><small id="d-capl">LAST READ</small><b id="d-capv">1 min</b></div>
+              <button class="big" id="d-big" aria-label="Change the big number"><b id="d-num">128</b><small id="d-uni">mg/dL</small></button>
+              <div class="ztag" id="d-ztag" hidden>Z3</div>
+              <div class="ladder" id="d-ladder" hidden></div>
+              <svg class="flecha" id="d-flecha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg>
+              <div class="tiles"><div class="tile" id="d-t1"></div><div class="tile" id="d-t2"></div></div>
+            </div>
+            <div class="banda"><button id="d-ant" aria-label="Previous panel">‹</button><div><b id="d-ptit">RIDE</b><small id="d-pnum">1/5</small></div><button id="d-sig" aria-label="Next panel">›</button></div>
+            <div class="pan" id="d-pan"></div>
+            <span class="punto p1" aria-hidden="true">1</span><span class="punto p2" aria-hidden="true">2</span>
+          </div>
+          <div class="vista" id="v-comida" hidden>
+            <div class="fcab"><div class="gl"><b data-glu>128</b><small>mg/dL</small><svg data-fle viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg></div><div class="hc"><small>CARBS ON THE RIDE</small><b data-hc>0<em>g</em></b><span data-ult>nothing yet</span></div></div>
+            <div class="botonera" id="d-botonera"></div>
+            <button class="deshacer" id="d-deshacer" disabled>Undo</button>
+            <span class="punto p3" aria-hidden="true">3</span>
+          </div>
+          <div class="vista" id="v-historial" hidden>
+            <div class="fcab"><div class="gl"><b data-glu>128</b><small>mg/dL</small><svg data-fle viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10.5h12.2l-4.6-4.6 2.1-2.1 8.2 8.2-8.2 8.2-2.1-2.1 4.6-4.6H3z"/></svg></div><div class="hc"><small>CARBS ON THE RIDE</small><b data-hc>0<em>g</em></b><span data-ntomas>0 intakes</span></div></div>
+            <div class="htit">Food history <span data-ntomas>0 intakes</span></div>
+            <div class="hlista" id="d-hlista"></div>
+          </div>
+          <span class="dedo" id="dedo-k" aria-hidden="true"></span>
+          <div class="alerta" id="d-alerta" role="alert" hidden><b id="d-aT"></b><span id="d-aS"></span><small>Tap to close</small></div>
+        </div>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Karoo pages">
+        <button role="tab" aria-selected="true" data-v="v-principal">Main field</button>
+        <button role="tab" aria-selected="false" data-v="v-comida">Food</button>
+        <button role="tab" aria-selected="false" data-v="v-historial">History</button>
+      </div>
+      <p class="estado" id="estado">It's working, with simulated data. <b>Tap the screen.</b></p>
+      <div class="prueba"><span>Try the alerts</span>
+        <button type="button" data-prueba="bajando">Glucose dropping</button>
+        <button type="button" data-prueba="sin">No readings</button>
+        <button type="button" data-prueba="comer">40 min without eating</button>
+        <label><input type="checkbox" id="d-sonido" checked> Beep</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="franja" aria-label="Try Glucose Dash on this page">
+  <div class="envol">
+    <div class="franja-txt"><b>It's not a video.</b> The GPS and the phone on this page really work: tap, switch screens and log food just like you would on a ride.</div>
+    <div class="franja-bot">
+      <a class="boton" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Try the GPS</a>
+      <a class="boton linea" href="#app" data-probar="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Try the phone app</a>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">How to use it</p>
+      <h2>Three taps. That's the whole manual.</h2>
+    </div>
+    <div class="toques">
+      <div class="toque"><span class="n">1</span><h3>Tap the number</h3><p>It switches from power to speed, heart rate and glucose. You can also pick one with the buttons at the top.</p></div>
+      <div class="toque"><span class="n">2</span><h3>Tap the arrows</h3><p>Switch panels: ride, glucose, food, summary… The ones you choose, in the order you want.</p></div>
+      <div class="toque"><span class="n">3</span><h3>Tap a food</h3><p>It adds its grams to the ride. If you get it wrong, undo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">The big number</p>
+      <h2>You can read it at a glance, even when you're flat out.</h2>
+      <p class="entra">The whole top part takes on the colour of your zone. Next to it, a zone ladder lights up as you push harder: you know which zone you're in without reading anything.</p>
+    </div>
+    <div class="colores">
+      <div class="color"><img src="/glucose-dash/img/k_top_glucosa.jpg" alt="Glucose 137 mg/dL in green, arrow going down, -2 in 5 min and -6 in 15 min" loading="lazy" width="478" height="334"><h3>Glucose</h3><p>Green is in range, yellow is high, orange and red are low. The trend arrow and how much it has changed in 5 and 15 minutes.</p></div>
+      <div class="color"><img src="/glucose-dash/img/k_top_potencia.jpg" alt="Power 237 W in zone 4, with % of FTP and average" loading="lazy" width="478" height="334"><h3>Power</h3><p>Your zone in big, the % of your FTP, the average and how long you can hold that pace.</p></div>
+      <div class="color"><img src="/glucose-dash/img/k_top_pulso.jpg" alt="Heart rate 168 bpm in zone 3" loading="lazy" width="478" height="334"><h3>Heart rate</h3><p>Heart rate zones with the % of your max and the ride average.</p></div>
+      <div class="color"><img src="/glucose-dash/img/k_top_velocidad.jpg" alt="Speed 37.8 km/h with average and max" loading="lazy" width="478" height="334"><h3>Speed</h3><p>Current, average and max.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paneles">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Below the number</p>
+      <h2>Choose your panels. Switch between them with the arrows.</h2>
+      <p class="entra">Version 1.0.2 adds six new panels. You turn them on and order them in Settings → Main field panels. Version 1.0.3 improves HEART RATE · POWER · GLUCOSE: without a power meter, the bars follow heart rate zones, and it warns you if your heart rate rises at the same power. Version 1.0.4 fixes signing in to LibreLinkUp. Version 1.0.5 brings the <b>“Test connection”</b> button in the glucose settings, which tells you if the reading is coming through or what's wrong, and switches by itself to the LibreLinkUp version Abbott asks for. The Mini has the same.</p>
+    </div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Karoo panels">
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_salida.jpg" alt="Ride panel" loading="lazy" width="478" height="308"><h3>Ride</h3><p>Time, distance and what's left of the route, cadence and calories.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_glucosa.jpg" alt="Glucose panel with min, max, average, % in range and the last 3 hours" loading="lazy" width="478" height="308"><h3>Glucose</h3><p>Min, max, average, % in range and the graph of the last 3 hours.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_esfuerzo.jpg" alt="Effort panel with watts, W', gradient, VAM and the profile of what's coming" loading="lazy" width="478" height="308"><h3>Effort</h3><p>Watts over the last few minutes, W', gradient, VAM and the profile of what's coming.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_tiempo.jpg" alt="Weather panel with tailwind, gusts, rain, temperature and the next few hours" loading="lazy" width="478" height="308"><h3>Time</h3><p>Headwind or tailwind, gusts, rain, temperature and the next few hours.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_analisis.jpg" alt="Analysis panel with best power, time in zones, NP, TSS and IF" loading="lazy" width="478" height="308"><h3>Analysis</h3><p>Your best 5 s, 1, 5 and 20 min, time in zones, NP, TSS, IF and work.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_comer.jpg" alt="Eat panel: glucose 137 falling, about 142 in 30 min, and the suggestion to have a guava bar" loading="lazy" width="478" height="308"><h3>Eat <span class="beta">NEW</span></h3><p>What to have now, based on what each food did to your glucose on your rides, and where you'll be in 30 minutes. One tap in the centre logs the intake.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_enmarcha.jpg" alt="On the go panel: one bar per intake, banana and bar, with the grams still working" loading="lazy" width="478" height="308"><h3>On the go <span class="beta">NEW</span></h3><p>One bar per intake with the carbs still working, how long ago you ate and your glucose in 30 minutes.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_hoy.jpg" alt="Today panel: 94% in range, min 108, max 204, average 131 and the day's graph" loading="lazy" width="478" height="308"><h3>Today <span class="beta">NEW</span></h3><p>Your glucose since 00:00: % in range, min, max, average, lows and the day's graph.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_pulso_glucosa.jpg" alt="3-hour panel with glucose on top and heart rate over power below" loading="lazy" width="478" height="308"><h3>Heart rate · Power · Glucose <span class="beta">NEW</span></h3><p>The last 3 hours in two lanes: glucose with its 70-180 band on top, and heart rate over power below.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_resumen.jpg" alt="Summary panel: 48 km, 1 h 40, 864 m, NP 204 W, 125 g of carbs and the ride's glucose" loading="lazy" width="478" height="308"><h3>Summary <span class="beta">NEW</span></h3><p>The ride so far (distance, time, climbing, NP, carbs and g/h) and how your glucose has gone. It opens by itself when you pause.</p></div>
+        <div class="ficha panel"><img src="/glucose-dash/img/k_bot_companero.jpg" alt="Buddy panel: María's glucose, 96 steady, with her 3-hour graph" loading="lazy" width="478" height="308"><h3>Buddy <span class="beta">NEW</span></h3><p>Another rider's glucose (LibreLinkUp or Dexcom), with their name, their arrow and their graph.</p></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see them all</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Ride alerts</p>
+      <h2>It beeps to warn you before you feel it.</h2>
+      <p class="entra">They show up on any page, even on top of the map. You turn them on and off in Glucose → Ride alerts. Tap one to see it on the Karoo above.</p>
+    </div>
+    <div class="avisos">
+      <button type="button" data-ir="baja" class="aviso-k" style="--c:var(--bajo)"><b>Low</b><span>Below your limit.</span></button>
+      <button type="button" data-ir="bajando" class="aviso-k" style="--c:var(--naranja)"><b>Falling: 70 in ~12 min</b><span>Based on the trend over the last 15 minutes.</span></button>
+      <button type="button" data-ir="alta" class="aviso-k" style="--c:var(--alto)"><b>High · rising</b><span>Above your limit, or rising fast.</span></button>
+      <button type="button" data-ir="sin" class="aviso-k" style="--c:var(--suave)"><b>No readings for 10 min</b><span>It tells you if the GPS or the phone is failing.</span></button>
+      <button type="button" data-ir="nuevo" class="aviso-k" style="--c:var(--ok)"><b>Glucose back</b><span>When the readings come back.</span></button>
+      <button type="button" data-ir="comer" class="aviso-k" style="--c:var(--lima)"><b>40 min without eating</b><span>With the grams from the last hour.</span></button>
+      <div class="aviso-k fijo" style="--c:var(--lima)"><b>Eat before the block</b><span>About 3 minutes before a hard block in your workout, if you're low or dropping.</span></div>
+      <div class="aviso-k fijo" style="--c:var(--ok)"><b>Streaks</b><span>Minutes in a row in range and rides in a row at 100%, with a beep on every full hour.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="comidas">
+  <div class="envol dos">
+    <div>
+      <p class="ceja">Food</p>
+      <h2 style="margin-top:12px">Log every gel without stopping pedalling.</h2>
+      <ul class="lista">
+        <li><b>12 buttons</b> with your foods: name, portion and grams. Each one keeps count of how many times you've tapped it.</li>
+        <li>At the top, the <b>grams you've had</b> on the ride and how long ago you ate.</li>
+        <li><b>Undo</b> removes the last one. In the history, double-tap a row to delete it.</li>
+        <li>When you change page it ignores taps for 1.5 s, so you don't log anything by mistake.</li>
+        <li>Every intake is saved in the ride file (FIT) and, if you use Nightscout, there too.</li>
+      </ul>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><img src="/glucose-dash/img/k_comida_botones.jpg" alt="Food page on the Karoo with the grams for each button" loading="lazy" width="478" height="720"><img src="/glucose-dash/img/k_comida_historial.jpg" alt="Food history on the Karoo with time and kilometre" loading="lazy" width="478" height="720"></div>
+  </div>
+</section>
+
+<section class="oscuro" id="garmin-vista">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Garmin Edge</p>
+      <h2>The same on your Garmin.</h2>
+      <p class="entra">Two Connect IQ data fields, already in the Garmin store: Glucose Dash and Glucose Dash Food. For the touchscreen Edge 1040, 1050, 1060, 840, 850, Explore 2, Explore 3 and Explore 3 Plus.</p>
+      <p class="entra">Since version 1.1.0 it has 15 panels and you choose up to 10 in the Garmin Connect settings. It's already in the Garmin store. The new ones are below (screenshots from the Garmin simulator, in miles).</p>
+      <p class="entra">The latest, in the store since 24 December: <b>Glucose Dash 1.2.0, Food 1.1.0 and Mini 1.1.0</b>. Update them from Connect IQ.</p>
+      <ul class="lista">
+        <li>Fixed: rides reached the phone app with 0 km and 0 m of climbing.</li>
+        <li>High glucose now shows in purple (it used to be yellow) and the screen says LOW or HIGH in words.</li>
+        <li>If the last reading is old, it tells you when it's from.</li>
+        <li>Full-screen alerts in Glucose Dash and the Mini. You have to turn them on in the Edge: activity profile settings → Alerts → add a Connect IQ one. The 520 Plus, 820 and Explore don't have them.</li>
+        <li>The Mini beeps if you're low or dropping. You can turn it off in the settings.</li>
+        <li>Glucose Dash and Food now also work on the Edge Explore 3 and Explore 3 Plus.</li>
+      </ul>
+      <p class="entra">A bit earlier (Glucose Dash 1.1.4, Food 1.0.5 and Mini 1.0.7): if Garmin Connect doesn't answer, rides and food no longer get stuck on their way to the phone. What you log in Food with no signal goes up to Nightscout later, even if you've already saved the ride. And what you eat waits up to 30 days for you to open the phone app. For that last part you need the next version of the phone app, which isn't on Google Play yet: with the current one, open it within 2 days.</p>
+      <p class="entra">December updates (Glucose Dash 1.1.3, Food 1.0.4 and Mini 1.0.6): they get into LibreLinkUp even if Abbott asks for a new version of its app. The Edge saves every ride and every intake to send them to the phone app again if they didn't arrive (some of you still aren't getting the ride: I'm looking into it). If LibreLinkUp or Dexcom fail, it tells you what to do. And the Mini also sends the ride to the phone app on the new Edge units (the ones that get glucose every minute).</p>
+      <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">The four data fields</a></div>
+    </div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Screens on a Garmin Edge">
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_1.jpg" alt="Garmin: glucose 85 in green with the Analysis panel" loading="lazy" width="284" height="474"><h3>Glucose</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_2.jpg" alt="Garmin: speed in zone 3 with the Ride panel" loading="lazy" width="284" height="474"><h3>Speed</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_3.jpg" alt="Garmin: heart rate in zone 1" loading="lazy" width="284" height="474"><h3>Heart rate</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_4.jpg" alt="Garmin: power in zone 5" loading="lazy" width="284" height="474"><h3>Power</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_5.jpg" alt="Garmin: Glucose panel with the last 3 hours" loading="lazy" width="284" height="474"><h3>Glucose panel</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_6.jpg" alt="Garmin: Effort panel" loading="lazy" width="284" height="474"><h3>Effort panel</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_7.jpg" alt="Garmin: Time panel" loading="lazy" width="284" height="474"><h3>Time panel</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g_8.jpg" alt="Garmin: Analysis panel" loading="lazy" width="284" height="474"><h3>Analysis panel</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_subida.jpg" alt="Garmin: Climb panel" loading="lazy" width="284" height="373"><h3>Climb <span class="beta">NEW</span></h3><p>Gradient, VAM and the climb you're on.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_bajada.jpg" alt="Garmin: Descent panel" loading="lazy" width="284" height="373"><h3>Descent <span class="beta">NEW</span></h3><p>Gradient, speed and the descent you're on.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_ruta.jpg" alt="Garmin: Route panel" loading="lazy" width="284" height="373"><h3>Route <span class="beta">NEW</span></h3><p>Distance to go, arrival time, next point and whether you go off route.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_alimentacion.jpg" alt="Garmin: Food panel" loading="lazy" width="284" height="373"><h3>Food <span class="beta">NEW</span></h3><p>Eaten (one tap logs the intake), burned, balance and “eat now” with a beep.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_vuelta.jpg" alt="Garmin: Lap panel" loading="lazy" width="284" height="373"><h3>Lap <span class="beta">NEW</span></h3><p>This lap against the last one.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_entreno.jpg" alt="Garmin: Workout panel" loading="lazy" width="284" height="373"><h3>Workout <span class="beta">NEW</span></h3><p>The current Edge workout step, with its target in colour.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_bici.jpg" alt="Garmin: Bike panel" loading="lazy" width="284" height="373"><h3>Bike <span class="beta">NEW</span></h3><p>Gear and teeth, shifts, Edge battery, cadence and sunset.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_resultados.jpg" alt="Garmin: Results panel" loading="lazy" width="284" height="373"><h3>Results <span class="beta">NEW</span></h3><p>The climbs you finish, with their time, power and VAM.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_pulso_glucosa.jpg" alt="Garmin: Heart rate · Power · Glucose panel" loading="lazy" width="284" height="373"><h3>Heart rate · Power · Glucose <span class="beta">NEW</span></h3><p>The last 3 hours in two lanes, like on the Karoo.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/g2_resumen.jpg" alt="Garmin: Summary panel" loading="lazy" width="284" height="373"><h3>Summary <span class="beta">NEW</span></h3><p>Your ride so far, with NP. It shows up when you pause.</p></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/gc_3.jpg" alt="Garmin: Glucose Dash food, first page of meals" loading="lazy" width="284" height="474"><h3>Food</h3></div>
+        <div class="ficha garmin"><img src="/glucose-dash/img/gc_2.jpg" alt="Garmin: meal history" loading="lazy" width="284" height="474"><h3>History</h3></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="mini">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Garmin Edge · Glucose Dash Mini · <span class="beta">BETA</span> · now in the Garmin store</p>
+      <h2>Already have your data screens? Just add glucose.</h2>
+      <p class="entra">Glucose Dash Mini is a Connect IQ data field with your glucose and nothing else. You put it in a slot on the screens you already use, next to your power, speed or heart rate, and everything else stays as it was. It works on touchscreen and button Edge units.</p>
+    </div>
+    <div>
+      <div class="carrusel" data-carrusel>
+        <div class="pista" tabindex="0" aria-label="Glucose Dash Mini on a Garmin Edge">
+          <div class="ficha garmin"><img src="/glucose-dash/img/m_1.jpg" alt="Glucose Dash Mini full screen: glucose 85 with arrow, change over 5 and 15 minutes and a 3-hour graph" loading="lazy" width="284" height="474"><h3>Full screen</h3><p>Glucose with its arrow, how much it has changed in 5 and 15 minutes, low, high, average, % in range and the last 3 hours.</p></div>
+          <div class="ficha garmin"><img src="/glucose-dash/img/m_2.jpg" alt="6-field screen with power, speed, time, heart rate, cadence and glucose in the middle" loading="lazy" width="284" height="474"><h3>Among your fields</h3><p>Number, arrow and how long ago the reading came in, in the slot you choose.</p></div>
+          <div class="ficha garmin"><img src="/glucose-dash/img/m_3.jpg" alt="Dark 8-field screen with glucose at the top" loading="lazy" width="284" height="474"><h3>In a small slot</h3><p>It adapts to the size of the slot and to your Edge's light or dark background.</p></div>
+        </div>
+        <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
+      </div>
+      <div class="paso">
+        <h3>How to set it up</h3>
+        <ol>
+          <li>On your phone, open <b>Connect IQ</b>, search for “Glucose Dash Mini” and install it.</li>
+          <li>In <b>Settings</b>, choose your glucose source: Nightscout, LibreLinkUp, Dexcom Share or xDrip+ / Juggluco. Then wait: the first reading can take up to 5 minutes.</li>
+          <li>On the Edge, put it in a slot on one of your data screens. If you want it full size, use a single-field page.</li>
+          <li>Take your phone with Garmin Connect: that's how the Edge reads your glucose.</li>
+        </ol>
+        <ul class="lista">
+          <li>It changes colour depending on whether you're in range, high or low.</li>
+          <li>The glucose is saved in the ride file and you can see it later in intervals.icu.</li>
+          <li>It beeps to warn you if you're low or dropping. You can turn it off in the settings.</li>
+          <li>It doesn't do food. If your Edge is a 840, 850, 1040, 1050, 1060, Explore 2 or Explore 3, you can also add Glucose Dash Food to log what you eat.</li>
+        </ul>
+        <p class="compat">Edge 520 Plus, 530, 540, 550, 820, 830, 840, 850, 1030 / 1030 Plus / Bontrager, 1040, 1050, 1060, Explore, Explore 820, Explore 2, Explore 3 / 3 Plus and MTB. On older Edges (520 Plus, 820, Explore 820, Explore, 530, 830, 1030) the glucose comes in every 5 minutes, not every minute. The 130 and the 130 Plus don't have enough memory for the field.</p>
+        <div class="botones" style="margin-bottom:0"><a class="boton" href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini ↗</a></div>
+        <p class="compat">Got a Hammerhead Karoo? There's also Glucose Dash Mini for Karoo, with just the glucose and its graph: <a href="https://github.com/pablomuelascc/glucose-dash-mini/releases/latest" target="_blank" rel="noopener">download it on GitHub</a> and install it like Glucose Dash (further down, in Install). It installs alongside the full version.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro" id="relojes">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Garmin watches · <span class="beta">BETA</span> · now in the Garmin store</p>
+      <h2>Your glucose, on your wrist too.</h2>
+      <p class="entra">Three free apps for your Garmin watch. You can use one or all three. Pick based on when you want to see it: training, all day, or only when you look for it.</p>
+    </div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Glucose Dash on Garmin watches">
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_campo.jpg" alt="Garmin watch with glucose 142 dropping, change over 5 and 15 minutes and a 3-hour graph" loading="lazy" width="500" height="488"><h3>Watch · full screen</h3><p>In your activity: your glucose, how much it's changed over 5 and 15 minutes, 3 hours of graph, plus low, high and % in range.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_manda.jpg" alt="Watch face with the time 10:42 and glucose 142 in large, dropping" loading="lazy" width="500" height="488"><h3>Watch face · Glucose first</h3><p>Glucose is the biggest thing. The time sits on top.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_anillo.jpg" alt="Watch face with a coloured ring showing the last 3 hours of glucose" loading="lazy" width="500" height="488"><h3>Watch face · 3-hour ring</h3><p>The edge of the watch is your last 3 hours, with the colour of each reading.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_clasica.jpg" alt="Watch face with the time in large, glucose 142, graph and steps" loading="lazy" width="500" height="488"><h3>Watch face · Classic</h3><p>The time in large, the glucose below, the graph and your steps.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_deportiva.jpg" alt="Sport watch face with the time, glucose 142, 72% in range and low 62" loading="lazy" width="500" height="488"><h3>Watch face · Sport</h3><p>Time and glucose on one line, a big graph, % in range and low.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_vistazo.jpg" alt="Watch glance list with glucose 142, dropping 28" loading="lazy" width="500" height="488"><h3>Glance · in the list</h3><p>Your glucose as you scroll through the glances, with whatever watch face you have.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_abierto.jpg" alt="Open glance with glucose 142 and the 3-hour graph" loading="lazy" width="500" height="488"><h3>Glance · when opened</h3><p>The glucose in large and the last 3 hours.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_edge.jpg" alt="Edge with the Glucose Dash glance: glucose 142 and graph" loading="lazy" width="500" height="488"><h3>Glance · on the Edge</h3><p>Also on Edge 540 and newer, without starting an activity.</p></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
+    </div>
+    <div class="tres">
+      <div class="paso">
+        <p class="ceja">For training</p>
+        <h3>Glucose Dash Watch</h3>
+        <p>A data field for any activity: cycling, running, hiking. It vibrates to warn you if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
+        <p class="compat">On the watch: activity settings → Data Screens → choose a field → Connect IQ.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Watch in the store ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">See its page</a></div>
+      </div>
+      <div class="paso">
+        <p class="ceja">For all day</p>
+        <h3>Glucose Dash Face</h3>
+        <p>The time and your glucose with just a look at your wrist. 11 designs, which you switch in the settings (on watches with less memory, 7), and its own always-on display on AMOLED watches that allow it. If you're very low or very high, the whole screen changes colour. It doesn't vibrate, because Garmin doesn't let watch faces do that.</p>
+        <p class="compat">On the watch: press and hold on the watch face and pick it.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Watch face in the store ↗</a><a class="boton linea" href="/en/glucose-dash/esferas/">See the 11 designs</a></div>
+      </div>
+      <div class="paso">
+        <p class="ceja">If you don't want to change your watch face</p>
+        <h3>Glucose Dash Glance</h3>
+        <p>Your glucose in the glance list. You can also log what you eat from there. It also sends it to your Face It watch faces and to others that show data from other apps.</p>
+        <p class="compat">On the watch: go to your glances and add it to the list.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See its page</a></div>
+      </div>
+    </div>
+    <p class="entra nota">Install them from <b>Connect IQ</b> on your phone and choose your source in their settings: Nightscout, LibreLinkUp, Dexcom Share or xDrip+ / Juggluco. Your phone needs to be nearby, with Garmin Connect. On the watch face and the glance, glucose updates every 5 minutes. That's the shortest Garmin allows.</p>
+    <p class="entra nota"><b>Watches:</b> Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, fēnix 7, 8, 9 and E, epix (Gen 2), Enduro 3 and 4, Venu 2, 3, 4, Sq 2 and X1, vívoactive 5 and 6, Instinct 3 AMOLED and more. New since 24 December: Forerunner 70 and Approach S50, S70 and S72. On the fēnix 5 Plus and 6 Pro and the Forerunner 245 Music, 745 and 945, the data field and the watch face work, but not the glance. And only the watch face on the fēnix 6 and 6S, Forerunner 55 and 245, Venu, Venu Sq and vívoactive 4 and 4S. Check the store to see if yours is there.</p>
+    <p class="entra nota">They're new and the screenshots are from the Garmin simulator, with sample data. If you try one on your watch, tell me how it goes at <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
+  </div>
+</section>
+
+<section id="movil">
+  <div class="envol movil-dos">
+    <div class="movil-txt">
+      <p class="ceja">Phone app · Android · in testing on Google Play</p>
+      <h2>And when you get home, what each food you ate did to you.</h2>
+      <p class="entra">It picks up each ride from the Karoo (over your home WiFi) or the Garmin (through Garmin Connect) and saves it only on your phone. No accounts, no servers. It's optional.</p>
+      <div class="m-lista" role="tablist" aria-label="Phone app screens">
+        <button role="tab" aria-selected="true" data-mt="salida"><b>Your ride</b><span>Stats and glucose per km. Tap a meal on the chart to see what it did to you.</span></button>
+        <button role="tab" aria-selected="false" data-mt="mapa"><b>The glucose map</b><span>The route coloured by your glucose, without the start or the end.</span></button>
+        <button role="tab" aria-selected="false" data-mt="comidas"><b>How much each food raises you</b><span>From the one that raises you most to the one that raises you least. Tap one to see its curve.</span></button>
+        <button role="tab" aria-selected="false" data-mt="anio"><b>Your year on the bike</b><span>All your rides, with search and sorted however you like.</span></button>
+      </div>
+      <p class="nota">Sample data. To share, save an image of the ride that hides the start and end of the route. Until it's on Google Play, if you'd like to try it, ask me on <a href="https://www.instagram.com/pablomuelascc/">Instagram</a>.</p>
+    </div>
+    <div class="movil-demo">
+      <p class="llamada" id="pill-m"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg><span>This app works</span></b><small>Tap it: open a meal, look at the map or search for a ride.</small></p>
+      <div class="tel" id="app">
+        <div class="msc" id="msc" aria-label="Glucose Dash phone app working with sample data">
+          <div class="m-bar"><span>10:00</span><span>▮▮▮ 100</span></div>
+          <div class="m-cuerpo" id="m-cuerpo"></div>
+          <nav class="m-nav" aria-label="App menu">
+            <button data-mt="salida" class="on"><i>◉</i>Ride</button><button data-mt="mapa"><i>⌖</i>Map</button><button data-mt="comidas"><i>▤</i>Meals</button><button data-mt="anio"><i>☰</i>My year</button>
+          </nav>
+          <div class="m-share" id="m-share" hidden></div>
+          <span class="dedo" id="dedo-m" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="estado m-estado" id="m-estado">It works. <b>Tap the phone.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Why it's different</p>
+      <h2>Other data fields show you how you're pedalling. This one also shows how your glucose is doing.</h2>
+    </div>
+    <div class="tabla" style="color:var(--tinta)">
+      <table>
+        <thead><tr><th></th><th class="gd">Glucose Dash</th><th>A normal data field</th></tr></thead>
+        <tbody>
+          <tr><td>Power, heart rate and speed in full colour, with zones</td><td class="si gd">Yes</td><td class="si">Yes</td></tr>
+          <tr><td>Big glucose, with colour, arrow and change over 5 and 15 min</td><td class="si gd">Yes</td><td class="no">No</td></tr>
+          <tr><td>Nightscout, LibreLinkUp, Dexcom, xDrip+ or Juggluco</td><td class="si gd">All 5</td><td class="no">No</td></tr>
+          <tr><td>Alerts for low, high, dropping fast and no readings</td><td class="si gd">Yes</td><td class="no">No</td></tr>
+          <tr><td>Log what you eat with one tap</td><td class="si gd">12 buttons</td><td class="no">No</td></tr>
+          <tr><td>What each food did to you after the ride</td><td class="si gd">Phone app</td><td class="no">No</td></tr>
+          <tr><td>Karoo and Garmin</td><td class="si gd">Both</td><td class="no">Usually just one</td></tr>
+          <tr><td>Price</td><td class="si gd">Free</td><td class="no">Many, paid</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="fuentes">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Where it gets glucose from</p>
+      <h2>It works with your sensor.</h2>
+    </div>
+    <div class="fuentes">
+      <div class="fuente"><span class="tag">The one I recommend</span><h3>Nightscout</h3><p>Or Gluroo. The address and your API secret or a token. It also saves your meals.</p></div>
+      <div class="fuente"><span class="tag">FreeStyle Libre</span><h3>LibreLinkUp</h3><p>Email and password of a follower account that has accepted the sensor owner's invitation.</p></div>
+      <div class="fuente"><span class="tag">G6, G7, ONE+</span><h3>Dexcom Share</h3><p>Username, password and region, with Share turned on and at least one follower.</p></div>
+      <div class="fuente"><span class="tag">No internet</span><h3>xDrip+ or Juggluco</h3><p>Turn on the web server in the phone app and your glucose goes straight to the device.</p></div>
+    </div>
+    <p class="nota">LibreLinkUp and Dexcom Share aren't official for this and are read-only: their owners can change them. Your passwords only go to the service you choose, never to me. More in <a href="/en/glucose-dash/privacidad/">privacy</a>.</p>
+    <p class="nota">Do you use another GPS or watch (Wahoo, Apple Watch, Amazfit, Xiaomi…)? In <a href="/en/glucosa-gps/">my guide</a> I tell you how to see your glucose on yours.</p>
+  </div>
+</section>
+
+<section id="instalar" style="padding-top:0">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Install</p>
+      <h2>Ready to ride in five minutes.</h2>
+    </div>
+    <div class="instalar">
+      <div class="paso" id="karoo">
+        <h3>Hammerhead Karoo</h3>
+        <p class="compat">It's not in any store: it's an APK file you install by hand once.</p>
+        <ol>
+          <li>Download <b>app-release.apk</b> from the <a href="https://github.com/pablomuelascc/glucose-dash/releases/latest" target="_blank" rel="noopener">latest release on GitHub</a>, on your phone or computer.</li>
+          <li><b>From your phone (the easiest way):</b> with the Karoo paired, open the <b>Hammerhead Companion</b> app, go to the option to install an app (<i>Sideload</i>) and pick the APK. In a minute it's on your Karoo.</li>
+          <li><b>Or from your computer:</b> on the Karoo, go to Settings → About and tap “Build number” several times to turn on developer mode. Turn on USB debugging, connect it with the cable and type <code>adb install app-release.apk</code>.</li>
+          <li>That's it. The Karoo itself tells you about new versions: you don't have to download anything again.</li>
+        </ol>
+      </div>
+      <div class="paso" id="garmin">
+        <h3>Garmin Edge</h3>
+        <ol>
+          <li>On your phone, open the <b>Connect IQ</b> store and install both fields: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> and <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food</a>. If you just want glucose on your usual screens, <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</li>
+          <li>Garmin Connect sends them to the Edge when it syncs.</li>
+        </ol>
+        <p class="compat">Edge 1040, 1050, 1060, 840, 850, Explore 2 and Explore 3 / 3 Plus. Not the 540 or the 550, because they work with buttons: for those, and for older Edge units, there's <a href="#mini">Glucose Dash Mini</a>. Glucose and meals are saved in the FIT file and you can see them later in intervals.icu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="primeros" style="padding-top:0">
+  <div class="envol">
+    <div class="cab">
+      <p class="ceja">Getting started</p>
+      <h2>You've got it. Here's what to do.</h2>
+    </div>
+    <div class="instalar">
+      <div class="paso">
+        <h3>On the Karoo</h3>
+        <ol>
+          <li>Open <b>Glucose Dash</b> in the Karoo's app list, go to <b>Glucose</b> and choose your source:
+            <ul>
+              <li><b>Nightscout:</b> the address and your API secret, or a token with <i>readable</i> and <i>careportal</i> permissions.</li>
+              <li><b>LibreLinkUp:</b> email and password of a follower account that has accepted the invitation.</li>
+              <li><b>Dexcom Share:</b> username, password and region, with Share turned on and at least one follower.</li>
+              <li><b>xDrip+ or Juggluco:</b> you don't type anything; the Karoo reads the phone through its WiFi hotspot. In xDrip+ turn on “xDrip Web Service” and “Open Web Service”; in Juggluco, “Web server”.</li>
+            </ul>
+            If all goes well, “Right now” shows you your latest reading.</li>
+          <li>In <b>Food</b>, enter the name, the serving and the grams of carbs for your 6 foods (12 with Food 2).</li>
+          <li>Edit a ride profile and add the fields. This is how I set mine up:
+            <ul><li>Page 1: <b>Glucose Dash</b>, the main field, full screen.</li><li>Pages 2 and 3: <b>Food</b> (1-6 and 7-12), each one alone on its page.</li><li>Page 4: the <b>Meal history</b>.</li></ul>
+            You can put the standalone <b>Glucose</b> field on any other screen.</li>
+          <li>In the main field, <b>Settings → Panels</b>: choose which ones show and in what order. New ones appear at the end of the list.</li>
+          <li>In <b>Glucose → Ride alerts</b>, turn on the ones for low, high, falling fast and no readings. The eating one goes off after 40 minutes without anything.</li>
+        </ol>
+        <h4>If you have the phone app (Android, in testing)</h4>
+        <p>On the Karoo, <b>Settings → Phone</b> gives you a 6-digit code. On your phone, choose “Your GPS: Karoo” and type it in. Your rides go to your phone over your home WiFi, and the phone sends back to the Karoo what it has learnt about your foods for the Eat panel.</p>
+      </div>
+      <div class="paso">
+        <h3>On the Garmin Edge</h3>
+        <ol>
+          <li>On your phone, open <b>Garmin Connect</b> → your Edge → Activities &amp; Apps → Data Fields → <b>Glucose Dash</b> → Settings.</li>
+          <li>Choose your glucose source (the same four as on the Karoo) and the panels you want to see.</li>
+          <li>On the Edge: activity profile → Data Screens → add a <b>1-field</b> screen → Connect IQ → <b>Glucose Dash</b>.</li>
+          <li>Do the same with <b>Glucose Dash Food</b> on another 1-field screen, with your foods and your source in its settings. The Mini has its own settings too.</li>
+          <li>Keep your phone nearby with Garmin Connect: the glucose reaches the Edge through your phone.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="sanitario"><b>It's not a medical device.</b> It shows your sensor data for information only. Don't make treatment decisions with it: always check your sensor, your meter or the official app.</div>
+  </div>
+</section>
+
+<section id="dudas" style="padding-top:0">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Questions</p><h2>What you ask me most.</h2></div>
+    <div class="dudas">
+      <h3>Before you install</h3>
+      <details><summary>Does it work on my GPS?</summary><p>On Garmin, <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> and <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Food</a> work on the Edge 840, 850, 1040, 1050, 1060, Explore 2 and Explore 3 / 3 Plus. <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a> works on those and also on the 520 Plus, 530, 540, 550, 820, 830, 1030 / 1030 Plus / Bontrager, Explore, Explore 820 and MTB. It's not possible on the Edge 1000, 130 or 130 Plus. On the Hammerhead Karoo both work: the full one and the Mini.</p></details>
+      <details><summary>And on a Garmin watch (Forerunner, fēnix, Venu…)?</summary><p>Yes, it's just come out. <a href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Glucose Dash Watch</a> is a data field for your activities, <a href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Glucose Dash Face</a> shows it all day next to the time and <a href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glucose Dash Glance</a> puts it in your glance list. They work on the Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, and on lots of fēnix, epix, Enduro and Venu models; check the store to see if yours is there. <a href="#relojes">See all three here</a>. They're new: if something doesn't work, let me know.</p></details>
+      <details><summary>Does it work with Bryton, Wahoo, iGPSPORT, Magene or Coospo?</summary><p>No, those GPS units don't let you install other people's apps. What you can do is have them mirror your phone notifications, with an app that sends you your glucose as an alert. Check the options for yours in the <a href="/en/glucosa-gps/">guide to glucose on your GPS</a>.</p></details>
+      <details><summary>Which one do I install: Glucose Dash, Mini or Food?</summary><p>If you already have your data screens and just want to see your glucose, go for the Mini: it's the simplest and you switch screens as usual, with the buttons. If you want power, heart rate, glucose and panels on a single touch screen, Glucose Dash. And Food is separate, for logging what you eat: you can use it with either of the two.</p></details>
+      <details><summary>Does it work if I have an iPhone?</summary><p>Yes. On Garmin and Karoo it works the same with an iPhone: with LibreLinkUp, Dexcom Share or Nightscout. The only things that are Android only are the phone app, the one that shows you what each food did to you, and reading directly from xDrip+ or Juggluco.</p></details>
+      <details><summary>Does the sensor connect straight to the GPS, without the phone?</summary><p>No. The sensor talks to your phone, and the phone passes the glucose to the GPS. So take your phone with you. On the Karoo, if it has its own SIM or WiFi, it can also read it from the internet.</p></details>
+      <h3>Your sensor</h3>
+      <details><summary>I have a FreeStyle Libre, what do I choose?</summary><p>Choose <b>LibreLinkUp</b>, which is a different app from LibreLink. In LibreLink, under Connect, invite a LibreLinkUp account; open LibreLinkUp, accept the invitation and the terms, and check you can see your glucose there. In the Glucose Dash settings, enter the email and password of that LibreLinkUp account.</p></details>
+      <details><summary>I use xDrip4iOS on my iPhone</summary><p>You need Nightscout, which is your own website where your readings are stored. Turn on uploading to Nightscout in xDrip4iOS and, in Glucose Dash, choose Nightscout with the same address and key. If you don't have one, there are paid services that set it up for you.</p></details>
+      <details><summary>I have a Medtronic pump or sensor</summary><p>There's no direct connection, but there is a way with a CareLink follower account. On iPhone, the Guardian Monitor app uploads it to Nightscout, and Glucose Dash reads it from there. On Android, xDrip+ has the “CareLink Follower” source, and in Glucose Dash you choose xDrip+. I don't use it myself; the Guardian Monitor option works for one of my followers.</p></details>
+      <h3>Getting it running</h3>
+      <details><summary>On Garmin, where do I put it? It won't let me add it as just another field</summary><p>You set it up from the Edge: activity profile → Data Screens → pick a screen and a slot → Connect IQ → Glucose Dash. The full one and Food need a screen with <b>just 1 field</b>. The Mini fits in any slot.</p></details>
+      <details><summary>I've installed it and nothing shows up</summary><p>It's almost always the source: it comes set to Nightscout. In Garmin Connect, go into the app settings, choose yours and fill in its details. Then wait: the first reading can take up to 5 minutes. If it still doesn't show, unpair the Edge from your phone and pair it again.</p></details>
+      <details><summary>I get error -101 or -300</summary><p><b>-101</b>: Garmin Connect is busy or asleep; open it on your phone and remove its battery restrictions. <b>-300</b>: the phone is taking too long to reply; if you use xDrip+ or Juggluco, check the web server is turned on. It often fixes itself in a few minutes.</p></details>
+      <h3>On the ride</h3>
+      <details><summary>Why does the glucose stop coming through at times?</summary><p>It's usually the signal. With LibreLinkUp, Dexcom or Nightscout the reading goes over the internet, and in the mountains it drops out; when the signal comes back, so does the glucose. With xDrip+ or Juggluco on Android you don't need internet.</p></details>
+      <details><summary>How often does it update?</summary><p>It checks every minute, and every 5 on older Edges. But your sensor is in charge: Dexcom, for example, gives a reading every 5 minutes. Always check the “N min ago”.</p></details>
+      <details><summary>How do I log what I eat?</summary><p>With Glucose Dash Food, on another GPS screen: tap the food and it gets added. You set the names and grams in the settings. On the Karoo it's included in Glucose Dash.</p></details>
+      <h3>The phone app</h3>
+      <details><summary>How do I get it?</summary><p>For now it's Android only and in testing on Google Play. Send me the email of your Google account on Instagram (@pablomuelascc) and I'll add you. Then open the link I send you in your browser, not inside Instagram, tap “Become a tester” and download it. If it doesn't show up, wait about 15 minutes.</p></details>
+      <details><summary>I use Garmin and my ride doesn't reach my phone</summary><p>It's a bug I'm looking into: it happens to several people. In the meantime, update the apps on the Edge and leave the phone app open, with the Edge nearby and Glucose Dash on screen: that's when the data gets sent. Your ride isn't lost, it's still in Garmin Connect with the glucose. If it came through with 0 km and 0 m of climbing, that was my bug: it's fixed in Glucose Dash 1.2.0 and Mini 1.1.0, for new rides.</p></details>
+      <h3>More questions</h3>
+      <details><summary>My glucose doesn't show up</summary><p>First check your source works on your phone (that your Nightscout, LibreLinkUp or Dexcom has recent readings). On the Garmin, keep your phone close with Garmin Connect open in the background. On the Karoo, from 1.0.5, tap “Test connection” in the glucose settings and it tells you what's wrong. If 10 minutes go by with no readings, the app warns you.</p></details>
+      <details><summary>I get “LibreLinkUp: log out of its app and log back in”</summary><p>Update the app: from Glucose Dash 1.1.3, Food 1.0.4 and Mini 1.0.6 on Garmin, and 1.0.4 on the Karoo, it gets in even if Abbott asks for a new version of LibreLinkUp. If it keeps happening, log out of LibreLinkUp on your phone, log back in and accept the terms if it asks.</p></details>
+      <details><summary>Does it use a lot of battery?</summary><p>It asks for one reading a minute, like any data field with internet (with Mini on older Edges, one every 5 minutes).</p></details>
+      <details><summary>How much does it cost?</summary><p>Nothing. It's in beta: if something goes wrong, tell me and I'll fix it. And if something's missing, <a href="#propuestas">suggest it</a>.</p></details>
+      <details><summary>What if I don't use Nightscout?</summary><p>With LibreLinkUp, which doesn't let you write anything, your food stays in the ride file and, with the phone app, next to each ride.</p></details>
+      <details><summary>Does it work with Dexcom One+?</summary><p>Yes. In the Dexcom app, turn on Share and add at least one follower. In Glucose Dash choose “Dexcom Share”, with the username and password of the person wearing the sensor, and the region outside the United States.</p></details>
+      <details><summary>I get “LibreLinkUp: too much data” or “the entry doesn't fit on this device”</summary><p>It happens on older Edges (520 Plus, 820, Explore, 530, 830 and 1030) and on some older watches, which have very little memory for this. Update the app and, if your LibreLinkUp follows several people, use an account that follows just one. If you still get it, it's down to the app, not your account: send me a photo of the message, I'm working on it.</p></details>
+      <details><summary>How do I know if I have the latest version on my Garmin?</summary><p>The Garmin doesn't show the number. Open the Connect IQ app on your phone and look for Glucose Dash: if it says “Update”, there's a newer one. Then sync your Edge.</p></details>
+    </div>
+    <p class="nota">Is your question about the sensor, eating on the bike or lows? It's in <a href="/en/preguntas/">everything you ask me about diabetes and the bike</a>.</p>
+  </div>
+</section>
+
+<section id="propuestas" style="padding-top:0">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Your suggestions</p><h2>What would you improve?</h2>
+      <p class="entra">I make Glucose Dash myself, and lots of things have come from what you tell me. Tell me what's missing, what gets in your way or what you'd like to see while you pedal. I read them all.</p></div>
+    <form class="propon" id="propon">
+      <label>Where do you use it?
+        <select name="donde"><option value="En general">In general</option><option value="Hammerhead Karoo">Hammerhead Karoo</option><option value="Garmin Edge">Garmin Edge</option><option value="Reloj Garmin">Garmin watch</option><option value="App del móvil (Android)">Phone app (Android)</option><option value="Aún no la uso">I don't use it yet</option></select></label>
+      <label>Your suggestion
+        <textarea name="idea" required minlength="10" maxlength="1000" placeholder="For example: being able to see the glucose number bigger"></textarea></label>
+      <label>Your Instagram or email <small>Optional, in case I need to ask you something. Only I see it.</small>
+        <input name="contacto" maxlength="80" autocomplete="off" placeholder="@your_username"></label>
+      <label class="trampa" aria-hidden="true">Don't fill this in <input name="web" tabindex="-1" autocomplete="off"></label>
+      <button class="boton" type="submit">Send my suggestion</button>
+      <p class="estado" role="status" aria-live="polite" hidden></p>
+      <p class="aviso">It reaches me through a Google form. Don't write health data or passwords. <a href="/en/glucose-dash/privacidad/#propuestas">What I do with what you send</a>. If it's a bug, better tell me on Instagram, <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>, with a photo of the screen.</p>
+    </form>
+  </div>
+</section>
+<script>
+(function(){
+  var FORM={"url": "https://docs.google.com/forms/d/e/1FAIpQLScFBKkM44WvJ5UhWHWuy4QMLGbwJVffXJYrPt8Nmcumi_RNcA/formResponse", "e": {"sensor": "entry.1026453143", "modelo": "entry.1618550381", "ok": "entry.363465425", "app": "entry.762181683"}},f=document.getElementById("propon"),est=f.querySelector(".estado"),b=f.querySelector("button");
+  function di(t){est.textContent=t;est.hidden=false}
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var idea=f.idea.value.trim(),c=f.contacto.value.trim();
+    if(idea.length<10){di("Tell me a bit more, one sentence is fine.");f.idea.focus();return}
+    if(f.web.value){di("Got it!");return}
+    var d=new URLSearchParams();
+    d.append(FORM.e.sensor,"Glucose Dash");d.append(FORM.e.modelo,f.donde.value);d.append(FORM.e.ok,"propuesta");
+    d.append(FORM.e.app,idea+(c?" · contacto: "+c:""));
+    b.disabled=true;di("Sending…");
+    fetch(FORM.url,{method:"POST",mode:"no-cors",body:d}).then(function(){
+      f.reset();di("Sent! Thanks for helping me make it better.");
+    }).catch(function(){di("It couldn't be sent. Check your connection and try again: your text is still there.")}).then(function(){b.disabled=false});
+  });
+})();
+</script>
+
+<section class="oscuro cierre">
+  <div class="envol">
+    <p class="ceja">Free · beta</p>
+    <h2>Your next ride, watching your glucose.</h2>
+    <div class="botones">
+      <a class="boton" href="#karoo">Install on the Karoo</a> <a class="boton linea" href="#garmin">Install on the Garmin</a> <a class="boton linea" href="https://www.instagram.com/pablomuelascc/">Follow me on Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="envol"><p><a href="/en/glucosa-gps/libre-garmin/">Libre on the Garmin</a> · <a href="/en/glucosa-gps/libre-karoo/">Libre on the Karoo</a></p>
+    <p>Made by Pablo Muelas, @pablomuelascc: cycling with type 1 diabetes.</p>
+    <p>The Karoo app is based on <a href="https://github.com/mschache/pangu-dash">Pangu Dash</a>, which is open source (Apache 2.0 licence). Glucose Dash is not an official app of Pangu Dash, Hammerhead or Garmin.</p>
+    <ul>
+      <li><a href="https://www.instagram.com/pablomuelascc/">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@pablomuelascc">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@pablomuelascc">TikTok</a></li>
+      <li><a href="https://www.strava.com/athletes/92446924">Strava</a></li>
+      <li><a href="/en/glucose-dash/privacidad/">App privacy</a></li>
+      <li><a href="/en/">pablomuelas.cc</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var scr=$("scr"); if(!scr) return;
+  var FTP=237, HRMAX=190;
+  var ZP=[["Z1","#7fe3c4"],["Z2","#19c39a"],["Z3","#ffe600"],["Z4","#ff8a5c"],["Z5","#ff5a3c"],["Z6","#e0201b"],["Z7","#c026d3"]];
+  function zonaP(p){var f=p/FTP;return f<.55?0:f<.75?1:f<.9?2:f<1.05?3:f<1.2?4:f<1.5?5:6}
+  function zonaH(h){var f=h/HRMAX;return f<.6?0:f<.7?1:f<.8?2:f<.9?3:4}
+  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g<=180?"#00c46a":"#ffd400"}
+  function r(a,b){return a+Math.random()*(b-a)}
+  function fmtT(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+  function hhmm(d){return (d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
+  function coma(v,n){return v.toFixed(n)}
+
+  /* estado de la salida simulada */
+  var S={t:5833,km:48.25,p:205,pt:220,hr:142,v:31.2,cad:90,kcal:1415,asc:864,m:"glu",panel:0,
+         g:128,s:-.3,fuerza:0,sin:0,edad:1,ef:[],flags:{},pH:[],tz:[13*60,27*60,20*60,16*60,10*60,4*60,60],
+         best:{5:758,60:427,300:289,1200:242},tomas:[],pulsos:[],reloj:new Date()};
+  S.reloj.setHours(10,42,0,0);
+  /* 3 horas de glucosa de ejemplo, una lectura por minuto */
+  var hist=[];(function(){for(var i=0;i<180;i++){var x=i/179;hist.push(Math.round(118+38*Math.exp(-Math.pow((x-.22)/.1,2))-10*Math.sin(x*6)+ (x>.8?(x-.8)*40:0)))}hist[179]=S.g})();
+  for(var i=0;i<300;i++)S.pH.push(Math.round(r(160,250)));
+
+  function trend(n){var k=hist.length-1-n;return k>=0?S.g-hist[k]:0}
+  function pend(){return trend(15)/15}
+  function angulo(){var s=pend();return s>2?-90:s>1?-45:s>-1?0:s>-2?45:90}
+
+  /* --- pitido --- */
+  var ac=null;
+  function pita(n){
+    if(!$("d-sonido").checked)return;
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      for(var i=0;i<(n||2);i++){var o=ac.createOscillator(),gn=ac.createGain(),t0=ac.currentTime+i*.22;
+        o.frequency.value=1046;o.type="square";gn.gain.setValueAtTime(.0001,t0);gn.gain.exponentialRampToValueAtTime(.12,t0+.01);gn.gain.exponentialRampToValueAtTime(.0001,t0+.15);
+        o.connect(gn).connect(ac.destination);o.start(t0);o.stop(t0+.16)}}catch(e){}
+  }
+  /* --- avisos --- */
+  var tAl=null;
+  function aviso(tit,sub,color){
+    var a=$("d-alerta");a.style.setProperty("--ac",color);$("d-aT").textContent=tit;$("d-aS").textContent=sub;a.hidden=false;
+    pita(color==="#00c46a"?1:3);clearTimeout(tAl);tAl=setTimeout(function(){a.hidden=true},7000);
+  }
+  $("d-alerta").onclick=function(){this.hidden=true};
+
+  /* --- glucosa: un «minuto» simulado cada 2 s --- */
+  function minutoGlucosa(){
+    if(S.sin>0)return;
+    var obj=S.fuerza>0?-3.3:((118-S.g)*.03-.35);
+    if(S.fuerza>0)S.fuerza--;
+    S.s+=(obj-S.s)*.3+r(-.5,.5);
+    var extra=0;S.ef.forEach(function(e){if(e.ini<=0&&e.dur>0){extra+=e.tot/20;e.dur--}e.ini--});
+    S.g=Math.max(42,Math.min(280,S.g+S.s+extra));
+    hist.push(Math.round(S.g));hist.shift();
+    var g=Math.round(S.g),sl=pend(),F=S.flags;
+    if(g<70&&!F.baja){F.baja=1;F.bajando=1;aviso("Low · "+g,"Below 70 mg/dL.","#ff5a3c")}
+    else if(g>=70&&sl<-1&&(g-70)/-sl<=20&&!F.bajando){F.bajando=1;aviso("Dropping: 70 in ~"+Math.max(1,Math.round((g-70)/-sl))+" min","15 min trend: "+Math.round(trend(15))+" mg/dL.","#ff8a3d")}
+    if(g>180&&!F.alta){F.alta=1;aviso("High · "+g,"Above 180 mg/dL.","#ffd400")}
+    if(g>88&&sl>-.5){F.baja=0;F.bajando=0}
+    if(g<170)F.alta=0;
+  }
+
+  /* --- un segundo de la salida --- */
+  function segundo(){
+    S.t++;S.reloj=new Date(S.reloj.getTime()+1000);
+    if(S.t%14===0)S.pt=[150,175,200,215,240,260,300,330][Math.floor(Math.random()*8)];
+    S.p=Math.max(0,Math.round(S.p+(S.pt-S.p)*.3+r(-14,14)));
+    S.hr+=(98+.26*S.p-S.hr)*.08;S.v=Math.max(8,19+S.p*.055+r(-.6,.6));S.cad=Math.round(r(85,95));
+    S.km+=S.v/3600;S.kcal+=S.p/1000;S.asc+=S.p>240?.3:0;
+    S.pH.push(S.p);if(S.pH.length>1200)S.pH.shift();
+    S.tz[zonaP(S.p)]++;
+    [5,60,300].forEach(function(n){if(S.pH.length>=n){var a=0;for(var k=S.pH.length-n;k<S.pH.length;k++)a+=S.pH[k];a=Math.round(a/n);if(a>S.best[n])S.best[n]=a}});
+    if(S.sin>0){S.sin--;S.edad=Math.min(10,S.edad+2);if(S.sin===0){S.edad=1;aviso("Glucose back","Readings are coming in again.","#00c46a")}}
+    if(S.t%2===0)minutoGlucosa();
+    pinta();
+  }
+
+  /* --- dibujo --- */
+  var vista="v-principal";
+  var PAN=["RIDE","GLUCOSE","EFFORT","TIME","ANALYSIS"];
+  function tile(lab,val,uni,col){return '<small>'+lab+'</small><b>'+val+'</b><em>'+uni+'</em>'}
+  function pinta(){
+    var g=Math.round(S.g),cg=colG(g),zc;
+    $("d-hora").textContent=hhmm(S.reloj);
+    if(S.m==="glu"){zc=cg}
+    else if(S.m==="hr"){zc=ZP[zonaH(S.hr)][1]}
+    else zc=ZP[zonaP(S.p)][1];
+    scr.style.setProperty("--zc",S.m==="glu"?cg:zc);
+    [].forEach.call(document.querySelectorAll("[data-glu]"),function(e){e.textContent=S.sin?"—":g;e.style.color=cg});
+    [].forEach.call(document.querySelectorAll("[data-fle]"),function(e){e.style.transform="rotate("+angulo()+"deg)";e.style.color=cg});
+    document.querySelectorAll(".fcab").forEach(function(e){e.style.background="color-mix(in srgb,"+cg+" 20%,#000)"});
+    if(vista!=="v-principal")return;
+    var num,uni,capl,capv,z=null,zn=0,t1,t2;
+    if(S.m==="glu"){num=S.sin?"—":g;uni="mg/dL";capl="LAST READ";capv=S.edad+" min";
+      t1=tile("5 min",(trend(5)>0?"+":"")+Math.round(trend(5)),"mg/dL");t2=tile("15 min",(trend(15)>0?"+":"")+Math.round(trend(15)),"mg/dL")}
+    else if(S.m==="pot"){num=S.p;uni="W";zn=zonaP(S.p);z=ZP[zn][0];capl="FTP · AVG";capv=Math.round(S.p/FTP*100)+"% 198W";
+      t1=tile("Cadence",S.cad,"rpm");t2=tile("Heart rate",Math.round(S.hr),"ppm")}
+    else if(S.m==="vel"){num=coma(S.v,1);uni="km/h";zn=zonaP(S.p);z=ZP[zn][0];capl="AVG · MAX";capv="31,0 61,9";
+      t1=tile("Power",S.p,"W");t2=tile("Heart rate",Math.round(S.hr),"ppm")}
+    else{num=Math.round(S.hr);uni="ppm";zn=zonaH(S.hr);z="Z"+(zn+1);capl="MAX · AVG";capv=Math.round(S.hr/HRMAX*100)+"% 146";
+      t1=tile("Power",S.p,"W");t2=tile("Speed",coma(S.v,1),"km/h")}
+    $("d-num").textContent=num;$("d-uni").textContent=uni;$("d-capl").textContent=capl;$("d-capv").textContent=capv;
+    $("d-t1").innerHTML=t1;$("d-t2").innerHTML=t2;
+    $("d-t1").style.setProperty("--tc",S.m==="glu"?cg:"#19c39a");$("d-t2").style.setProperty("--tc",S.m==="glu"?cg:"#ff5a3c");
+    $("d-ztag").hidden=!z;$("d-ladder").hidden=!z;$("d-flecha").style.display=z?"none":"";
+    if(z){$("d-ztag").textContent=z;var L="";var nz=S.m==="hr"?5:7;for(var k=nz-1;k>=0;k--){var c=S.m==="hr"?["#7fe3c4","#19c39a","#ffe600","#ff8a5c","#ff3b30"][k]:ZP[k][1];L+='<i style="background:'+(k<=zn?c:"#3a3d44")+'"></i>'}$("d-ladder").innerHTML=L}
+    else $("d-flecha").style.transform="rotate("+angulo()+"deg)";
+    [].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.dataset.m===S.m)});
+    $("d-ptit").textContent=PAN[S.panel];$("d-pnum").textContent=(S.panel+1)+"/5";
+    $("d-pan").innerHTML=panel(S.panel);
+  }
+  function svgGlucosa(){
+    var W=300,H=96,lo=40,hi=260,pts=[];
+    function y(v){return (H-6-(v-lo)/(hi-lo)*(H-12)).toFixed(1)}
+    for(var k=0;k<hist.length;k+=5)pts.push([k/(hist.length-1)*(W-26)+2,hist[k]]);
+    pts.push([W-24,Math.round(S.g)]);
+    var s='<svg viewBox="0 0 '+W+' '+(H+12)+'"><rect x="2" y="'+y(180)+'" width="'+(W-26)+'" height="'+(y(70)-y(180))+'" fill="#0e3a24" opacity=".6"/>'+
+      '<line x1="2" x2="'+(W-24)+'" y1="'+y(180)+'" y2="'+y(180)+'" stroke="#ffd400" stroke-dasharray="3 3" stroke-width="1"/><line x1="2" x2="'+(W-24)+'" y1="'+y(70)+'" y2="'+y(70)+'" stroke="#ff5a3c" stroke-dasharray="3 3" stroke-width="1"/>'+
+      '<text x="'+(W-2)+'" y="'+(+y(180)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">180</text><text x="'+(W-2)+'" y="'+(+y(70)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">70</text>'+
+      '<polyline fill="none" stroke="#00c46a" stroke-width="2" points="'+pts.map(function(p){return p[0].toFixed(1)+","+y(p[1])}).join(" ")+'"/>';
+    pts.forEach(function(p,i){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+y(p[1])+'" r="'+(i===pts.length-1?3.6:2)+'" fill="'+colG(p[1])+'"'+(i===pts.length-1?' stroke="#fff" stroke-width="1.5"':'')+'/>'});
+    s+='<text x="2" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-3 H</text><text x="'+((W-26)/3)+'" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-2 H</text><text x="'+((W-26)*2/3)+'" y="'+(H+10)+'" fill="#9aa2ad" font-size="10">-1 H</text><text x="'+(W-24)+'" y="'+(H+10)+"\" fill=\"#9aa2ad\" font-size=\"10\" text-anchor=\"middle\">NOW<\/text><\/svg>";
+    return s;
+  }
+  function panel(i){
+    if(i===0){var falta=95-S.km;return '<div class="g2">'+
+      "<div class=\"pt\" style=\"--tc:#a970ff\"><small>Time<\/small><b>"+fmtT(S.t)+'</b><div class="barrita"><i style="width:'+Math.min(100,S.t/9000*100)+'%"></i></div></div>'+
+      "<div class=\"pt\" style=\"--tc:#4aa3ff\"><small>Distance · to go "+coma(Math.max(0,falta),1)+'</small><b>'+coma(S.km,2)+'</b><em>km</em><div class="barrita"><i style="width:'+Math.min(100,S.km/95*100)+'%"></i></div></div>'+
+      "<div class=\"pt\" style=\"--tc:#19c39a\"><small>Cadence<\/small><b>"+S.cad+'</b><em>rpm</em></div>'+
+      "<div class=\"pt\" style=\"--tc:#ff9a3d\"><small>Calories<\/small><b>"+Math.round(S.kcal)+'</b><em>kcal</em></div></div>'}
+    if(i===1){var mn=Math.min.apply(0,hist),mx=Math.max.apply(0,hist),av=Math.round(hist.reduce(function(a,b){return a+b},0)/hist.length),
+      en=Math.round(hist.filter(function(v){return v>=70&&v<=180}).length/hist.length*100);
+      return "<div class=\"fila4\"><div><small>MIN<\/small><b>"+mn+"<\/b><\/div><div><small>MAX<\/small><b>"+mx+"<\/b><\/div><div><small>AVG<\/small><b>"+av+"<\/b><\/div><div><small>IN RANGE %<\/small><b>"+en+'</b></div></div><div class="caja">'+svgGlucosa()+'</div>'}
+    if(i===2){var b="",n=30,arr=S.pH.slice(-300);for(var k=0;k<n;k++){var a=0;for(var j=k*10;j<k*10+10;j++)a+=arr[j]||0;a/=10;var hgt=Math.min(70,a/400*70);b+='<rect x="'+(k*10+1)+'" y="'+(72-hgt)+'" width="8" height="'+hgt+'" fill="'+ZP[zonaP(a)][1]+'"/>'}
+      return '<div class="caja" style="margin-top:0"><svg viewBox="0 0 300 74"><line x1="0" x2="300" y1="'+(72-FTP/400*70)+'" y2="'+(72-FTP/400*70)+'" stroke="#fff" stroke-dasharray="3 3" opacity=".6"/>'+b+'</svg></div>'+
+        "<div class=\"fila4\" style=\"margin-top:2cqw\"><div><small>W' kJ<\/small><b>13.4<\/b><\/div><div><small>GRADIENT %<\/small><b>"+coma(S.p/60,1)+'</b></div><div><small>VAM m/h</small><b>'+Math.round(S.p*4.4)+"<\/b><\/div><div><small>CLIMBING m<\/small><b>"+Math.round(S.asc)+'</b></div></div>'}
+    if(i===3){return '<div class="g2"><div class="pt" style="--tc:#00c46a;display:grid;place-items:center"><svg viewBox="0 0 100 100" style="width:80%"><circle cx="50" cy="50" r="44" fill="none" stroke="#3a3d44" stroke-width="3"/><path d="M50 14 58 30 42 30z" fill="#9aa2ad"/><path d="M50 22 66 66 50 56 34 66z" fill="#00c46a" transform="rotate(-20 50 50)"/></svg></div>'+
+      "<div style=\"display:grid;gap:1.6cqw;grid-auto-rows:1fr\"><div class=\"pt\" style=\"--tc:#00c46a\"><small>Tailwind<\/small><b style=\"color:#00c46a\">17<\/b><em>km/h<\/em><\/div><div class=\"pt\" style=\"--tc:#4aa3ff\"><small>Rain · gusts<\/small><b>20%<\/b><em>30 km/h<\/em><\/div><div class=\"pt\" style=\"--tc:#ff9a3d\"><small>Temperature<\/small><b>19°<\/b><em>22° at 13h<\/em><\/div><\/div><\/div>"}
+    var tot=S.tz.reduce(function(a,b){return a+b},0),z="";
+    S.tz.forEach(function(v,k){z+='<div><span>Z'+(k+1)+'</span><i style="background:'+ZP[k][1]+';width:'+Math.max(2,v/tot*100*2.2).toFixed(0)+'%"></i><span>'+Math.round(v/60)+' min</span></div>'});
+    var np=204+Math.round((S.best[300]-289)/4),ifv=np/FTP;
+    return '<div class="fila4"><div><small>5S W</small><b>'+S.best[5]+'</b></div><div><small>1M W</small><b>'+S.best[60]+'</b></div><div><small>5M W</small><b>'+S.best[300]+'</b></div><div><small>20M W</small><b>'+S.best[1200]+'</b></div></div>'+
+      '<div class="zonas">'+z+'</div><div class="fila4" style="margin-top:1.6cqw"><div><small>NP W</small><b>'+np+'</b></div><div><small>TSS</small><b>'+Math.round(S.t/3600*ifv*ifv*100)+'</b></div><div><small>IF</small><b>'+coma(ifv,2)+"<\/b><\/div><div><small>WORK kJ<\/small><b>"+Math.round(S.kcal)+'</b></div></div>';
+  }
+
+  /* --- comidas --- */
+  var COM=[{n:"Guava bar",r:"1 pc",g:22,c:"#e8527a"},{n:"Gummies",r:"2 pcs",g:9.5,c:"#aa6ef5"},{n:"Gel 2:1",r:"1 gel",g:30,c:"#ff7a3d"},
+           {n:"Gel 45",r:"1 gel",g:45,c:"#ffbe1e"},{n:"Salty Bar",r:"1 bar",g:28,c:"#6ec8ff"},{n:"Other",r:"each tap",g:10,c:"#cdcdcd"}];
+  var cuenta=[0,0,0,0,0,0];
+  function gtxt(v){return Math.abs(v-Math.round(v))<.05?String(Math.round(v)):coma(v,1)}
+  function pintaBotones(){
+    $("d-botonera").innerHTML=COM.map(function(c,i){return '<button class="comida" data-i="'+i+'" style="--c:'+c.c+'"><span class="nom">'+c.n+'</span><span class="rac">'+c.r+'</span><span class="gr">+'+gtxt(c.g)+'<em>g</em></span>'+(cuenta[i]?'<span class="x">×'+cuenta[i]+'</span>':'')+'</button>'}).join("");
+  }
+  function pintaComidas(){
+    var tot=S.tomas.reduce(function(a,t){return a+t.g},0),ult=S.tomas[S.tomas.length-1];
+    [].forEach.call(document.querySelectorAll("[data-hc]"),function(e){e.innerHTML=gtxt(tot)+"<em>g</em>"});
+    [].forEach.call(document.querySelectorAll("[data-ult]"),function(e){e.textContent=ult?"last: "+ult.n+" "+gtxt(ult.g)+" g":"nothing yet"});
+    [].forEach.call(document.querySelectorAll("[data-ntomas]"),function(e){e.textContent=S.tomas.length+(S.tomas.length===1?" intake":" intakes")});
+    var d=$("d-deshacer"),p=S.pulsos[S.pulsos.length-1];d.disabled=!p;d.textContent=p?"Undo · "+COM[p.i].n+" "+gtxt(COM[p.i].g)+" g":"Undo";
+    var L=S.tomas.slice().reverse().slice(0,4);
+    $("d-hlista").innerHTML=L.length?L.map(function(t){return '<div class="hfila'+(t.borrar?" borrar":"")+'" style="--c:'+t.c+'"><div class="q"><b>'+t.n+(t.borrar?" · Delete?":"")+'</b><small>'+(t.borrar?"Tap again to delete":t.hora+" · km "+coma(t.km,1))+'</small></div><span class="g">'+gtxt(t.g)+'<em>g</em></span><button class="del" data-id="'+t.id+"\">Delete<\/button><\/div>"}).join(""):"<p class=\"hvacio\">You haven't eaten anything yet. Go to “Food” and tap a button.<\/p>";
+  }
+  var idn=0;
+  $("d-botonera").addEventListener("click",function(e){
+    var b=e.target.closest(".comida");if(!b)return;var i=+b.dataset.i,c=COM[i];
+    cuenta[i]++;var ult=S.tomas[S.tomas.length-1],junta=false;
+    if(ult&&ult.i===i&&S.t-ult.tu<=240){ult.g+=c.g;ult.tu=S.t;junta=true}   /* mismo alimento en ≤4 min: una sola toma */
+    else S.tomas.push({id:++idn,i:i,n:c.n,c:c.c,g:c.g,tu:S.t,hora:hhmm(S.reloj),km:S.km});
+    S.pulsos.push({i:i,id:S.tomas[S.tomas.length-1].id});
+    S.ef.push({ini:6,dur:20,tot:c.g*1.5});
+    pintaBotones();var nb=$("d-botonera").querySelector('[data-i="'+i+'"]');nb.classList.add("flash");
+    pintaComidas();toco();
+    $("estado").innerHTML=junta?"Two taps in a row on <b>"+c.n+"<\/b>: they add up as one intake ("+gtxt(S.tomas[S.tomas.length-1].g)+" g).":"<b>+"+gtxt(c.g)+" g<\/b> of "+c.n+". Check the history or go back to the main field: in a few minutes you'll see it in your glucose.";
+  });
+  $("d-deshacer").onclick=function(){
+    var p=S.pulsos.pop();if(!p)return;cuenta[p.i]--;S.ef.pop();
+    var t=S.tomas.filter(function(x){return x.id===p.id})[0];if(t){t.g-=COM[p.i].g;if(t.g<.05)S.tomas=S.tomas.filter(function(x){return x!==t})}
+    pintaBotones();pintaComidas();$("estado").innerHTML="Removed the last one: <b>"+COM[p.i].n+"</b>.";
+  };
+  $("d-hlista").addEventListener("click",function(e){
+    var b=e.target.closest(".del");if(!b)return;var id=+b.dataset.id,t=S.tomas.filter(function(x){return x.id===id})[0];if(!t)return;
+    if(t.borrar){S.tomas=S.tomas.filter(function(x){return x!==t});S.pulsos=S.pulsos.filter(function(p){if(p.id===id){cuenta[p.i]--;return false}return true});pintaBotones();$("estado").innerHTML="Intake deleted. If you use Nightscout, it's deleted there too.";}
+    else{t.borrar=true;setTimeout(function(){t.borrar=false;pintaComidas()},3000);$("estado").innerHTML="So you don't delete by accident, <b>tap again<\/b> within 3 s.";}
+    pintaComidas();toco();
+  });
+
+  /* --- toques en la pantalla --- */
+  var ORD=["glu","pot","vel","hr"],NOMB={glu:"glucose",pot:"power",vel:"speed",hr:"heart rate"};
+  function toco(){scr.classList.add("yatocado")}
+  function ponM(m){S.m=m;pinta();toco();$("estado").innerHTML="Big number: <b>"+NOMB[m]+"</b>. "+(m==="glu"?"Green is in range, yellow is high, orange and red are low.":"The background takes on the colour of your zone.")}
+  [].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){ponM(c.dataset.m)}});
+  /* tocar en cualquier parte del campo (número, flecha, recuadros) pasa al siguiente; los botones de arriba eligen uno */
+  scr.querySelector("#v-principal .top").addEventListener("click",function(e){if(e.target.closest(".chip"))return;ponM(ORD[(ORD.indexOf(S.m)+1)%4])});
+  function ponP(d){S.panel=(S.panel+d+5)%5;pinta();toco();$("estado").innerHTML="Panel <b>"+PAN[S.panel].toLowerCase()+"</b> ("+(S.panel+1)+" of 5). Tap the arrows to move on."}
+  $("d-ant").onclick=function(){ponP(-1)};$("d-sig").onclick=function(){ponP(1)};
+  [].forEach.call(document.querySelectorAll(".pestanas button"),function(t){t.onclick=function(){
+    vista=t.dataset.v;
+    [].forEach.call(document.querySelectorAll(".pestanas button"),function(o){o.setAttribute("aria-selected",o===t?"true":"false")});
+    [].forEach.call(scr.querySelectorAll(".vista"),function(v){v.hidden=v.id!==vista});
+    pinta();pintaComidas();
+    $("estado").innerHTML=vista==="v-comida"?"Tap a button: <b>it adds its grams<\/b>. Two taps in a row on the same one count as one intake.":vista==="v-historial"?"Each intake with its time and its kilometre. <b>Delete<\/b> needs a second tap.":"It's working, with simulated data. <b>Tap the screen.<\/b>";
+  }});
+  [].forEach.call(document.querySelectorAll("[data-prueba]"),function(b){b.onclick=function(){
+    var k=b.dataset.prueba;
+    if(k==="bajando"){S.fuerza=16;S.flags.bajando=0;$("estado").innerHTML="Your glucose starts to <b>drop<\/b>. Look at the arrow: the alert goes off before you reach 70.";}
+    if(k==="sin"){S.sin=8;S.edad=10;aviso("No readings 10 min","The phone isn't sending your glucose. Your bike computer is fine.","#9fb0c8");$("estado").innerHTML="No readings: it tells you <b>whether it's the GPS or the phone that's failing<\/b>. They come back in a few seconds.";}
+    if(k==="comer"){var g1=S.tomas.filter(function(t){return S.t-t.tu<=3600}).reduce(function(a,t){return a+t.g},0);aviso("40 min without eating","Last hour: "+gtxt(g1)+" g · target 60 g/h.","#c8e928");$("estado").innerHTML="Reminder to eat, with <b>the grams from the last hour<\/b>.";}
+    if(vista!=="v-principal")document.querySelector('.pestanas [data-v="v-principal"]').click();
+  }});
+
+  pintaBotones();pintaComidas();pinta();
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setInterval(segundo,reduce?3000:1000);
+
+  /* carruseles */
+  [].forEach.call(document.querySelectorAll("[data-carrusel]"),function(c){
+    var p=c.querySelector(".pista");
+    function mueve(d){var f=p.querySelector(".ficha");var w=f?f.getBoundingClientRect().width+18:300;p.scrollBy({left:d*w,behavior:"smooth"})}
+    c.querySelector("[data-ant]").onclick=function(){mueve(-1)};
+    c.querySelector("[data-sig]").onclick=function(){mueve(1)};
+    p.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){mueve(1);e.preventDefault()}if(e.key==="ArrowLeft"){mueve(-1);e.preventDefault()}});
+  });
+  /* las tarjetas de avisos de más abajo también los disparan */
+  [].forEach.call(document.querySelectorAll("[data-ir]"),function(b){b.onclick=function(){
+    $("demo").scrollIntoView({behavior:"smooth",block:"center"});
+    var k=b.dataset.ir;setTimeout(function(){
+      if(k==="baja")aviso("Low · 66","Below 70 mg/dL.","#ff5a3c");
+      else if(k==="alta")aviso("High · 192","Above 180 mg/dL.","#ffd400");
+      else if(k==="nuevo")aviso("Glucose back","Readings are coming in again.","#00c46a");
+      else document.querySelector('[data-prueba="'+k+'"]').click();
+    },450);
+  }});
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var msc=document.getElementById("msc"); if(!msc) return;
+  var cuerpo=document.getElementById("m-cuerpo"),est=document.getElementById("m-estado"),share=document.getElementById("m-share");
+  function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function coma(v,n){return v.toFixed(n)}
+  function miles(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+  function hm(m){return Math.floor(m/60)+" h "+(m%60<10?"0":"")+(m%60)}
+  function sg(v){return (v>0?"+":"")+v}
+  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g>180?"#b46cff":"#3ddc84"}   /* alto en morado, bajo en rojo, en rango verde */
+  function forma(t){return t<=0?0:(t/35)*Math.exp(1-t/35)}
+
+  var SAL=[
+    {f:"Sat 5 Dec",mes:"December",de:"09:05",km:82.0,min:185,des:1187,g0:168,seed:5,tomas:[["Banana",25,20.1,34],["Gel",30,37.8,21],["Dates",20,59.6,-17],["Bar",25,72.0,14]]},
+    {f:"Sun 29 Nov",mes:"November",de:"08:40",km:76.8,min:173,des:980,g0:121,seed:29,tomas:[["Guava bars",22,6,12],["Bar",25,30,30],["Gel",30,48,38],["Gummies",19,60,41],["Banana",25,70,20]]},
+    {f:"Sat 28 Nov",mes:"November",de:"08:15",km:95.3,min:220,des:1320,g0:142,seed:28,tomas:[["Gel",45,24,40],["Sandwich",40,55,78],["Banana",25,80,26]]},
+    {f:"Sun 22 Nov",mes:"November",de:"09:30",km:61.2,min:141,des:640,g0:134,seed:22,tomas:[["Dates",20,25,-10],["Gel",30,45,44]]},
+    {f:"Sat 15 Nov",mes:"November",de:"09:00",km:35.7,min:110,des:925,g0:150,seed:15,tomas:[["Guava bars",22,18,10]]}
+  ];
+  /* una lectura cada medio km, con la subida de cada comida y el bajón del ejercicio */
+  SAL.forEach(function(s,ix){
+    var R=rnd(s.seed),v=s.km/(s.min/60),n=Math.round(s.km*2),g=[],alt=[],ru=0,a=40+R()*60,da=0;
+    for(var i=0;i<=n;i++){
+      var x=i/2,t=x/v*60,base=s.g0+(118-s.g0)*(1-Math.exp(-t/45))-t*.05;
+      s.tomas.forEach(function(o){base+=o[3]*forma((x-o[2])/v*60)});
+      ru+=(R()-.5)*3;ru*=.92;g.push(Math.round(base+ru));
+      da+=(R()-.5)*6;da*=.9;a=Math.max(10,a+da);alt.push(a);
+    }
+    s.v=v;s.g=g;s.alt=alt;s.id=ix;
+    s.rango=Math.round(g.filter(function(y){return y>=70&&y<=180}).length/g.length*100);
+    s.llegar=g[g.length-1];s.hc=s.tomas.reduce(function(a,o){return a+o[1]},0);
+    var p=s.de.split(":");s.ini=+p[0]*60+ +p[1];var fin=s.ini+s.min+12;s.a=Math.floor(fin/60)+":"+(fin%60<10?"0":"")+fin%60;
+    s.T=s.tomas.map(function(o,j){
+      function en(k){var i=Math.min(g.length-1,Math.round(k*2));return g[i]}
+      var k15=v*.25,ant=en(o[2]),tm=Math.round(o[2]/v*60);
+      return{n:o[0],gr:o[1],km:o[2],ant:ant,d15:en(o[2]+k15)-ant,d30:en(o[2]+2*k15)-ant,d45:en(o[2]+3*k15)-ant,
+        w:Math.round(150+R()*65),hr:Math.round(125+R()*35),sube:Math.round(R()*220),tm:tm,hora:s.ini+tm}});
+  });
+
+  var st={tab:"salida",s:0,t:0,c:-1,orden:"recientes",q:""};
+
+  function grafica(s,conBolas,Wd){
+    var W=Wd||320,H=150,L=24,Rr=6,T=8,B=20,g=s.g,mn=Math.min.apply(0,g),mx=Math.max.apply(0,g),lo=Math.min(55,mn-5),hi=Math.max(200,mx+8);
+    function X(k){return L+k/s.km*(W-L-Rr)}function Y(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B)}
+    var amax=Math.max.apply(0,s.alt),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Glucosa por kilómetro">';
+    var pf="M"+X(0)+","+(H-B);s.alt.forEach(function(a,i){pf+=" L"+X(i/2).toFixed(1)+","+(H-B-a/amax*(H-T-B)*.55).toFixed(1)});pf+=" L"+X(s.km)+","+(H-B)+"Z";
+    o+='<path d="'+pf+'" fill="#ffffff" opacity=".1"/>';
+    [70,180].forEach(function(v){o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#9fb0c8" stroke-dasharray="3 3" stroke-width=".8"/><text x="'+(L-4)+'" y="'+(Y(v)+3)+'" fill="#9fb0c8" font-size="8" text-anchor="end">'+v+'</text>'});
+    for(var i=1;i<g.length;i++)o+='<line x1="'+X((i-1)/2).toFixed(1)+'" y1="'+Y(g[i-1]).toFixed(1)+'" x2="'+X(i/2).toFixed(1)+'" y2="'+Y(g[i]).toFixed(1)+'" stroke="'+colG((g[i-1]+g[i])/2)+'" stroke-width="2.4" stroke-linecap="round"/>';
+    var paso=s.km>60?20:10;for(var k=0;k<=s.km;k+=paso)o+='<text x="'+X(k)+'" y="'+(H-6)+'" fill="#9fb0c8" font-size="8" text-anchor="middle">'+k+(k+paso>s.km?" km":"")+'</text>';
+    o+='<circle cx="'+X(s.km)+'" cy="'+Y(g[g.length-1])+'" r="3.4" fill="#fff"/>';
+    if(conBolas)s.T.forEach(function(t,j){var cx=X(t.km),cy=Y(s.g[Math.round(t.km*2)]);o+='<g class="bola" data-t="'+j+"\" tabindex=\"0\" role=\"button\" aria-label=\"Food "+(j+1)+': '+t.n+'"><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="transparent"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(j===st.t?8.5:7)+'" fill="#c8e928" stroke="'+(j===st.t?"#fff":"#00082e")+'" stroke-width="'+(j===st.t?2:1.5)+'"/><text x="'+cx+'" y="'+(cy+3.4)+'" fill="#00082e" font-size="9" font-weight="800" text-anchor="middle">'+(j+1)+'</text></g>'});
+    return o+'</svg>';
+  }
+  function frase(s,t){
+    var h=t.tm>=60?Math.floor(t.tm/60)+" h "+(t.tm%60<10?"0":"")+t.tm%60:t.tm+" min";
+    return "After "+h+" into the ride, I was at "+t.ant+", 30 min later it "+(t.d30>=0?"went up":"went down")+" ("+sg(t.d30)+"). In that half hour I was riding at "+t.w+" W average and "+t.hr+" ppm"+(t.sube>=15?", and I climbed "+t.sube+" m.":", almost flat.");
+  }
+  function hh(m){return Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
+  function vSalida(){
+    var s=SAL[st.s],t=s.T[st.t];
+    return "<button class=\"m-back\" data-act=\"anio\">← My rides<\/button><div class=\"m-h\">"+s.f+"<\/div><p class=\"m-sub\">From "+s.de+' a '+s.a+' · Nightscout</p>'+
+      '<div class="m-tiles">'+[["distance",coma(s.km,1)+" km"],["moving time",hm(s.min)],["climbing",miles(s.des)+" m"],["carbs",s.hc+" g"],["in range",s.rango+"%"],["at the finish",s.llegar]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
+      "<div class=\"m-panel\"><div class=\"t\">Glucose on the ride<span>mg/dL<\/span><\/div>"+grafica(s,true)+'</div>'+
+      "<p class=\"m-hint\">Tap a number on the chart.<\/p>"+
+      '<div class="m-toma" key="'+st.s+"-"+st.t+'"><div class="cab2"><em>'+(st.t+1)+'</em>'+t.n+'<span>'+t.gr+' g</span></div><div class="cu">'+hh(t.hora)+' · km '+coma(t.km,1)+'</div>'+
+      "<div class=\"m-cajas\"><div><small>before<\/small><b>"+t.ant+'</b></div><div><small>15 min</small><b>'+sg(t.d15)+'</b></div><div class="ya"><small>30 min</small><b>'+sg(t.d30)+'</b></div><div><small>45 min</small><b>'+sg(t.d45)+'</b></div></div><p>'+frase(s,t)+'</p></div>'+
+      "<button class=\"m-boton\" data-act=\"compartir\">Share my ride<\/button>";
+  }
+  function vMapa(){
+    var s=SAL[st.s];
+    return '<div class="m-h" style="font-size:8cqw">'+s.f+'</div><p class="m-sub">'+coma(s.km,1)+" km · the route in the colour of your glucose<\/p>"+
+      "<div class=\"m-mapa\"><svg id=\"m-svgmapa\" viewBox=\"0 0 320 300\" aria-label=\"Route map coloured by glucose\"><\/svg><span class=\"cred\">Esri, HERE, Garmin, © OpenStreetMap<\/span><\/div>"+
+      "<div class=\"m-leyenda\"><span><i style=\"background:#ff5a3c\"><\/i>low 70<\/span><span><i style=\"background:#3ddc84\"><\/i>in range<\/span><span><i style=\"background:#b46cff\"><\/i>high 180<\/span><span><i style=\"background:#c8e928;border-radius:50%;width:1.8cqw;height:1.8cqw\"><\/i>food<\/span><\/div>"+
+      "<p class=\"m-sub\" style=\"margin-top:3cqw\">The start and end of the route don't show, so nobody can see where you live.<\/p>"+
+      "<button class=\"m-boton sec\" data-act=\"redibuja\">↻ Draw it again<\/button>";
+  }
+  var anim=null;
+  function dibujaMapa(){
+    var s=SAL[st.s],svg=document.getElementById("m-svgmapa");if(!svg)return;
+    var R=rnd(s.seed*7),ph=R()*6,P=[],N=220;
+    for(var i=0;i<=N;i++){var u=i/N,a=u*Math.PI*2,r=1+.22*Math.sin(3*a+ph)+.09*Math.sin(7*a+ph*2);P.push([160+118*r*Math.cos(a),150+100*r*Math.sin(a)])}
+    var fondo="";for(var k=0;k<9;k++){var y=R()*300,x=R()*320;fondo+='<path d="M0 '+y.toFixed(0)+' Q160 '+(y+(R()-.5)*120).toFixed(0)+' 320 '+(R()*300).toFixed(0)+'" stroke="#2c3138" stroke-width="'+(1+R()*2).toFixed(1)+'" fill="none"/>';fondo+='<circle cx="'+x.toFixed(0)+'" cy="'+(R()*300).toFixed(0)+'" r="'+(3+R()*5).toFixed(0)+'" fill="#2a2f36"/>'}
+    svg.innerHTML=fondo+'<g id="m-ruta"></g><g id="m-marcas"></g>';
+    var g=svg.querySelector("#m-ruta"),m=svg.querySelector("#m-marcas"),i0=Math.round(N*.06),i1=Math.round(N*.94),i=i0;
+    function val(u){return s.g[Math.min(s.g.length-1,Math.round(u*(s.g.length-1)))]}
+    cancelAnimationFrame(anim);
+    (function paso(){
+      var hasta=Math.min(i1,i+4),h="";
+      for(;i<hasta;i++)h+='<line x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[i+1][0].toFixed(1)+'" y2="'+P[i+1][1].toFixed(1)+'" stroke="'+colG(val(i/N))+'" stroke-width="5" stroke-linecap="round"/>';
+      g.insertAdjacentHTML("beforeend",h);
+      s.T.forEach(function(t,j){var k=Math.round(t.km/s.km*N);if(k<i&&k>=i-4&&k>=i0){m.insertAdjacentHTML("beforeend",'<circle cx="'+P[k][0].toFixed(1)+'" cy="'+P[k][1].toFixed(1)+'" r="8" fill="#c8e928" stroke="#00082e" stroke-width="1.5"/><text x="'+P[k][0].toFixed(1)+'" y="'+(P[k][1]+3.5).toFixed(1)+'" font-size="10" font-weight="800" text-anchor="middle" fill="#00082e">'+(j+1)+'</text>')}});
+      if(i<i1)anim=requestAnimationFrame(paso);
+    })();
+  }
+  var CM=[{n:"Sandwich",v:1,g:40,m:78,lo:78,hi:78,p:20,pk:35},{n:"Gummies",v:1,g:19,m:41,lo:41,hi:41,p:22,pk:25},{n:"Gel",v:5,g:30,m:40,lo:21,hi:50,p:13,pk:30},
+          {n:"Bar",v:2,g:25,m:34,lo:30,hi:38,p:14,pk:35},{n:"Banana",v:4,g:25,m:26,lo:10,hi:37,p:10,pk:35},{n:"Guava bars",v:2,g:22,m:11,lo:10,hi:12,p:5,pk:30},{n:"Dates",v:2,g:20,m:-14,lo:-17,hi:-10,p:-7,pk:30}];
+  function palabras(c){if(c.v<3)return"Only a few times so far";return c.m>15?"It almost always raises my glucose":c.m<-5?"My glucose almost always drops":"It barely moves it"}
+  function colC(m){return Math.abs(m)<5?"#eef2f7":m>0?"#c8e928":"#ff8a5c"}
+  function vComidas(){
+    var o="<div class=\"m-h\" style=\"font-size:8cqw;margin-top:2cqw\">How much does each food raise my glucose?<\/div><p class=\"m-sub\">Half an hour after eating it, on the bike. From what raises it most to what raises it least. Tap one.<\/p><div class=\"m-panel\" style=\"padding:1cqw 3cqw\">";
+    CM.forEach(function(c,i){
+      var w=Math.abs(c.m)*.6,left=c.m>=0?38:38-w,cc=colC(c.m),sq="";for(var k=0;k<c.v;k++)sq+="■";
+      var pts=[];for(var t=0;t<=60;t+=3){var val=c.m*forma(t*35/c.pk);pts.push([10+t/60*280,30-val*.3])}
+      var cur="<svg viewBox=\"0 0 300 64\"><line x1=\"10\" x2=\"290\" y1=\"30\" y2=\"30\" stroke=\"#4b5a82\"/><line x1=\"150\" x2=\"150\" y1=\"2\" y2=\"54\" stroke=\"#9fb0c8\" stroke-dasharray=\"3 3\"/><text x=\"152\" y=\"62\" fill=\"#9fb0c8\" font-size=\"8\">30 min<\/text><text x=\"10\" y=\"62\" fill=\"#9fb0c8\" font-size=\"8\">when I eat<\/text><text x=\"290\" y=\"62\" fill=\"#9fb0c8\" font-size=\"8\" text-anchor=\"end\">60 min<\/text>"+
+        '<polyline fill="none" stroke="'+cc+'" stroke-width="2.4" points="'+pts.map(function(p){return p[0].toFixed(1)+","+Math.max(3,Math.min(56,p[1])).toFixed(1)}).join(" ")+'"/></svg>';
+      o+='<button class="m-fila'+(st.c===i?" on":"")+'" data-c="'+i+'" aria-expanded="'+(st.c===i)+'"><span class="a"><b>'+c.n+'</b><span>'+c.v+(c.v===1?" time":" times")+' · '+c.g+" g on average<\/span><\/span><span class=\"fr\">"+palabras(c)+' <span style="color:#9fb0c8;letter-spacing:.1em">'+sq+'</span></span>'+
+        '<span class="barra"><span class="eje"></span><span class="val" style="left:'+left+'%;width:'+w+'%;background:'+cc+'"></span><span class="num" style="left:'+(c.m>=0?left+w+2:left-11)+'%;color:'+cc+'">'+sg(c.m)+'</span></span>'+
+        '<span class="abre">'+cur+'<p>'+(c.m>=0?"Peak at "+c.pk+" min. ":"Lowest at "+c.pk+" min. ")+(c.v>1?"Between "+sg(c.lo)+" y "+sg(c.hi)+" · ":"Just once · ")+sg(c.p)+" per 10 g.<\/p><\/span><\/button>";
+    });
+    return o+'</div>';
+  }
+  function vAnio(){
+    var km=0,mi=0,de=0,hc=0,rg=0;SAL.forEach(function(s){km+=s.km;mi+=s.min;de+=s.des;hc+=s.hc;rg+=s.rango*s.min});
+    var q=st.q.trim().toLowerCase(),L=SAL.filter(function(s){if(!q)return true;var txt=(s.f+" "+s.mes+" "+coma(s.km,1)+" km "+s.tomas.map(function(o){return o[0]}).join(" ")).toLowerCase();return txt.indexOf(q)>=0});
+    if(st.orden==="peor")L.sort(function(a,b){return a.rango-b.rango});else if(st.orden==="mejor")L.sort(function(a,b){return b.rango-a.rango});else if(st.orden==="largas")L.sort(function(a,b){return b.km-a.km});
+    return "<div class=\"m-h\" style=\"font-size:9cqw;margin-top:2cqw\">My 2026 on the bike<\/div>"+
+      '<div class="m-tiles">'+[["rides",SAL.length],["distance",Math.round(km)+" km"],["climbing",miles(de)+" m"],["moving time",hm(mi)],["in range",Math.round(rg/mi)+"%"],["carbs",hc+" g"]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
+      '<input class="m-buscar" id="m-q" type="search" placeholder="Buscar: día, mes, comida, km…" value="'+st.q.replace(/"/g,"&quot;")+'" aria-label="Buscar salidas">'+
+      '<div class="m-orden">'+[["recientes","most recent"],["peor","worst in range first"],["mejor","best range"],["largas","longest"]].map(function(x){return '<button data-orden="'+x[0]+'" class="'+(st.orden===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+      '<div id="m-res">'+lista(L,q)+'</div>';
+  }
+  function lista(L,q){
+    if(!L.length)return "<p class=\"m-vacio\">No rides with “"+q.replace(/</g,"&lt;")+"”. Try “gel”, “nov” or “82”.<\/p>";
+    return L.map(function(s){var c=s.rango>=90?"#c8e928":s.rango>=80?"#ffe08a":"#ffb4a0";return '<button class="m-sal" data-s="'+s.id+'"><span class="a"><b>'+s.f+'</b><span style="background:'+c+'">'+s.rango+" % in range<\/span><\/span><small>"+coma(s.km,1)+' km · '+hm(s.min)+' · '+s.tomas.length+(s.tomas.length===1?" intake":" intakes")+' · '+s.hc+' g</small></button>'}).join("");
+  }
+  function verShare(){
+    var s=SAL[st.s];
+    share.innerHTML="<div style=\"width:100%\"><div class=\"m-card\"><span class=\"p\">My ride on "+s.f.toLowerCase()+'</span><h4>'+Math.round(s.km)+" km with type 1 diabetes<\/h4><div class=\"cif\">"+
+      [["km",coma(s.km,1)],["time",hm(s.min)],["climbing",miles(s.des)+" m"],["carbs",s.hc+" g"],["in range",s.rango+"%"],["at the finish",s.llegar]].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+
+      '</div>'+grafica(s,false)+"<div class=\"fir\">@pablomuelascc<\/div><\/div><p class=\"nota2\">This is how the image looks for sharing. The start and end of the route don't show.<\/p><div style=\"text-align:center\"><button class=\"m-cerrar\" data-act=\"cerrar\">Close<\/button><\/div><\/div>";
+    share.hidden=false;
+  }
+  var TXT={salida:"Your ride, with your glucose per km. <b>Tap a number<\/b> on the chart.",mapa:"The map is drawn in the colour of your glucose.",comidas:"<b>Tap a food<\/b> to see its curve.",anio:"<b>Search<\/b> or change the order. Tap a ride to open it."};
+  function pinta(){
+    var f={salida:vSalida,mapa:vMapa,comidas:vComidas,anio:vAnio}[st.tab];cuerpo.innerHTML=f();
+    [].forEach.call(msc.querySelectorAll(".m-nav button"),function(b){b.classList.toggle("on",b.dataset.mt===st.tab)});
+    [].forEach.call(document.querySelectorAll(".m-lista button"),function(b){b.setAttribute("aria-selected",b.dataset.mt===st.tab?"true":"false")});
+    if(st.tab==="mapa")dibujaMapa();
+  }
+  function ir(tab,txt){st.tab=tab;share.hidden=true;pinta();cuerpo.scrollTop=0;est.innerHTML=txt||TXT[tab]}
+  [].forEach.call(document.querySelectorAll("[data-mt]"),function(b){b.addEventListener("click",function(){ir(b.dataset.mt)})});
+  function accion(e){
+    var b=e.target.closest("[data-t],[data-act],[data-c],[data-orden],[data-s]");if(!b||!msc.contains(b))return;
+    if(b.dataset.t!=null){st.t=+b.dataset.t;var y=cuerpo.scrollTop;pinta();cuerpo.scrollTop=y;var t=SAL[st.s].T[st.t];est.innerHTML="Food "+(st.t+1)+": <b>"+t.n+"<\/b>, after 30 min "+sg(t.d30)+" mg/dL.";return}
+    var a=b.dataset.act;
+    if(a==="anio")return ir("anio");
+    if(a==="compartir"){verShare();est.innerHTML="The image to share, signed by @pablomuelascc.";return}
+    if(a==="cerrar"){share.hidden=true;return}
+    if(a==="redibuja"){dibujaMapa();return}
+    if(b.dataset.c!=null){var i=+b.dataset.c;st.c=st.c===i?-1:i;var y2=cuerpo.scrollTop;pinta();cuerpo.scrollTop=y2;if(st.c>=0)est.innerHTML="<b>"+CM[i].n+"</b>: "+sg(CM[i].m)+" mg/dL after half an hour, on average.";return}
+    if(b.dataset.orden){st.orden=b.dataset.orden;pinta();return}
+    if(b.dataset.s!=null){st.s=+b.dataset.s;st.t=0;ir("salida","Opened the ride from <b>"+SAL[st.s].f.toLowerCase()+"<\/b>. Tap a number on the chart.")}
+  }
+  msc.addEventListener("click",accion);
+  msc.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".bola")){e.preventDefault();accion(e)}});
+  cuerpo.addEventListener("input",function(e){if(e.target.id==="m-q"){st.q=e.target.value;var q=st.q.trim().toLowerCase();
+    var L=SAL.filter(function(s){if(!q)return true;return (s.f+" "+s.mes+" "+coma(s.km,1)+" km "+s.tomas.map(function(o){return o[0]}).join(" ")).toLowerCase().indexOf(q)>=0});
+    if(st.orden==="peor")L.sort(function(a,b){return a.rango-b.rango});else if(st.orden==="mejor")L.sort(function(a,b){return b.rango-a.rango});else if(st.orden==="largas")L.sort(function(a,b){return b.km-a.km});
+    document.getElementById("m-res").innerHTML=lista(L,q)}});
+  pinta();
+})();
+</script>
+<script>
+/* el GPS y el móvil se tocan solos hasta que alguien los toca */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  function q(s){return document.querySelector(s)}
+  function auto(zona,raiz,marco,dedo,pill,txt,pasos){
+    if(!zona||!raiz||!dedo||!("IntersectionObserver" in window))return;
+    var i=0,tm=null,parado=false,visible=false,andando=false;
+    marco.classList.add("toca");
+    function para(e){if(e&&e.isTrusted===false)return;if(parado)return;parado=true;clearTimeout(tm);dedo.classList.remove("ver");marco.classList.remove("toca");pill.classList.add("usado");pill.querySelector("span").textContent=txt}
+    zona.addEventListener("pointerdown",para,true);zona.addEventListener("keydown",para,true);
+    function sigue(){
+      andando=false;if(parado||!visible)return;andando=true;
+      var p=pasos[i++%pasos.length],el=q(p.s);
+      if(!el){tm=setTimeout(sigue,200);return}
+      var r=el.getBoundingClientRect(),R=raiz.getBoundingClientRect();
+      if(!r.width){tm=setTimeout(sigue,200);return}
+      dedo.style.left=(r.left-R.left+r.width*(p.x||.5))+"px";dedo.style.top=(r.top-R.top+r.height*(p.y||.5))+"px";dedo.classList.add("ver");
+      tm=setTimeout(function(){
+        if(parado)return;dedo.classList.remove("pulsa");void dedo.offsetWidth;dedo.classList.add("pulsa");
+        el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
+        tm=setTimeout(sigue,p.w||1700);
+      },850);
+    }
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!andando&&!parado)tm=setTimeout(sigue,700);else if(!visible){clearTimeout(tm);andando=false}},{threshold:.55}).observe(raiz);
+  }
+  auto(q("#demo"),q("#scr"),q(".karoo"),q("#dedo-k"),q("#pill-k"),"That's it! Keep trying",[
+    {s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-big",x:.3},{s:"#d-big",x:.3},{s:"#d-sig"},{s:"#d-sig"},{s:"#d-sig",w:2600}]);
+  auto(q(".movil-dos"),q("#msc"),q(".tel"),q("#dedo-m"),q("#pill-m"),"That's it! Keep trying",[
+    {s:'#msc .bola[data-t="1"]'},{s:'#msc .bola[data-t="2"]'},{s:'#msc .bola[data-t="3"]',w:2200},
+    {s:'#msc .m-nav [data-mt="comidas"]'},{s:'#msc .m-fila[data-c="2"]',x:.3,y:.2,w:2400},
+    {s:'#msc .m-nav [data-mt="mapa"]',w:3600},{s:'#msc .m-nav [data-mt="anio"]'},{s:'#msc [data-orden="peor"]',w:2200},
+    {s:'#msc .m-nav [data-mt="salida"]'},{s:'#msc .bola[data-t="0"]',w:2400}]);
+})();
+</script>
+<script>
+/* los botones «Probar» llevan al aparato (el GPS o el móvil), lo centran en pantalla y lo iluminan */
+(function(){
+  function centra(obj){
+    var r=obj.getBoundingClientRect(),alto=window.innerHeight||document.documentElement.clientHeight,
+        y=(window.pageYOffset||document.documentElement.scrollTop)+r.top-Math.max(70,(alto-r.height)/2);
+    try{window.scrollTo({top:y,behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
+    setTimeout(function(){var r2=obj.getBoundingClientRect();if(r2.bottom<0||r2.top>alto)window.scrollTo(0,(window.pageYOffset||0)+r2.top-80)},900);
+  }
+  [].forEach.call(document.querySelectorAll("[data-probar]"),function(a){a.addEventListener("click",function(e){
+    var obj=document.getElementById(a.dataset.probar==="m"?"app":"gps");if(!obj)return;
+    e.preventDefault();centra(obj);
+    obj.classList.remove("foco");void obj.offsetWidth;obj.classList.add("foco");
+    setTimeout(function(){obj.classList.remove("foco")},2400);
+  })});
+})();
+</script>
+</body>
+</html>

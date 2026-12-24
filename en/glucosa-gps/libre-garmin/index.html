@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreeStyle Libre on the Garmin Edge: how to see your glucose step by step | @pablomuelascc</title>
+<link rel="canonical" href="https://pablomuelas.cc/en/glucosa-gps/libre-garmin/">
+<meta name="description" content="How to see your FreeStyle Libre 2 or 3 glucose on your Garmin Edge with LibreLinkUp: which app works for your model, the steps, and what to do if nothing shows up.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FreeStyle Libre on the Garmin Edge: how to see your glucose step by step | @pablomuelascc">
+<meta property="og:description" content="How to see your FreeStyle Libre 2 or 3 glucose on your Garmin Edge with LibreLinkUp: which app works for your model, the steps, and what to do if nothing shows up.">
+<meta property="og:url" content="https://pablomuelas.cc/en/glucosa-gps/libre-garmin/">
+<meta property="og:image" content="https://pablomuelas.cc/og/glucosa-gps.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"FreeStyle Libre on the Garmin Edge: how to see your glucose step by step","description":"How to see your FreeStyle Libre 2 or 3 glucose on your Garmin Edge with LibreLinkUp: which app works for your model, the steps, and what to do if nothing shows up.","url":"https://pablomuelas.cc/en/glucosa-gps/libre-garmin/","inLanguage":"en","image":"https://pablomuelas.cc/og/glucosa-gps.png","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pablo Muelas","url":"https://pablomuelas.cc/en/"}}</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:#f6f9fc;color:#00082e;font:16px/1.6 "Albert Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:34px}
+.who{margin:0;font:500 .82rem "JetBrains Mono",monospace;color:#545d68;display:flex;gap:6px 16px;flex-wrap:wrap}
+a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}.who a{color:inherit}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,8.5vw,3.6rem)}h2{font-size:1.7rem}h3{font-size:1.25rem}
+p{margin:0}.lead{font-size:1.1rem;color:#071a36;margin-top:10px}
+section{display:flex;flex-direction:column;gap:12px}
+.resp{background:#071a36;color:#eef2f7;border-top:4px solid #c8e928;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.resp a{color:#eef2f7;text-decoration-color:#c8e928}
+ol,ul{margin:0;padding-left:22px}li{margin:7px 0}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid #d3d8de}
+figcaption{font-size:.85rem;color:#545d68;margin-top:6px}
+.acc{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid #00082e;text-decoration:none;font:800 1rem "Saira Condensed",sans-serif;text-transform:uppercase}
+.btn.pri{background:#c8e928;border-color:#c8e928}.btn:hover{background:#ebeff2}.btn.pri:hover{background:#b5d61c}
+details{border-top:1px solid #d3d8de;padding:10px 0}summary{cursor:pointer;font-weight:700;min-height:28px}details p{margin-top:6px}
+.panel{background:#071a36;color:#eef2f7;border-top:4px solid #c8e928;border-radius:4px;padding:14px 12px 10px}
+.panel svg{display:block;width:100%;height:auto}.panel svg.movil{display:none}
+@media (max-width:600px){.panel svg.movil{display:block}.panel svg.ancha{display:none}}
+.panel .ax{font:11px "JetBrains Mono",monospace;fill:#a3b3c8}.panel .vl{font:700 12px "JetBrains Mono",monospace;fill:#eef2f7}.panel .to{font:600 12px "Albert Sans",sans-serif}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:2px solid #273e5c}
+.cifras div{padding:12px 4px 12px 0;border-bottom:1px solid #d3d8de}.cifras b{display:block;font:800 2.1rem/1 "Saira Condensed",sans-serif}.cifras span{font-size:.85rem;color:#545d68}
+.mapa{position:relative;border-top:4px solid #c8e928;border-radius:4px;overflow:hidden;background:#0b0d13}.mapa img{display:block;width:100%;height:auto}
+.mapa canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}button.btn{background:none;color:inherit;cursor:pointer}
+.tbl{overflow-x:auto;border-top:2px solid #273e5c}table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid #d3d8de;text-align:right}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}th{font-size:.8rem;font-weight:500;color:#545d68}
+.peq{font-size:.88rem;color:#545d68}
+.nota{background:#ebeff2;border-left:4px solid #c8e928;padding:10px 14px;font-size:.95rem}
+a:focus-visible,summary:focus-visible{outline:2px solid #678802;outline-offset:2px}
+footer{font-size:.85rem;color:#545d68;border-top:1px solid #d3d8de;padding-top:14px;display:flex;flex-direction:column;gap:6px}
+</style>
+
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucosa-gps/libre-garmin/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucosa-gps/libre-garmin/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucosa-gps/libre-garmin/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<body>
+<!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucosa-gps/libre-garmin/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
+<div class="wrap">
+<p class="who"><a href="/en/">← @pablomuelascc</a><a href="/en/glucosa-gps/">Full guide</a></p>
+<header><h1>FreeStyle Libre on the Garmin Edge</h1><p class="lead">How to see your glucose on your bike GPS, step by step, with the Libre 2 or the Libre 3.</p></header>
+<div class="resp"><p><b>Yes, you can, and it's free.</b> The sensor doesn't connect straight to the Garmin. It talks to your phone, and the phone sends the glucose to the GPS. You need LibreLinkUp on the phone and a data field on the Edge.</p></div>
+<section><h2>What you need</h2><ul><li>Your FreeStyle Libre 2 or 3 sensor (the Plus ones too) and an iPhone or Android phone.</li><li>The LibreLinkUp app, by Abbott.</li><li>Garmin Connect, with your Edge paired.</li><li>Signal on your phone: the reading goes through the internet.</li></ul></section>
+<section><h2>First: get LibreLinkUp ready</h2>
+<p>LibreLinkUp is a different app from LibreLink. LibreLink reads your sensor. LibreLinkUp is the one that shares your glucose, and that's where the GPS gets it from.</p>
+<ol><li>In the Libre app, go to <b>Connected Apps</b> and invite a LibreLinkUp account. It can be your own, with another email.</li>
+<li>Install LibreLinkUp on your phone, log in with that account and accept the invitation and the terms.</li>
+<li>Check that you can see your glucose there. If it doesn't show in LibreLinkUp, it won't show on the GPS either.</li></ol></section>
+<section><h2>Which app works on your Edge</h2>
+<p><b>Edge 840, 850, 1040, 1050, 1060, Explore 2 and Explore 3:</b> Glucose Dash, with glucose, power, heart rate and panels. If you only want glucose, the Mini works too.</p>
+<p><b>Edge 540, 550 and MTB:</b> Glucose Dash Mini.</p>
+<p><b>Edge 520 Plus, 530, 820, 830, 1030, Explore and Explore 820:</b> Glucose Dash Mini. On these, glucose comes in every 5 minutes, not every minute.</p>
+<p><b>Edge 130, 130 Plus and 1000:</b> my app doesn't work.</p>
+<div class="acc"><a class="btn pri" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="btn pri" href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini ↗</a></div>
+<div class="fotos"><figure><img src="/glucose-dash/img/g_5.jpg" alt="Garmin Edge with the glucose panel and the last 3 hours" width="284" height="474" loading="lazy"><figcaption>Glucose Dash</figcaption></figure><figure><img src="/glucose-dash/img/m_1.jpg" alt="Glucose Dash Mini full screen with glucose, its arrow and the graph" width="284" height="474" loading="lazy"><figcaption>The Mini, full screen</figcaption></figure><figure><img src="/glucose-dash/img/m_2.jpg" alt="Garmin screen with six fields and glucose in the middle" width="284" height="474" loading="lazy"><figcaption>The Mini, among your fields</figcaption></figure></div></section>
+<section><h2>The steps</h2><ol>
+<li>On your phone, open the <b>Connect IQ</b> store and install the right app for your Edge.</li>
+<li>Open <b>Garmin Connect</b> → your Edge → Activities &amp; Apps → Data Fields → the app → <b>Settings</b>. Choose <b>LibreLinkUp</b> and enter the email and password of your LibreLinkUp account.</li>
+<li>On the Edge: activity profile → Data Screens → pick a screen and a slot → Connect IQ → the app. Glucose Dash needs a screen with 1 single field. The Mini fits in any slot.</li>
+<li>Be patient: the first reading can take up to 5 minutes.</li>
+<li>Ride with your phone nearby and Garmin Connect open in the background.</li></ol></section>
+<section><h2>If nothing shows up</h2>
+<details><summary>The source isn't chosen</summary><p>This is the most common one: the app comes set to Nightscout. Go to its settings in Garmin Connect and choose LibreLinkUp.</p></details>
+<details><summary>You get error -101 or -300</summary><p>-101: Garmin Connect is busy or asleep. Open it on your phone and remove its battery restrictions. -300: the phone is taking too long to reply. It often sorts itself out in a few minutes.</p></details>
+<details><summary>It says to log out of LibreLinkUp</summary><p>Update the app in Connect IQ. If it keeps happening, log out of LibreLinkUp on your phone, log back in and accept the terms if it asks you to.</p></details>
+<details><summary>It says “too much data” on an older Edge</summary><p>The 520 Plus, 530, 820, 830, 1030 and Explore have very little memory. Update the Mini and use a LibreLinkUp account that follows just one person. If you still get it, send me a photo of the message.</p></details></section>
+<section><h2>How much delay there is</h2><p>Through Abbott's cloud it can be 5 to 15 minutes behind. If you lose signal, it stops coming in and comes back when you get signal again. With an Android phone there's a way without internet, with xDrip+ or Juggluco: it's in the <a href="/en/glucosa-gps/">full guide</a>.</p></section>
+<section><h2>Other apps that work too</h2><p>Glucose Dash is mine, but it's not the only one. Several followers use CGM Connect with the Libre 2 on their Edge. In the <a href="/en/glucosa-gps/#edge">guide</a> you'll find that one and others, with what people have told me.</p>
+<div class="acc"><a class="btn" href="/en/glucosa-gps/">I have another GPS or watch</a><a class="btn" href="/en/glucosa-gps/libre-karoo/">I have a Karoo</a></div></section>
+<p class="nota">What you see on the GPS is for looking at, not for making treatment decisions. If something doesn't match how you feel, do a finger prick. It doesn't replace your medical team.</p>
+<footer><span>Glucose Dash is my app: free, in beta and unofficial. FreeStyle Libre and LibreLinkUp belong to Abbott, and I have no connection with them.</span> <span>© 2026 Pablo Muelas (@pablomuelascc). The texts, data and photos on this page are mine: they can't be copied or reused without my permission.</span></footer>
+</div>
+</body>
+</html>

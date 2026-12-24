@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo Muelas · cycling with type 1 diabetes</title>
+<meta name="google-site-verification" content="89DiUjhkl_Yvtqcb3_kzOiRp9RpvPPcoRRN7pWz9b2o">
+<link rel="canonical" href="https://pablomuelas.cc/en/">
+<script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pablomuelas.cc/en/#web","url":"https://pablomuelas.cc/en/","name":"Pablo Muelas · cycling with type 1 diabetes","inLanguage":"en","publisher":{"@id":"https://pablomuelas.cc/en/#pablo"}},{"@type":"Person","name":"Pablo Muelas","alternateName":"@pablomuelascc","url":"https://pablomuelas.cc/en/","@id":"https://pablomuelas.cc/en/#pablo","description":"Cyclist with type 1 diabetes since 2014, in the Region of Murcia.","sameAs":["https://www.instagram.com/pablomuelascc/","https://www.youtube.com/@pablomuelascc","https://www.tiktok.com/@pablomuelascc","https://www.strava.com/athletes/92446924","https://github.com/pablomuelascc"],"knowsAbout":["Type 1 diabetes","Cycling","Continuous glucose monitoring"]}]}</script>
+<!-- auto:og -->
+<meta name="description" content="Cyclist with type 1 diabetes in the Region of Murcia: how I see my glucose on the Garmin and the Karoo, what I eat on the bike and how my glucose responds on every ride.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pablo Muelas · cycling with type 1 diabetes">
+<meta property="og:description" content="Cycling, watts and glucose: my rides, my guide to seeing your glucose on your GPS or watch, and what you ask me most.">
+<meta property="og:url" content="https://pablomuelas.cc/en/">
+<meta property="og:image" content="https://pablomuelas.cc/og/inicio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /auto:og -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        /* Estilos generales y fondo */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212; /* Fondo oscuro elegante */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor principal */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Foto de perfil */
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Textos del perfil */
+        h1 {
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .bio {
+            font-size: 1rem;
+            color: #b3b3b3;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* Estilo general de los botones */
+        .link-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: transform 0.2s, background-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        /* Efecto al tocar o pasar el ratón */
+        .link-btn:hover {
+            transform: scale(1.03);
+            background-color: #3d3d3d;
+        }
+
+        /* Botón específico de Strava (Naranja oficial) */
+        .strava-btn {
+            background-color: #FC4C02;
+            color: #ffffff;
+        }
+
+        .strava-btn:hover {
+            background-color: #e34402; /* Naranja un poco más oscuro al pasar el ratón */
+        }
+
+        /* Botón del club T1D (contorno naranja Strava) */
+        .club-btn {
+            background-color: transparent;
+            color: #FC4C02;
+            border: 2px solid #FC4C02;
+        }
+
+        .club-btn:hover {
+            background-color: #FC4C02;
+            color: #ffffff;
+        }
+
+        /* Botón de la guía de glucosa en el GPS (verde glucosa) */
+        .glucosa-btn {
+            background-color: #1f9d55;
+            color: #ffffff;
+        }
+
+        .glucosa-btn:hover {
+            background-color: #188a49;
+        }
+
+        /* Botón específico de TikTok (Negro con borde cian/rosa) */
+        .tiktok-btn {
+            background-color: #010101;
+            color: #ffffff;
+            border: 1px solid #3d3d3d;
+        }
+
+        .tiktok-btn:hover {
+            background-color: #1a1a1a;
+        }
+
+        /* Botón específico de Instagram (Degradado oficial) */
+        .instagram-btn {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #ffffff;
+        }
+
+        .instagram-btn:hover {
+            background: linear-gradient(45deg, #d9852d, #cf5d36, #c6233c, #b71f5c, #a9157a); /* Degradado un poco más oscuro al pasar el ratón */
+        }
+
+        /* Botón específico de YouTube (Rojo oficial) */
+        .youtube-btn {
+            background-color: #FF0000;
+            color: #ffffff;
+        }
+
+        .youtube-btn:hover {
+            background-color: #d90000; /* Rojo un poco más oscuro al pasar el ratón */
+        }
+
+        /* Botón específico de Contacto */
+        .contact-btn {
+            background-color: #1a73e8;
+            color: #ffffff;
+        }
+
+        .contact-btn:hover {
+            background-color: #1558b0;
+        }
+
+        /* Footer pequeñito */
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+<!-- auto:css -->
+<style>
+.ul { background:#1c1c1c; border:1px solid #333; border-radius:14px; padding:14px 16px; margin:0 0 22px; text-align:left }
+.ul .k { font-size:.72rem; letter-spacing:1.2px; text-transform:uppercase; color:#9aa3ad }
+.ul h2 { font-size:1.15rem; margin:4px 0 8px; font-weight:700 }
+.ul .n { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.92rem; color:#d6dbe0 }
+.ul .n b { color:#fff }
+.ul .pill { display:inline-block; padding:0 8px; border-radius:999px; font-weight:700; color:#0b0e12 }
+.ul-curva { display:block; width:100%; height:auto; margin:10px 0 6px }
+.ul .ls { display:flex; gap:14px; font-size:.88rem }
+.ul .ls a { color:#7cc4ff; text-decoration:none; font-weight:600 }
+.pags { display:grid; gap:16px; margin:0 0 28px; text-align:left }
+.pag { display:grid; grid-template-columns:92px 1fr; gap:12px; align-items:center; background:#1c1c1c; border:1px solid #333; border-left:4px solid var(--c); border-radius:14px; padding:8px 10px 0 8px; color:#fff; text-decoration:none; overflow:hidden; box-shadow:0 4px 0 color-mix(in srgb, var(--c) 55%, #000), 0 8px 18px rgba(0,0,0,.45); transition:transform .15s }
+.pag:hover { transform:scale(1.02) }
+.pag:active { transform:translateY(3px); box-shadow:0 1px 0 color-mix(in srgb, var(--c) 55%, #000) }
+.pag img { width:92px; height:76px; object-fit:cover; border-radius:10px }
+.pag div { min-width:0 }
+.pag b { display:block; font-size:.95rem; line-height:1.25 }
+.pag span { display:block; font-size:.8rem; color:#a9b1ba; margin-top:2px }
+.pag em { display:inline-block; margin-top:6px; font-style:normal; font-size:.72rem; font-weight:700; color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); padding:2px 8px; border-radius:999px }
+.pag strong { grid-column:1/-1; display:block; text-align:center; margin:4px -10px 0 -8px; padding:10px; background:var(--c); color:#fff; font-size:.92rem; font-weight:700 }
+.sec { font-size:.72rem; letter-spacing:1.2px; text-transform:uppercase; color:#9aa3ad; text-align:left; margin:0 0 8px }
+</style>
+<!-- /auto:css -->
+<!-- auto:tema -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style id="tema-sport">/* Hallmark · theme: sport · portada */
+html,body{overflow-x:clip}
+.who{position:relative;z-index:2}   /* el «← @pablomuelascc» por encima del título grande, que lo tapaba */
+::selection{background:#c8e928;color:#00082e}
+html{scrollbar-color:#273e5c #ebeff2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root:not(#_){color-scheme:light}
+body{background:#f6f9fc;color:#00082e;font-family:"Albert Sans", system-ui, -apple-system, sans-serif;font-variant-numeric:tabular-nums}
+body .container{max-width:440px;padding:40px 16px 32px}
+body .profile-pic{width:96px;height:96px;border:0;box-shadow:none;border-radius:50%;margin-bottom:16px}
+body h1{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.015em;text-transform:uppercase;margin:0;text-wrap:balance}
+body .hd{color:#071a36;margin:8px 0 0;font-size:1rem;font-weight:500}
+body .bio{color:#545d68;font-size:1rem;margin:12px 0 32px;line-height:1.5}
+body .ul,body .dl{background:#071a36;color:#eef2f7;border:0;border-top:4px solid #c8e928;border-radius:4px;padding:20px 16px;margin:0 0 24px;box-shadow:none}
+body .ul .k,body .dl .k,body .sec{font-family:"Albert Sans", system-ui, -apple-system, sans-serif;text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500}
+body .ul .k{color:#a3b3c8}
+body .dl .k{color:#ff8a7a}
+body .sec{color:#545d68;margin:0 0 8px}
+body .sec a{color:#00082e;text-decoration-color:#678802;text-underline-offset:3px}
+body .ul h2{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:1;margin:4px 0 12px;color:#eef2f7}
+body .ul .n{color:#a3b3c8;gap:4px 12px;font-family:"JetBrains Mono", ui-monospace, Menlo, monospace;font-size:.8125rem}
+body .ul .n b{color:#eef2f7;font-weight:500}
+body .ul .pill{border-radius:4px;font-weight:600;color:#00082e}
+body .ul .ls{gap:8px 16px;flex-wrap:wrap;font-size:.9375rem}
+body .ul .ul-graf{margin:10px -6px 6px}
+body .ul .ul-graf svg{display:block;width:100%;height:auto}
+body .ul .ul-graf .ax{font:10px "JetBrains Mono", ui-monospace, Menlo, monospace;fill:#a3b3c8}
+body .ul .ul-graf .vl{font:700 11px "JetBrains Mono", ui-monospace, Menlo, monospace;fill:#eef2f7}
+body .ul .ul-graf .to{font:600 11px "Albert Sans", system-ui, -apple-system, sans-serif;fill:#eef2f7}
+body .ul .com{margin:4px 0 14px}
+body .ul .com ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+body .ul .com li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #24395a;padding:4px 0;font-size:.875rem;color:#eef2f7}
+body .ul .com li b{font-family:"JetBrains Mono", ui-monospace, Menlo, monospace;font-weight:700}
+body .ul .ls a{color:#eef2f7;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#a3b3c8}
+body .ul .ls a:hover{text-decoration-color:#c8e928}
+body .dl .v{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800}
+body .dl .v small{color:#a3b3c8;font-family:"Albert Sans", system-ui, -apple-system, sans-serif}
+body .dl .s{color:#a3b3c8;font-family:"JetBrains Mono", ui-monospace, Menlo, monospace;font-size:.8125rem}
+body .dl .av{color:#eef2f7;font-size:.875rem}
+body .pags{gap:0;margin:0 0 40px;border-top:2px solid #273e5c}
+body .pag{background:transparent;border:0;border-bottom:1px solid #d3d8de;border-radius:0;box-shadow:none;padding:16px 0;gap:16px;color:#00082e;transition:background-color .12s}
+body .pag:hover{transform:none;background:#ebeff2}
+body .pag:active{transform:none;box-shadow:none}
+body .pag img{border-radius:4px}
+body .pag b{font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1.05;color:#00082e}
+body .pag span{color:#071a36;font-size:.9375rem}
+body .pag em{background:none;padding:0;border-radius:0;color:#545d68;font-weight:500;font-size:.8125rem;font-family:"JetBrains Mono", ui-monospace, Menlo, monospace}
+body .pag strong{background:none;color:#00082e;text-align:left;margin:0;padding:0;grid-column:2;font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;font-size:.95rem;text-decoration:underline;text-decoration-color:#678802;text-decoration-thickness:2px;text-underline-offset:4px}
+body .link-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:transparent;color:#00082e;border:2px solid #00082e;border-radius:4px;font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif;font-weight:800;text-transform:uppercase;font-size:1.05rem;padding:10px 16px;margin:0 0 8px;transition:background-color .12s,color .12s}
+body .link-btn:hover{transform:none;background:#ebeff2;color:#00082e}
+body .strava-btn{background:#c8e928;border-color:#c8e928;color:#00082e}
+body .strava-btn:hover{background:#b5d61c;border-color:#b5d61c;color:#00082e}
+body .ic{width:18px;height:18px;flex:none}
+body a:focus-visible{outline:2px solid #678802;outline-offset:2px;transition:none}
+body .footer{color:#545d68;font-size:.8125rem;margin-top:40px;line-height:1.5}
+</style>
+<!-- /auto:tema -->
+
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<body>
+<!--idioma--><nav class="idioma" aria-label="Language"><a href="/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
+
+    <div class="container">
+        <!-- Reemplaza la URL de abajo por el enlace a tu foto real -->
+        <img src="/img/perfil.jpg" width="96" height="96" alt="Pablo Muelas" class="profile-pic">
+
+        <h1>Pablo Muelas</h1><p class="hd">@pablomuelascc, cycling with type 1 diabetes</p>
+        <p class="bio">Cycling, watts and glucose under control. Training like a pro, living like an amateur.<br>I've had type 1 diabetes since I was 18. Here you can see what my glucose does on every ride, what I eat and how to show it on your GPS.</p>
+<!-- auto:ultima -->
+<div class="ul"><div class="k">My latest ride</div><h2>Thursday 24 December</h2><div class="n"><b>69.8</b> km · <b>248</b> m · <b>2 h 30 min</b> · <span class="pill" style="background:#f0b429">69% in range</span> · average <b>148</b> mg/dL</div><div class="ul-graf"><svg class="movil" viewBox="0 0 420 234" role="img" aria-label="Glucose during the ride: from 212 to 143 mg/dL, with the route profile behind it"><rect x="44" y="83.8" width="360" height="101.0" fill="#3fcf7c" fill-opacity=".08"/><polygon points="44.6,194 44.6,171.0 44.6,176.8 45.7,184.4 46.7,187.3 47.8,187.3 49.0,188.3 50.0,189.2 51.3,190.2 52.2,191.1 53.2,190.2 53.8,193.0 54.6,194.0 55.0,194.0 55.9,194.0 57.0,193.0 57.4,193.0 57.9,193.0 59.1,191.1 60.2,189.2 61.2,185.4 62.1,182.5 63.1,178.7 64.2,176.8 65.3,173.0 66.4,171.0 67.4,166.3 68.4,163.4 69.7,162.4 71.1,163.4 72.3,164.3 73.7,167.2 75.1,168.2 76.5,167.2 77.8,166.3 79.1,165.3 80.4,165.3 81.7,165.3 83.0,164.3 84.3,162.4 85.7,161.5 87.1,162.4 88.5,163.4 89.9,165.3 91.2,166.3 92.6,166.3 94.0,167.2 95.4,168.2 96.8,168.2 98.2,169.1 99.5,170.1 100.8,170.1 102.2,170.1 103.5,170.1 104.0,170.1 105.2,170.1 106.5,170.1 107.9,171.0 108.8,163.4 110.3,170.1 111.9,171.0 113.4,172.0 114.9,172.0 116.3,172.0 117.7,171.0 119.1,171.0 120.6,171.0 122.0,172.0 123.3,172.0 124.6,172.0 125.9,172.0 127.3,172.0 128.6,172.0 130.0,172.0 131.3,171.0 132.7,172.0 134.1,172.0 135.4,172.0 136.4,172.0 137.1,172.0 137.9,172.0 139.2,173.0 140.6,173.9 142.0,173.9 143.4,173.9 144.8,173.9 146.2,173.9 147.7,173.9 149.1,173.9 150.7,173.9 152.1,173.9 153.6,175.8 154.8,176.8 156.0,176.8 157.4,178.7 158.8,177.7 160.2,177.7 161.6,177.7 163.1,177.7 164.4,176.8 165.9,176.8 167.2,176.8 168.6,176.8 170.0,175.8 171.4,175.8 172.7,175.8 174.1,173.9 175.7,176.8 177.2,176.8 178.5,174.9 179.5,173.0 180.6,173.9 182.1,174.9 183.5,173.9 184.9,173.0 186.4,173.0 187.8,171.0 189.2,170.1 190.7,170.1 192.0,166.3 193.4,167.2 194.9,168.2 196.5,170.1 197.9,169.1 199.3,170.1 200.3,170.1 201.0,171.0 202.0,172.0 203.2,172.0 204.5,171.0 205.7,171.0 207.0,172.0 208.4,174.9 209.6,174.9 210.9,174.9 212.2,176.8 213.6,176.8 214.9,177.7 216.2,177.7 217.6,178.7 218.9,179.7 220.2,179.7 221.5,178.7 222.6,181.6 223.5,182.5 224.6,182.5 225.7,182.5 226.8,184.4 228.0,185.4 229.2,186.3 230.4,188.3 231.5,187.3 232.7,188.3 232.7,189.2 232.9,189.2 234.0,188.3 234.5,188.3 235.6,187.3 236.8,186.3 237.8,188.3 238.8,187.3 239.8,187.3 240.3,188.3 241.5,188.3 242.7,187.3 243.8,186.3 244.9,186.3 246.1,186.3 247.3,187.3 248.3,188.3 249.5,188.3 250.7,189.2 251.9,189.2 253.1,188.3 254.1,185.4 255.4,186.3 256.7,186.3 258.0,185.4 259.2,183.5 260.2,179.7 261.3,181.6 262.5,183.5 263.7,183.5 264.8,183.5 266.0,182.5 267.2,182.5 268.4,181.6 269.6,180.6 270.8,180.6 272.0,180.6 273.2,178.7 274.2,177.7 275.1,177.7 276.1,175.8 277.0,174.9 277.9,173.0 279.0,172.0 280.1,171.0 281.2,170.1 282.2,168.2 283.4,168.2 284.5,166.3 285.8,164.3 286.9,162.4 288.1,161.5 289.2,159.6 290.4,157.6 291.6,156.7 292.8,154.8 293.9,151.0 294.4,152.9 295.3,150.0 296.3,148.1 297.4,145.2 298.6,145.2 299.9,145.2 300.9,147.1 300.9,146.2 301.5,145.2 302.6,145.2 303.8,145.2 304.6,139.5 305.8,144.3 307.3,150.0 308.5,150.0 309.7,149.0 310.9,148.1 312.0,146.2 313.3,147.1 314.6,150.0 316.1,151.0 317.4,151.0 318.6,150.0 319.6,146.2 320.5,140.4 321.9,147.1 323.2,149.0 324.5,149.0 325.8,151.0 327.2,150.0 328.5,151.0 329.6,150.0 330.6,145.2 331.3,144.3 332.0,145.2 333.2,150.0 334.4,150.0 335.5,147.1 336.5,144.3 337.3,137.6 338.2,138.5 339.7,143.3 341.4,146.2 343.0,150.0 344.7,152.9 346.4,155.7 348.1,157.6 349.8,158.6 351.3,158.6 352.4,159.6 353.5,158.6 354.7,157.6 355.9,157.6 357.1,156.7 358.2,155.7 359.4,155.7 360.7,154.8 361.9,153.8 363.2,151.9 364.5,151.0 365.5,149.0 366.8,150.0 368.0,149.0 369.3,151.0 370.5,151.9 371.7,151.0 372.9,151.9 374.1,151.9 375.3,152.9 376.2,153.8 377.0,153.8 378.1,153.8 378.9,151.9 379.3,151.9 380.5,151.0 382.0,153.8 383.6,158.6 385.1,161.5 386.5,161.5 387.9,162.4 389.0,159.6 390.0,157.6 391.3,165.3 392.5,164.3 393.6,160.5 394.8,161.5 396.1,164.3 397.3,164.3 398.5,165.3 399.9,167.2 401.2,167.2 401.9,168.2 402.8,164.3 403.6,158.6 404.0,153.8 404.0,194" fill="#c9d6e6" fill-opacity=".2"/><polyline points="44.6,171.0 44.6,176.8 45.7,184.4 46.7,187.3 47.8,187.3 49.0,188.3 50.0,189.2 51.3,190.2 52.2,191.1 53.2,190.2 53.8,193.0 54.6,194.0 55.0,194.0 55.9,194.0 57.0,193.0 57.4,193.0 57.9,193.0 59.1,191.1 60.2,189.2 61.2,185.4 62.1,182.5 63.1,178.7 64.2,176.8 65.3,173.0 66.4,171.0 67.4,166.3 68.4,163.4 69.7,162.4 71.1,163.4 72.3,164.3 73.7,167.2 75.1,168.2 76.5,167.2 77.8,166.3 79.1,165.3 80.4,165.3 81.7,165.3 83.0,164.3 84.3,162.4 85.7,161.5 87.1,162.4 88.5,163.4 89.9,165.3 91.2,166.3 92.6,166.3 94.0,167.2 95.4,168.2 96.8,168.2 98.2,169.1 99.5,170.1 100.8,170.1 102.2,170.1 103.5,170.1 104.0,170.1 105.2,170.1 106.5,170.1 107.9,171.0 108.8,163.4 110.3,170.1 111.9,171.0 113.4,172.0 114.9,172.0 116.3,172.0 117.7,171.0 119.1,171.0 120.6,171.0 122.0,172.0 123.3,172.0 124.6,172.0 125.9,172.0 127.3,172.0 128.6,172.0 130.0,172.0 131.3,171.0 132.7,172.0 134.1,172.0 135.4,172.0 136.4,172.0 137.1,172.0 137.9,172.0 139.2,173.0 140.6,173.9 142.0,173.9 143.4,173.9 144.8,173.9 146.2,173.9 147.7,173.9 149.1,173.9 150.7,173.9 152.1,173.9 153.6,175.8 154.8,176.8 156.0,176.8 157.4,178.7 158.8,177.7 160.2,177.7 161.6,177.7 163.1,177.7 164.4,176.8 165.9,176.8 167.2,176.8 168.6,176.8 170.0,175.8 171.4,175.8 172.7,175.8 174.1,173.9 175.7,176.8 177.2,176.8 178.5,174.9 179.5,173.0 180.6,173.9 182.1,174.9 183.5,173.9 184.9,173.0 186.4,173.0 187.8,171.0 189.2,170.1 190.7,170.1 192.0,166.3 193.4,167.2 194.9,168.2 196.5,170.1 197.9,169.1 199.3,170.1 200.3,170.1 201.0,171.0 202.0,172.0 203.2,172.0 204.5,171.0 205.7,171.0 207.0,172.0 208.4,174.9 209.6,174.9 210.9,174.9 212.2,176.8 213.6,176.8 214.9,177.7 216.2,177.7 217.6,178.7 218.9,179.7 220.2,179.7 221.5,178.7 222.6,181.6 223.5,182.5 224.6,182.5 225.7,182.5 226.8,184.4 228.0,185.4 229.2,186.3 230.4,188.3 231.5,187.3 232.7,188.3 232.7,189.2 232.9,189.2 234.0,188.3 234.5,188.3 235.6,187.3 236.8,186.3 237.8,188.3 238.8,187.3 239.8,187.3 240.3,188.3 241.5,188.3 242.7,187.3 243.8,186.3 244.9,186.3 246.1,186.3 247.3,187.3 248.3,188.3 249.5,188.3 250.7,189.2 251.9,189.2 253.1,188.3 254.1,185.4 255.4,186.3 256.7,186.3 258.0,185.4 259.2,183.5 260.2,179.7 261.3,181.6 262.5,183.5 263.7,183.5 264.8,183.5 266.0,182.5 267.2,182.5 268.4,181.6 269.6,180.6 270.8,180.6 272.0,180.6 273.2,178.7 274.2,177.7 275.1,177.7 276.1,175.8 277.0,174.9 277.9,173.0 279.0,172.0 280.1,171.0 281.2,170.1 282.2,168.2 283.4,168.2 284.5,166.3 285.8,164.3 286.9,162.4 288.1,161.5 289.2,159.6 290.4,157.6 291.6,156.7 292.8,154.8 293.9,151.0 294.4,152.9 295.3,150.0 296.3,148.1 297.4,145.2 298.6,145.2 299.9,145.2 300.9,147.1 300.9,146.2 301.5,145.2 302.6,145.2 303.8,145.2 304.6,139.5 305.8,144.3 307.3,150.0 308.5,150.0 309.7,149.0 310.9,148.1 312.0,146.2 313.3,147.1 314.6,150.0 316.1,151.0 317.4,151.0 318.6,150.0 319.6,146.2 320.5,140.4 321.9,147.1 323.2,149.0 324.5,149.0 325.8,151.0 327.2,150.0 328.5,151.0 329.6,150.0 330.6,145.2 331.3,144.3 332.0,145.2 333.2,150.0 334.4,150.0 335.5,147.1 336.5,144.3 337.3,137.6 338.2,138.5 339.7,143.3 341.4,146.2 343.0,150.0 344.7,152.9 346.4,155.7 348.1,157.6 349.8,158.6 351.3,158.6 352.4,159.6 353.5,158.6 354.7,157.6 355.9,157.6 357.1,156.7 358.2,155.7 359.4,155.7 360.7,154.8 361.9,153.8 363.2,151.9 364.5,151.0 365.5,149.0 366.8,150.0 368.0,149.0 369.3,151.0 370.5,151.9 371.7,151.0 372.9,151.9 374.1,151.9 375.3,152.9 376.2,153.8 377.0,153.8 378.1,153.8 378.9,151.9 379.3,151.9 380.5,151.0 382.0,153.8 383.6,158.6 385.1,161.5 386.5,161.5 387.9,162.4 389.0,159.6 390.0,157.6 391.3,165.3 392.5,164.3 393.6,160.5 394.8,161.5 396.1,164.3 397.3,164.3 398.5,165.3 399.9,167.2 401.2,167.2 401.9,168.2 402.8,164.3 403.6,158.6 404.0,153.8" fill="none" stroke="#c9d6e6" stroke-opacity=".55" stroke-width="1"/><line x1="44" x2="404" y1="184.8" y2="184.8" stroke="#ff6b6b" stroke-opacity=".6" stroke-dasharray="5 5"/><text x="38" y="188.8" text-anchor="end" class="ax" style="font-size:14px">70</text><line x1="44" x2="404" y1="83.8" y2="83.8" stroke="#a78bfa" stroke-opacity=".6" stroke-dasharray="5 5"/><text x="38" y="87.8" text-anchor="end" class="ax" style="font-size:14px">180</text><text x="38" y="138.3" text-anchor="end" class="ax" style="font-size:14px">125</text><line x1="44" x2="404" y1="194" y2="194" stroke="#24395a"/><line x1="44.0" x2="44.0" y1="194" y2="198" stroke="#a3b3c8"/><text x="44.0" y="210" text-anchor="start" class="ax" style="font-size:14px">0</text><text x="44.0" y="225" text-anchor="start" class="ax" style="font-size:14px;fill:#5aa2ff">0:00</text><line x1="147.1" x2="147.1" y1="194" y2="198" stroke="#a3b3c8"/><text x="147.1" y="210" text-anchor="middle" class="ax" style="font-size:14px">20</text><text x="147.1" y="225" text-anchor="middle" class="ax" style="font-size:14px;fill:#5aa2ff">0:43</text><line x1="250.2" x2="250.2" y1="194" y2="198" stroke="#a3b3c8"/><text x="250.2" y="210" text-anchor="middle" class="ax" style="font-size:14px">40</text><text x="250.2" y="225" text-anchor="middle" class="ax" style="font-size:14px;fill:#5aa2ff">1:26</text><line x1="353.4" x2="353.4" y1="194" y2="198" stroke="#a3b3c8"/><text x="353.4" y="210" text-anchor="middle" class="ax" style="font-size:14px">60 km</text><text x="353.4" y="225" text-anchor="middle" class="ax" style="font-size:14px;fill:#5aa2ff">2:16</text><line x1="223.6" y1="148.0" x2="232.7" y2="142.4" stroke="#cdcdcd" stroke-width="1.3" stroke-dasharray="3 3"/><line x1="247.5" y1="102.0" x2="247.5" y2="163.2" stroke="#cdcdcd" stroke-width="1.3" stroke-dasharray="3 3"/><line x1="44.6" y1="54.4" x2="47.4" y2="38.8" stroke="#ae65f9" stroke-width="3.5" stroke-linecap="round"/><line x1="47.4" y1="38.8" x2="54.8" y2="14.0" stroke="#9f4aee" stroke-width="3.5" stroke-linecap="round"/><line x1="54.8" y1="14.0" x2="61.4" y2="37.0" stroke="#8227d2" stroke-width="3.5" stroke-linecap="round"/><line x1="61.4" y1="37.0" x2="70.0" y2="56.2" stroke="#9c47ec" stroke-width="3.5" stroke-linecap="round"/><line x1="70.0" y1="56.2" x2="80.7" y2="59.0" stroke="#b069f9" stroke-width="3.5" stroke-linecap="round"/><line x1="80.7" y1="59.0" x2="91.5" y2="64.5" stroke="#b26ffa" stroke-width="3.5" stroke-linecap="round"/><line x1="91.5" y1="64.5" x2="102.5" y2="52.6" stroke="#b77bfb" stroke-width="3.5" stroke-linecap="round"/><line x1="102.5" y1="52.6" x2="112.2" y2="77.4" stroke="#ad61f8" stroke-width="3.5" stroke-linecap="round"/><line x1="112.2" y1="77.4" x2="123.8" y2="70.9" stroke="#c297fe" stroke-width="3.5" stroke-linecap="round"/><line x1="123.8" y1="70.9" x2="134.6" y2="67.3" stroke="#bd89fc" stroke-width="3.5" stroke-linecap="round"/><line x1="134.6" y1="67.3" x2="143.9" y2="76.4" stroke="#ba81fb" stroke-width="3.5" stroke-linecap="round"/><line x1="143.9" y1="76.4" x2="155.3" y2="79.2" stroke="#c295fd" stroke-width="3.5" stroke-linecap="round"/><line x1="155.3" y1="79.2" x2="166.4" y2="87.5" stroke="#c49bfe" stroke-width="3.5" stroke-linecap="round"/><line x1="166.4" y1="87.5" x2="177.7" y2="99.4" stroke="#baaceb" stroke-width="3.5" stroke-linecap="round"/><line x1="177.7" y1="99.4" x2="186.4" y2="104.9" stroke="#8bc2ab" stroke-width="3.5" stroke-linecap="round"/><line x1="186.4" y1="104.9" x2="197.9" y2="115.9" stroke="#75cd8e" stroke-width="3.5" stroke-linecap="round"/><line x1="197.9" y1="115.9" x2="207.0" y2="109.5" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="207.0" y1="109.5" x2="217.6" y2="115.9" stroke="#63d675" stroke-width="3.5" stroke-linecap="round"/><line x1="217.6" y1="115.9" x2="227.0" y2="132.5" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="227.0" y1="132.5" x2="233.5" y2="147.2" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="233.5" y1="147.2" x2="240.3" y2="158.2" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="240.3" y1="158.2" x2="249.5" y2="164.6" stroke="#a4d45f" stroke-width="3.5" stroke-linecap="round"/><line x1="249.5" y1="164.6" x2="259.2" y2="164.6" stroke="#d1d058" stroke-width="3.5" stroke-linecap="round"/><line x1="259.2" y1="164.6" x2="273.2" y2="173.8" stroke="#d1d058" stroke-width="3.5" stroke-linecap="round"/><line x1="273.2" y1="173.8" x2="281.2" y2="172.0" stroke="#ffc04c" stroke-width="3.5" stroke-linecap="round"/><line x1="281.2" y1="172.0" x2="290.4" y2="170.1" stroke="#ffc94f" stroke-width="3.5" stroke-linecap="round"/><line x1="290.4" y1="170.1" x2="298.6" y2="171.0" stroke="#f8cd51" stroke-width="3.5" stroke-linecap="round"/><line x1="298.6" y1="171.0" x2="300.9" y2="192.2" stroke="#ffcd50" stroke-width="3.5" stroke-linecap="round"/><line x1="300.9" y1="192.2" x2="304.1" y2="183.9" stroke="#f8693c" stroke-width="3.5" stroke-linecap="round"/><line x1="304.1" y1="183.9" x2="313.8" y2="138.9" stroke="#ff903d" stroke-width="3.5" stroke-linecap="round"/><line x1="313.8" y1="138.9" x2="323.7" y2="117.8" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="323.7" y1="117.8" x2="332.4" y2="109.5" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="332.4" y1="109.5" x2="342.0" y2="116.9" stroke="#63d675" stroke-width="3.5" stroke-linecap="round"/><line x1="342.0" y1="116.9" x2="354.0" y2="108.6" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="354.0" y1="108.6" x2="363.7" y2="112.3" stroke="#67d47a" stroke-width="3.5" stroke-linecap="round"/><line x1="363.7" y1="112.3" x2="373.6" y2="107.7" stroke="#5cd96b" stroke-width="3.5" stroke-linecap="round"/><line x1="373.6" y1="107.7" x2="381.4" y2="110.4" stroke="#6ad27f" stroke-width="3.5" stroke-linecap="round"/><line x1="381.4" y1="110.4" x2="392.0" y2="108.6" stroke="#60d770" stroke-width="3.5" stroke-linecap="round"/><line x1="392.0" y1="108.6" x2="401.6" y2="108.6" stroke="#67d47a" stroke-width="3.5" stroke-linecap="round"/><line x1="401.6" y1="108.6" x2="404.0" y2="117.8" stroke="#67d47a" stroke-width="3.5" stroke-linecap="round"/><circle cx="232.7" cy="142.4" r="5" fill="#cdcdcd" stroke="#ffffff" stroke-width="2"/><rect x="98.0" y="140.0" width="125.6" height="16" rx="8" fill="#cdcdcd"/><text x="160.8" y="152.0" text-anchor="middle" class="to" style="font-size:13px;fill:#00082e">Caffeine gel 22 g</text><circle cx="247.5" cy="163.2" r="5" fill="#cdcdcd" stroke="#ffffff" stroke-width="2"/><rect x="194.0" y="86.0" width="139.8" height="16" rx="8" fill="#cdcdcd"/><text x="263.9" y="98.0" text-anchor="middle" class="to" style="font-size:13px;fill:#00082e">Gummy bar 45 g</text><text x="44.6" y="45.4" class="vl" style="font-size:14px">212</text><circle cx="404.0" cy="117.8" r="6" fill="#5cd96b" stroke="#ffffff" stroke-width="2.5"/><text x="395.0" y="107.8" text-anchor="end" class="vl" style="font-size:14px">143</text></svg></div><div class="ls"><a href="/en/2026/2026-12-24/">See the ride page →</a><a href="https://www.strava.com/activities/21454465642" target="_blank" rel="noopener">See it on Strava ↗</a><a href="/en/2026/">All my 2026 →</a></div></div>
+<!-- /auto:ultima -->
+<!-- auto:paginas -->
+<p class="sec">My pages</p><div class="pags"><a class="pag" href="/en/2026/" style="--c:#3b82f6"><img src="/img/pag-todo.jpg" alt="" loading="lazy"><div><b>My 2026 on the bike</b><span>All my rides with my glucose: map by month and records</span><em>106 rides · 6,859 km · 82% in range</em></div><strong>See my rides</strong></a><a class="pag" href="/en/glucosa-gps/" style="--c:#1f9d55"><img src="/img/pag-gps.jpg" alt="" loading="lazy"><div><b>How do I see my glucose on my GPS or watch?</b><span>Pick your sensor and your device and I'll tell you how</span><em>Garmin, Karoo, Wahoo, Apple Watch, Amazfit…</em></div><strong>Find my GPS or watch</strong></a><a class="pag" href="/en/glucose-dash/" style="--c:#06b6d4"><img src="/img/pag-glucose-dash.jpg" alt="" loading="lazy"><div><b>Glucose Dash, my app for the Karoo and the Garmin</b><span>Your glucose, power and heart rate in full colour, and one tap to log what you eat</span><em>Free · Karoo, Edge and Garmin watches</em></div><strong>See the guide</strong></a><a class="pag" href="/en/comidas/" style="--c:#c8e928"><img src="/img/pag-comidas.jpg" alt="" loading="lazy"><div><b>What I eat on the bike</b><span>What raises my glucose and by how much: gels, gummies, bars…</span><em>34 intakes logged on 7 rides</em></div><strong>See what I eat</strong></a><a class="pag" href="/en/200-km-con-diabetes/" style="--c:#c8e928"><img src="/img/pag-200km.jpg" alt="" loading="lazy"><div><b>200 km on the bike with diabetes</b><span>What I ate and how my glucose went on my longest ride</span><em>200.3 km · 7 h 05 · 89% in range</em></div><strong>Read how it went</strong></a></div>
+<p class="sec" style="margin:-28px 0 40px">Glucose Dash is now on the Garmin store: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> · <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food</a> · <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>, and <a href="/en/glucose-dash/#relojes">three for watches</a>. And for the Karoo, on <a href="https://github.com/pablomuelascc/glucose-dash/releases/latest" target="_blank" rel="noopener">GitHub</a>.</p><!-- /auto:paginas -->
+
+        <!-- Enlace a Strava -->
+        <a href="https://www.strava.com/athletes/92446924" target="_blank" class="link-btn strava-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Strava</span>
+        </a>
+
+        <!-- Enlace al club T1D Cycling Club en Strava -->
+        <a href="https://www.strava.com/clubs/t1d-cycling-club" target="_blank" class="link-btn club-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s-6 6.3-6 11.3a6 6 0 0 0 12 0c0-5-6-11.3-6-11.3z"/></svg><span>T1D Cycling club on Strava</span>
+        </a>
+
+
+        <!-- Enlace a Instagram -->
+        <a href="https://www.instagram.com/pablomuelascc/" target="_blank" class="link-btn instagram-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>Instagram</span>
+        </a>
+
+        <!-- Enlace a TikTok -->
+        <a href="https://www.tiktok.com/@pablomuelascc" target="_blank" class="link-btn tiktok-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>TikTok</span>
+        </a>
+
+        <!-- Enlace a YouTube -->
+        <a href="https://youtube.com/@pablomuelascc" target="_blank" class="link-btn youtube-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>YouTube</span>
+        </a>
+
+        <!-- Enlace de Contacto -->
+        <a href="mailto:pablomuelascc@gmail.com" class="link-btn contact-btn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>Contact</span>
+        </a>
+
+        <!-- Puedes añadir más enlaces en el futuro copiando y pegando esta línea -->
+        <!-- <a href="ENLACE" target="_blank" class="link-btn">Texto del Botón</a> -->
+
+        <div class="footer">
+            © 2026 Pablo Muelas (@pablomuelascc)<br>The texts, data and photos on this website are mine. They can't be copied or reused without my permission.
+        </div>
+    </div>
+
+</body>
+</html>
