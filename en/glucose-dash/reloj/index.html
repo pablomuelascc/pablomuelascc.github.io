@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your glucose on your Garmin watch: Glucose Dash for Forerunner, fēnix and Venu | @pablomuelascc</title>
+<link rel="canonical" href="https://pablomuelas.cc/en/glucose-dash/reloj/">
+<meta name="description" content="Three free apps to see your glucose on your Garmin watch, with FreeStyle Libre, Dexcom, Nightscout or xDrip+: for training, as a watch face and as glances.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glucose Dash: your glucose on your Garmin watch">
+<meta property="og:description" content="Three free apps to see your glucose on your Garmin watch, with FreeStyle Libre, Dexcom, Nightscout or xDrip+: for training, as a watch face and as glances.">
+<meta property="og:url" content="https://pablomuelas.cc/en/glucose-dash/reloj/">
+<meta property="og:image" content="https://pablomuelas.cc/og/glucose-dash.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Glucose Dash for Garmin watches","url":"https://pablomuelas.cc/en/glucose-dash/reloj/","applicationCategory":"SportsApplication","operatingSystem":"Garmin Connect IQ","description":"Three free apps to see your glucose on your Garmin watch, with FreeStyle Libre, Dexcom, Nightscout or xDrip+: for training, as a watch face and as glances.","inLanguage":"en","author":{"@type":"Person","name":"Pablo Muelas","url":"https://pablomuelas.cc/en/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
+<style>
+/* Tema Sport de pablomuelas.cc, siempre en claro. Una columna; franjas azul tinta para lo que pasa en el aparato, claro para leer. */
+:root{
+  --tinta:#00082e;      /* azul tinta: fondos de las franjas oscuras y texto */
+  --tinta2:#0d1a44;     /* paneles dentro de las franjas */
+  --lima:#c8e928;       /* acento */
+  --lima-txt:#678802;   /* acento legible sobre claro */
+  --fondo:#f6f9fc;
+  --blanco:#ffffff;
+  --gris:#545d68;
+  --linea:#d3d8de;
+  --suave:#9fb0c8;      /* texto secundario sobre tinta */
+  --ok:#00c46a; --alto:#ffd400; --bajo:#ff5a3c; --naranja:#ff8a3d; --azul:#4aa3ff;
+  --f-tit:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-txt:"Albert Sans",system-ui,-apple-system,sans-serif;
+  --f-dat:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 var(--f-txt)}
+::selection{background:var(--lima);color:var(--tinta)}
+a{color:var(--tinta);text-decoration-color:var(--lima-txt);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lima-txt);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-tit);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,6vw,3rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.envol{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ceja{font:600 .78rem/1 var(--f-dat);letter-spacing:.08em;text-transform:uppercase;color:#566f00}
+.oscuro .ceja{color:var(--lima)}
+.entra{color:var(--gris);max-width:62ch;font-size:1.08rem}
+.oscuro .entra{color:var(--suave)}
+section{padding-block:72px}
+.cab{display:grid;gap:12px;margin-bottom:32px}
+
+/* barra de arriba */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--tinta)}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--tinta);color:#fff;border-bottom:1px solid #1c2b57}
+.barra .envol{display:flex;align-items:center;gap:20px;min-height:58px}
+.volver{color:#dfe6f1;text-decoration:none;font:600 .85rem/1 var(--f-dat);white-space:nowrap;padding:8px 12px 8px 0;border-right:1px solid #2a3a68}
+.volver:hover{color:var(--lima)}
+@media (max-width:420px){.marca{display:none}}
+.marca{font:800 1.35rem/1 var(--f-tit);text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
+.marca b{color:var(--lima)}
+.barra nav{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
+.barra nav a{white-space:nowrap;color:#dfe6f1;text-decoration:none}
+.barra nav a:hover{color:var(--lima)}
+.boton{display:inline-flex;align-items:center;gap:8px;background:var(--lima);color:var(--tinta);font:700 .95rem/1 var(--f-txt);padding:12px 18px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.boton:hover{background:#d8f545}
+.boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.barra .boton{padding:9px 14px;font-size:.88rem}
+@media (max-width:1180px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+
+/* portada */
+.oscuro{background:var(--tinta);color:#fff}
+.portada{padding-block:56px 72px}
+.portada .envol{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.portada h1{font-size:clamp(3rem,9vw,5.6rem);margin:14px 0 18px}
+.portada h1 em{font-style:normal;color:var(--lima)}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.precio{font:500 .88rem/1.4 var(--f-dat);color:var(--suave)}
+.precio b{color:#fff}
+.precio a{color:#fff}
+.quien{font-size:.95rem;color:var(--suave);margin-top:22px;max-width:52ch}
+.quien a{color:#fff}
+@media (max-width:860px){.portada .envol{grid-template-columns:1fr;gap:36px}}
+
+/* el Karoo dibujado en código: todo en cqw (1cqw = 1% del ancho de la pantalla) */
+.demo{display:grid;justify-items:center;gap:14px;min-width:0}
+.karoo{position:relative;width:min(100%,380px);background:#1d1f24;border-radius:30px;padding:16px 14px 30px;box-shadow:0 0 0 2px #33363d,0 30px 60px -20px rgba(0,0,0,.6)}
+.karoo::after{content:"";position:absolute;left:50%;bottom:11px;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#33363d}
+.scr{container-type:inline-size;position:relative;aspect-ratio:478/700;max-width:100%;background:#000;color:#fff;border-radius:6px;overflow:hidden;font-family:var(--f-tit);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--zc:#00c46a}
+.scr button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.scr .vista[hidden]{display:none}
+.scr .vista{position:absolute;inset:0}
+.top{cursor:pointer;position:absolute;left:0;right:0;top:0;height:66cqw;background:color-mix(in srgb,var(--zc) 20%,#000);transition:background .5s}
+.st{position:absolute;right:3cqw;top:1.8cqw;font:600 3.6cqw/1 var(--f-tit);color:#e6e9ee;display:flex;gap:3cqw}
+.chips{position:absolute;left:2.4cqw;top:7.5cqw;display:flex;gap:1.3cqw}
+.chip{font:700 3.7cqw/1 var(--f-tit)!important;padding:1.7cqw 2.4cqw!important;border-radius:5cqw;background:#3a3d44!important;text-transform:uppercase}
+.chip.on{background:var(--zc)!important;color:#000!important}
+.cap{position:absolute;right:3cqw;top:7cqw;text-align:right;line-height:1}
+.cap small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.cap b{font:800 7.4cqw/1 var(--f-tit)}
+.big{position:absolute;left:3cqw;right:20cqw;top:16.5cqw;height:30cqw;display:flex;align-items:flex-end;gap:1.4cqw;text-align:left}
+.big b{font:800 33cqw/.8 var(--f-tit);color:var(--zc);letter-spacing:-.02em;transition:color .5s}
+.big small{font:600 6.4cqw/1 var(--f-tit);color:#cfd3da;margin-bottom:1cqw}
+.ztag{position:absolute;right:4cqw;top:17cqw;background:var(--zc);color:#000;font:800 5.6cqw/1 var(--f-tit);padding:1.2cqw 2.6cqw;border-radius:1.6cqw}
+.ladder{position:absolute;right:5cqw;top:26.5cqw;width:11cqw;display:grid;gap:.9cqw}
+.ladder i{display:block;height:1.9cqw;border-radius:1cqw;background:#3a3d44}
+.flecha{position:absolute;right:5cqw;top:22cqw;width:14cqw;height:14cqw;color:var(--zc);transition:transform .6s}
+.tiles{position:absolute;left:2cqw;right:2cqw;top:47cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
+.tile{background:#1a1b1f;border-radius:2cqw;padding:1.8cqw 2.4cqw;height:17cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden}
+.tile small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.tile b{font:800 9.6cqw/1.1 var(--f-tit)}
+.tile em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.banda{position:absolute;left:0;right:0;top:66cqw;height:9cqw;display:flex;align-items:center;justify-content:space-between;padding:0 2cqw}
+.banda button{width:12cqw;height:9cqw;font:600 7cqw/1 var(--f-tit)!important;color:#cfd3da!important}
+.banda div{text-align:center;line-height:1}
+.banda div b{font:800 5cqw/1 var(--f-tit)}
+.banda div small{display:block;font:500 2.6cqw/1.3 var(--f-tit);color:#9aa2ad}
+.pan{position:absolute;left:2cqw;right:2cqw;top:76cqw;bottom:2cqw}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;height:100%}
+.pt{background:#16171b;border-radius:2cqw;padding:2cqw 2.6cqw;border-left:1cqw solid var(--tc,#555);overflow:hidden;position:relative}
+.pt small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em;text-transform:uppercase}
+.pt b{font:800 10cqw/1.15 var(--f-tit)}
+.pt em{font:500 3cqw var(--f-tit);font-style:normal;color:#cfd3da;margin-left:.8cqw}
+.barrita{height:1.4cqw;border-radius:1cqw;background:#33363d;margin-top:1.4cqw;overflow:hidden}
+.barrita i{display:block;height:100%;background:var(--tc)}
+.fila4{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;line-height:1}
+.fila4 small{display:block;font:600 2.8cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fila4 b{font:800 8cqw/1.15 var(--f-tit)}
+.caja{background:#16171b;border-radius:2cqw;margin-top:1.6cqw;padding:1.6cqw}
+.caja svg{display:block;width:100%;height:auto}
+.zonas{display:grid;gap:.8cqw;margin-top:1.4cqw}
+.zonas div{display:grid;grid-template-columns:5cqw 1fr 7cqw;align-items:center;gap:1cqw;font:600 2.6cqw/1 var(--f-tit);color:#cfd3da}
+.zonas i{display:block;height:1.8cqw;border-radius:1cqw}
+.zonas span:last-child{text-align:right}
+/* comidas */
+.fcab{position:absolute;left:0;right:0;top:0;height:16cqw;background:color-mix(in srgb,var(--zc) 20%,#000);display:flex;align-items:center;justify-content:space-between;padding:0 3cqw}
+.fcab .gl{display:flex;align-items:baseline;gap:1.2cqw}
+.fcab .gl b{font:800 12cqw/1 var(--f-tit);color:var(--zc)}
+.fcab .gl small{font:600 3.6cqw/1 var(--f-tit);color:#cfd3da}
+.fcab .gl svg{width:8cqw;height:8cqw;color:var(--zc);align-self:center;transition:transform .6s}
+.fcab .hc{text-align:right;line-height:1}
+.fcab .hc small{display:block;font:600 2.7cqw/1 var(--f-tit);color:#cfd3da;letter-spacing:.04em}
+.fcab .hc b{font:800 9cqw/1.05 var(--f-tit)}
+.fcab .hc b em{font-size:4cqw;font-style:normal}
+.fcab .hc span{display:block;font:500 2.6cqw/1 var(--f-tit);color:#9aa2ad}
+.botonera{position:absolute;left:2cqw;right:2cqw;top:18cqw;bottom:11cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.8cqw}
+.comida{position:relative;background:#1a1b1f!important;border-radius:2.2cqw;border-left:1cqw solid var(--c)!important;text-align:left;padding:2.2cqw 2.6cqw!important;overflow:hidden;transition:transform .08s}
+.comida:active{transform:scale(.97)}
+.comida .nom{font:800 5cqw/1 var(--f-tit);text-transform:uppercase}
+.comida .rac{position:absolute;right:2.6cqw;top:2.6cqw;font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.comida .gr{position:absolute;left:2.6cqw;bottom:2.2cqw;font:800 13cqw/1 var(--f-tit);color:var(--c)}
+.comida .gr em{font-size:4cqw;font-style:normal;color:#9aa2ad;margin-left:.6cqw}
+.comida .x{position:absolute;right:2.4cqw;bottom:2.4cqw;background:var(--c);color:#000;font:800 3.8cqw/1 var(--f-tit);padding:1cqw 2cqw;border-radius:3cqw}
+.comida.flash::after{content:"";position:absolute;inset:0;background:var(--c);opacity:.35;animation:fl .5s forwards}
+@keyframes fl{to{opacity:0}}
+.deshacer{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;height:7.5cqw;border-radius:1.8cqw;background:#3a3d44!important;font:700 3.6cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.deshacer:disabled{opacity:.4;cursor:default}
+/* historial */
+.htit{position:absolute;left:3cqw;right:3cqw;top:18.5cqw;display:flex;justify-content:space-between;font:700 3.6cqw/1 var(--f-tit);text-transform:uppercase}
+.htit span{color:#9aa2ad;font-weight:500}
+.hlista{position:absolute;left:2cqw;right:2cqw;top:25cqw;bottom:2cqw;display:grid;grid-auto-rows:23cqw;gap:1.8cqw;align-content:start;overflow:hidden}
+.hfila{position:relative;background:#1a1b1f;border-radius:2.2cqw;border-left:1cqw solid var(--c);padding:0 3cqw;display:flex;align-items:center;gap:2cqw}
+.hfila .q{flex:1;min-width:0;line-height:1.2}
+.hfila .q b{display:block;font:700 5cqw/1.1 var(--f-tit)}
+.hfila .q small{font:500 3.3cqw/1 var(--f-tit);color:#9aa2ad}
+.hfila .g{font:800 12cqw/1 var(--f-tit);color:var(--c)}
+.hfila .g em{font-size:4cqw;font-style:normal;color:#9aa2ad}
+.hfila .del{border:.4cqw solid #8a2a2a!important;background:#2a0f0f!important;color:#ff6b6b!important;font:700 3.6cqw/1 var(--f-tit)!important;padding:3.4cqw 2.6cqw!important;border-radius:1.8cqw;text-transform:uppercase}
+.hfila.borrar{background:#3a0f12;border:.4cqw solid #ff6b6b}
+.hfila.borrar .q b{color:#ff6b6b}
+.hvacio{position:absolute;left:4cqw;right:4cqw;top:40cqw;text-align:center;font:600 4.4cqw/1.3 var(--f-tit);color:#9aa2ad}
+/* aviso dentro de la pantalla */
+.alerta{position:absolute;left:3cqw;right:3cqw;top:14cqw;z-index:5;background:var(--ac);color:#000;border-radius:3cqw;padding:4cqw;text-align:left;box-shadow:0 2cqw 6cqw rgba(0,0,0,.6);animation:entra .25s ease-out}
+.alerta[hidden]{display:none}
+.alerta b{display:block;font:800 8.4cqw/1 var(--f-tit);text-transform:uppercase}
+.alerta span{display:block;font:600 4.2cqw/1.25 var(--f-tit);margin-top:1.6cqw}
+.alerta small{display:block;font:500 3cqw/1 var(--f-tit);margin-top:2.4cqw;opacity:.7}
+@keyframes entra{from{transform:translateY(-4cqw);opacity:0}}
+.punto{position:absolute;z-index:4;width:7cqw;height:7cqw;border-radius:50%;background:var(--lima);color:var(--tinta);font:800 4.4cqw/7cqw var(--f-tit);text-align:center;box-shadow:0 0 0 1cqw rgba(200,233,40,.3);pointer-events:none;animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 2.6cqw rgba(200,233,40,0)}}
+.p1{left:40cqw;top:28cqw}.p2{right:14cqw;top:67cqw}.p3{left:40cqw;top:40cqw}
+.yatocado .punto{display:none}
+.estado{font:500 .82rem/1.35 var(--f-dat);color:var(--suave);text-align:center;max-width:36ch;min-height:2.7em}
+.estado b{color:var(--lima)}
+.pestanas{display:flex;gap:6px;background:#0d1a44;padding:4px;border-radius:8px;flex-wrap:wrap;justify-content:center}
+.pestanas button{border:0;background:transparent;color:#dfe6f1;font:600 .85rem/1 var(--f-txt);padding:9px 12px;border-radius:6px;cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--lima);color:var(--tinta)}
+.prueba{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.prueba span{font:600 .72rem/1 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);width:100%;text-align:center}
+.prueba button{border:1.5px solid #34467a;background:transparent;color:#fff;font:600 .82rem/1 var(--f-txt);padding:8px 11px;border-radius:999px;cursor:pointer}
+.prueba button:hover{border-color:var(--lima);color:var(--lima)}
+.prueba label{font:500 .8rem var(--f-txt);color:var(--suave);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* el móvil dibujado en código (1cqw = 1% del ancho de la pantalla) */
+.movil-dos{display:grid;grid-template-columns:1fr minmax(0,340px);gap:48px;align-items:start}
+.movil-txt{display:grid;gap:14px;min-width:0}
+.m-lista{display:grid;gap:10px;margin-top:10px}
+.m-lista button{font:inherit;text-align:left;background:var(--blanco);border:1px solid var(--linea);border-left:5px solid var(--linea);border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--tinta);display:grid;gap:4px}
+.m-lista button b{font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.m-lista button span{color:var(--gris);font-size:.94rem}
+.m-lista button:hover{border-color:var(--tinta)}
+.m-lista button[aria-selected="true"]{border-color:var(--tinta);border-left-color:var(--lima);box-shadow:0 6px 18px -10px rgba(0,8,46,.35)}
+.movil-demo{display:grid;justify-items:center;gap:12px;position:sticky;top:80px}
+.m-estado{color:var(--gris)!important}
+.m-estado b{color:var(--lima-txt)!important}
+@media (max-width:860px){.movil-dos{grid-template-columns:1fr;gap:32px}.movil-demo{position:static}}
+.tel{width:min(100%,320px);background:#111;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #2a2d33,0 30px 60px -24px rgba(0,8,46,.55)}
+.msc{container-type:inline-size;position:relative;aspect-ratio:9/18.5;border-radius:30px;overflow:hidden;background:#f6f9fc;color:#00082e;font-family:var(--f-txt)}
+.msc button{font:inherit;color:inherit;cursor:pointer}
+.m-bar{position:absolute;left:0;right:0;top:0;height:8cqw;display:flex;justify-content:space-between;align-items:center;padding:0 7cqw;font:600 3.4cqw/1 var(--f-txt);color:#3b4250;z-index:2;background:#f6f9fc}
+.m-cuerpo{position:absolute;left:0;right:0;top:8cqw;bottom:15cqw;overflow-y:auto;overscroll-behavior:contain;padding:3cqw 5cqw 6cqw;scrollbar-width:none}
+.m-cuerpo::-webkit-scrollbar{display:none}
+.m-nav{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:#fff;border-top:1px solid #d3d8de;display:grid;grid-template-columns:repeat(4,1fr)}
+.m-nav button{border:0;background:none;font:600 3cqw/1.2 var(--f-txt)!important;color:#7a8494!important;display:grid;place-items:center;align-content:center;gap:.6cqw}
+.m-nav button i{font-style:normal;font-size:5cqw;line-height:1}
+.m-nav button.on{color:#00082e!important}
+.m-nav button.on i{background:#c8e928;border-radius:4cqw;padding:.4cqw 3.6cqw}
+.m-back{font:500 3.4cqw/1 var(--f-dat);color:#545d68;border:0;background:none;padding:0}
+.m-h{font:800 10cqw/1 var(--f-tit);text-transform:uppercase;margin:3cqw 0 1.6cqw}
+.m-h2{font:800 7cqw/1.02 var(--f-tit);text-transform:uppercase;margin:6cqw 0 2cqw}
+.m-sub{font-size:3.5cqw;color:#545d68;margin:0 0 3cqw;line-height:1.35}
+.m-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.m-tile{background:#fff;border:1px solid #d3d8de;padding:2.2cqw 2.4cqw}
+.m-tile small{display:block;font-size:2.9cqw;color:#545d68}
+.m-tile b{font:800 6cqw/1.15 var(--f-tit)}
+.m-panel{background:#00082e;color:#fff;margin-top:4cqw;padding:3cqw 2.6cqw 2cqw;border-top:1cqw solid #c8e928}
+.m-panel .t{display:flex;justify-content:space-between;font:800 3.8cqw/1 var(--f-tit);text-transform:uppercase}
+.m-panel .t span{font:400 2.8cqw var(--f-dat);color:#9fb0c8;text-transform:none}
+.m-panel svg{display:block;width:100%;height:auto;margin-top:2cqw}
+.m-panel .bola{cursor:pointer}
+.m-hint{font:500 3cqw/1.3 var(--f-dat);color:#678802;margin:2.4cqw 0 0}
+.m-toma{background:#fff;border:1px solid #d3d8de;margin-top:3cqw;padding:3.4cqw;animation:mEntra .25s ease-out}
+@keyframes mEntra{from{opacity:0;transform:translateY(2cqw)}}
+.m-toma .cab2{display:flex;align-items:center;gap:2cqw;font:800 5.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-toma .cab2 em{font-style:normal;background:#c8e928;width:6cqw;height:6cqw;border-radius:50%;display:grid;place-items:center;font-size:3.6cqw}
+.m-toma .cab2 span{margin-left:auto;font:600 3.6cqw var(--f-tit)}
+.m-toma .cu{font:400 3cqw var(--f-dat);color:#545d68;margin:1.6cqw 0 2.4cqw}
+.m-cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.m-cajas div{background:#eef1f5;padding:1.8cqw}
+.m-cajas div.ya{background:#c8e928}
+.m-cajas small{display:block;font-size:2.6cqw;color:#545d68}
+.m-cajas b{font:800 5cqw/1.2 var(--f-tit)}
+.m-toma p{font-size:3.3cqw;line-height:1.4;margin:2.6cqw 0 0;color:#2a3140}
+.m-boton{display:block;width:100%;margin-top:4cqw;background:#c8e928!important;border:0;padding:3.4cqw!important;font:800 4.2cqw/1 var(--f-tit)!important;text-transform:uppercase}
+.m-boton.sec{background:#fff!important;border:1.5px solid #00082e}
+.m-mapa{background:#1f2328;margin-top:3cqw;position:relative}
+.m-mapa svg{display:block;width:100%;height:auto}
+.m-mapa .cred{position:absolute;right:2cqw;bottom:1.4cqw;font:400 2.2cqw var(--f-dat);color:#8a919c}
+.m-leyenda{display:flex;flex-wrap:wrap;gap:1.4cqw 3cqw;font-size:2.9cqw;color:#545d68;margin-top:2.4cqw}
+.m-leyenda i{display:inline-block;width:3cqw;height:1.4cqw;border-radius:1cqw;margin-right:1cqw;vertical-align:middle}
+.m-fila{border-bottom:1px solid #1d2b57;padding:2.6cqw 0;cursor:pointer;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:#fff!important}
+.m-fila:last-child{border-bottom:0}
+.m-fila .a{display:flex;justify-content:space-between;align-items:baseline}
+.m-fila .a b{font:800 4.6cqw/1 var(--f-tit);text-transform:uppercase}
+.m-fila .a span{font:400 2.6cqw var(--f-dat);color:#9fb0c8}
+.m-fila .fr{display:block;font-size:2.9cqw;color:#c8e928;margin-top:.8cqw}
+.m-fila .barra{display:block;position:relative;height:5cqw;margin-top:1.6cqw}
+.m-fila .barra .eje{position:absolute;left:38%;top:0;bottom:0;width:1px;background:#4b5a82}
+.m-fila .barra .val{position:absolute;top:1cqw;height:3cqw;border-radius:1cqw}
+.m-fila .barra .num{position:absolute;top:0;font:800 4cqw/5cqw var(--f-tit)}
+.m-fila .abre{display:none;margin-top:2cqw}
+.m-fila.on .abre{display:block;animation:mEntra .25s ease-out}
+.m-fila .abre svg{display:block;width:100%;height:auto}
+.m-fila .abre p{font-size:2.9cqw;color:#c9d1dc;margin:1.4cqw 0 0}
+.m-buscar{width:100%;font:400 3.6cqw var(--f-txt);padding:3cqw;border:1px solid #9aa4b2;background:#fff;color:#00082e;margin-top:4cqw}
+.m-orden{display:flex;gap:1.6cqw;margin-top:2.4cqw;overflow-x:auto;scrollbar-width:none}
+.chip,.m-orden button,.banda button{min-height:24px}
+.m-orden button{flex:none;border:1px solid #9aa4b2;background:#fff;font:600 3.1cqw/1 var(--f-txt)!important;padding:2.4cqw 3cqw!important}
+.m-orden button.on{background:#c8e928;border-color:#678802}
+.m-sal{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #d3d8de;background:none;padding:3cqw 0}
+.m-sal .a{display:flex;justify-content:space-between;align-items:center}
+.m-sal .a b{font:800 5.4cqw/1 var(--f-tit);text-transform:uppercase}
+.m-sal .a span{font:700 2.8cqw/1 var(--f-txt);padding:1.2cqw 1.8cqw}
+.m-sal small{display:block;font:400 2.9cqw var(--f-dat);color:#545d68;margin-top:1.2cqw}
+.m-vacio{font-size:3.4cqw;color:#545d68;margin-top:4cqw}
+.m-share{position:absolute;inset:0;z-index:5;background:rgba(0,8,46,.86);display:grid;place-items:center;padding:6cqw;animation:mEntra .2s}
+.m-share[hidden]{display:none}
+.m-card{width:100%;background:#00082e;color:#fff;border:1.4cqw solid #c8e928;padding:5cqw 4cqw}
+.m-card .p{display:inline-block;background:#c8e928;color:#00082e;font:800 3.2cqw/1 var(--f-tit);padding:1.2cqw 2cqw}
+.m-card h4{font:800 8cqw/1 var(--f-tit);text-transform:uppercase;margin:2.4cqw 0 3cqw}
+.m-card .cif{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.m-card .cif small{display:block;font-size:2.6cqw;color:#9fb0c8}
+.m-card .cif b{font:800 5.4cqw/1.1 var(--f-tit)}
+.m-card svg{display:block;width:100%;height:auto;margin-top:3cqw}
+.m-card .fir{font:600 3cqw var(--f-dat);color:#c8e928;margin-top:2.6cqw;text-align:right}
+.m-cerrar{margin-top:4cqw;background:#fff!important;border:0;padding:2.6cqw 6cqw!important;font:700 3.6cqw/1 var(--f-txt)!important}
+.m-share .nota2{color:#c9d1dc;font-size:2.9cqw;margin-top:2cqw;text-align:center}
+
+/* lo que dice «esto se puede tocar» */
+.prueba-ya{display:inline-flex;align-items:center;gap:8px;margin:0;background:var(--lima);color:var(--tinta);font:800 1.05rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.02em;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(200,233,40,.8);animation:llama 1.6s ease-in-out infinite}
+.prueba-ya svg{width:20px;height:20px;transform:rotate(-12deg)}
+.prueba-ya.usado{animation:none;background:transparent;color:var(--lima);box-shadow:inset 0 0 0 1.5px var(--lima)}
+#movil .prueba-ya.usado{color:var(--lima-txt);box-shadow:inset 0 0 0 1.5px var(--lima-txt)}
+@keyframes llama{50%{transform:translateY(-4px)}}
+.dedo{position:absolute;left:50%;top:40%;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;background:rgba(255,255,255,.3);border:.8cqw solid rgba(255,255,255,.95);pointer-events:none;z-index:6;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s}
+.msc .dedo{background:rgba(0,8,46,.16);border-color:rgba(0,8,46,.8)}
+.dedo.ver{opacity:1}
+.dedo.pulsa{animation:pulsa .5s ease-out}
+@keyframes pulsa{0%{transform:scale(1)}35%{transform:scale(.72);box-shadow:0 0 0 0 rgba(200,233,40,.9)}100%{transform:scale(1);box-shadow:0 0 0 9cqw rgba(200,233,40,0)}}
+.karoo.toca,.tel.toca{animation:aro 2.4s ease-in-out infinite}
+@keyframes aro{50%{box-shadow:0 0 0 2px #33363d,0 0 0 9px rgba(200,233,40,.45),0 30px 60px -20px rgba(0,0,0,.6)}}
+/* llamadas a probar */
+.boton svg{width:20px;height:20px;transform:rotate(-12deg);flex:none}
+.boton.grande{font-size:1.02rem;padding:15px 20px;box-shadow:0 10px 26px -12px rgba(200,233,40,.9)}
+.llamada{position:relative;margin:0 0 6px;background:var(--lima);color:var(--tinta);border-radius:14px;padding:12px 20px 13px;text-align:center;display:grid;gap:4px;max-width:340px;box-shadow:0 14px 30px -14px rgba(200,233,40,.9);animation:llama 1.6s ease-in-out infinite}
+.llamada::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--lima)}
+.llamada b{display:flex;align-items:center;justify-content:center;gap:8px;font:800 1.55rem/1 var(--f-tit);text-transform:uppercase;letter-spacing:.01em}
+.llamada b svg{width:24px;height:24px;transform:rotate(-12deg)}
+.llamada small{font:600 .86rem/1.3 var(--f-txt)}
+.llamada.usado{animation:none}
+.franja{background:var(--lima);padding-block:26px}
+.franja .envol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.franja-txt{font-size:1.12rem;max-width:58ch;min-width:0}
+.franja-txt b{font:800 1.5rem/1 var(--f-tit);text-transform:uppercase;margin-right:6px}
+.franja-bot{display:flex;flex-wrap:wrap;gap:10px}
+.franja .boton{background:var(--tinta);color:#fff}
+.franja .boton:hover{background:#13235a}
+.franja .boton.linea{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.karoo.foco,.tel.foco{animation:foco 1s ease-out 2}
+@keyframes foco{0%{box-shadow:0 0 0 2px #33363d,0 0 0 0 rgba(200,233,40,.95)}100%{box-shadow:0 0 0 2px #33363d,0 0 0 26px rgba(200,233,40,0)}}
+/* manual en tres toques */
+.toques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.toque{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
+.toque .n{width:34px;height:34px;border-radius:50%;background:var(--lima);font:800 1.15rem/34px var(--f-tit);text-align:center}
+.toque p{color:var(--gris)}
+@media (max-width:760px){.toques{grid-template-columns:1fr}}
+
+/* el número grande */
+.colores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.color{display:grid;gap:10px}
+.color img{border-radius:8px}
+.color h3{font-size:1.2rem}
+.color p{color:var(--gris);font-size:.95rem}
+.oscuro .color p{color:var(--suave)}
+@media (max-width:640px){.colores{grid-template-columns:1fr}}
+
+/* carruseles */
+.carrusel{position:relative}
+.pista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;min-width:0}
+.pista::-webkit-scrollbar{display:none}
+.ficha{scroll-snap-align:start;flex:0 0 auto;display:grid;gap:12px;align-content:start}
+.ficha img{border-radius:8px}
+.ficha h3{font-size:1.25rem}
+.ficha p{color:var(--gris);font-size:.95rem;max-width:36ch}
+.oscuro .ficha p{color:var(--suave)}
+.ficha.panel{width:min(78vw,340px)}
+.ficha.garmin{width:min(60vw,230px)}
+.ficha.movil{width:min(62vw,250px)}
+.ficha.movil img{border:1px solid var(--linea)}
+.mandos{display:flex;align-items:center;gap:10px;margin-top:18px}
+.mandos button{width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+.mandos button:hover{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+.mandos span{font:500 .82rem var(--f-dat);color:var(--gris);margin-left:6px}
+.oscuro .mandos span{color:var(--suave)}
+
+/* avisos */
+.avisos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aviso-k{font:inherit;text-align:left;cursor:pointer;border-top:0;border-right:0;border-bottom:0;background:#111317;color:#fff;border-radius:8px;padding:14px 16px 14px 18px;border-left:6px solid var(--c);display:grid;gap:4px}
+.aviso-k:hover{background:#1b1e24}
+.aviso-k b{font:800 1.45rem/1 var(--f-tit);text-transform:uppercase;color:var(--c)}
+.aviso-k span{font-size:.9rem;color:#c9d1dc}
+@media (max-width:860px){.avisos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.avisos{grid-template-columns:1fr}}
+
+/* comidas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dos img{border-radius:10px}
+.lista{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.lista li{padding-left:22px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:2px;background:var(--lima)}
+@media (max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* comparación */
+.tabla{overflow-x:auto;background:var(--blanco);border:1px solid var(--linea);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.98rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font:600 .76rem/1.2 var(--f-dat);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+thead th.gd{color:var(--tinta)}
+td.si{font-weight:700}
+td.si::before{content:"✓ ";color:var(--lima-txt)}
+td.no{color:var(--gris)}
+td.gd,th.gd{background:#f2fbd2}
+
+/* fuentes */
+.fuentes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fuente{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.fuente h3{font-size:1.2rem}
+.fuente p{font-size:.92rem;color:var(--gris)}
+.fuente .tag{font:600 .7rem/1 var(--f-dat);text-transform:uppercase;letter-spacing:.06em;color:var(--lima-txt)}
+@media (max-width:900px){.fuentes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fuentes{grid-template-columns:1fr}}
+.nota{font-size:.9rem;color:var(--gris);margin-top:16px;max-width:75ch}
+
+/* instalar */
+.instalar{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:24px;min-width:0}
+.paso ol{padding-left:22px;margin:14px 0 0;display:grid;gap:10px}
+.paso ul{padding-left:20px;margin:8px 0 0}
+.paso .compat{font-size:.92rem;color:var(--gris);margin-top:8px}
+@media (max-width:820px){.instalar{grid-template-columns:1fr}}
+.sanitario{background:#fff4d6;border-left:5px solid #e0a800;padding:14px 18px;border-radius:6px;margin-top:26px;max-width:80ch}
+
+/* dudas */
+.dudas{display:grid;gap:10px;max-width:780px}
+details{background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+summary::after{content:"+";float:right;font:700 1.2rem/1 var(--f-dat);color:var(--lima-txt)}
+details[open] summary::after{content:"–"}
+.dudas h3{margin:22px 0 2px}
+details p{padding:0 0 16px;color:var(--gris)}
+
+/* propuestas */
+.propon{display:grid;gap:16px;max-width:640px;margin-top:26px}
+.propon label{display:grid;gap:6px;font-weight:700}
+.propon label small{font-weight:400;color:var(--gris)}
+.propon select,.propon textarea,.propon input{font:inherit;font-weight:400;width:100%;padding:12px 14px;border:1px solid #8791a6;border-radius:8px;background:var(--blanco);color:var(--tinta)}
+.propon textarea{min-height:130px;resize:vertical}
+.propon :focus-visible{outline:3px solid var(--lima-txt);outline-offset:2px}
+.propon button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}
+.propon button[disabled]{opacity:.6;cursor:default}
+.propon .trampa{position:absolute;left:-9999px}
+.propon .aviso{font-size:.92rem;color:var(--gris);margin:0}
+.propon .estado{margin:0;font-weight:700}
+
+/* cierre */
+.cierre{text-align:left}
+.cierre .envol{display:grid;gap:18px}
+.cierre h2{font-size:clamp(2.4rem,8vw,4.2rem)}
+footer{padding-block:36px 48px;font-size:.92rem;color:var(--gris)}
+footer .envol{display:grid;gap:10px}
+footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.ficha h3 .beta{font-size:.62rem;padding:3px 6px;margin-left:6px}
+.aviso-k.fijo{cursor:default}
+.aviso-k.fijo:hover{background:#111317}
+#primeros .paso h4{margin:18px 0 0;font-size:1rem}
+#primeros code,#instalar code{font-family:var(--f-dat);background:var(--linea);padding:1px 5px;border-radius:4px}
+.beta{display:inline-block;background:var(--lima);color:var(--tinta);font:700 .72rem/1 var(--f-dat);padding:4px 7px;border-radius:4px;vertical-align:middle;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){section{padding-block:52px}}
+.ficha.reloj{width:min(66vw,260px)}
+.ficha.reloj img{width:100%;height:auto}
+.tres{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);margin-top:34px}
+@media (max-width:900px){.tres{grid-template-columns:1fr}}
+.tres .paso{color:var(--tinta);display:flex;flex-direction:column;gap:10px}
+.tres .paso .ceja{color:var(--lima-txt)}
+.tres .paso .botones{margin:auto 0 0;padding-top:8px}
+.cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;padding:5px;border:1px solid #2a3a68;border-radius:12px;margin-bottom:26px}
+.cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.cual a small{font:500 .74rem/1.2 var(--f-dat);text-transform:none;color:var(--suave)}
+.cual a:hover{background:var(--tinta2)}.cual a[aria-current]{background:var(--lima);color:var(--tinta)}.cual a[aria-current] small{color:var(--tinta)}
+.cual a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.alreloj .envol{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center}
+.alreloj .cab{margin:0}.alreloj img{width:100%;height:auto;border-radius:50%}
+@media (max-width:760px){.alreloj .envol{grid-template-columns:1fr;gap:24px}.alreloj img{max-width:220px}}
+#mini .paso{margin-top:32px;max-width:760px}
+.hr{display:grid;justify-items:center}.hr img{width:min(100%,362px);border-radius:50%}
+.tres{margin-top:0}.relojes-l{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:80ch}.relojes-l li{border-left:4px solid var(--lima);padding-left:14px}
+</style>
+
+<!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
+<body>
+<!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucose-dash/reloj/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
+<header class="barra">
+  <div class="envol">
+    <a class="volver" href="/en/" title="Go to the pablomuelas.cc home page">← @pablomuelascc</a> <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
+    <nav aria-label="Sections">
+      <a href="/en/glucose-dash/">On the GPS</a> <a href="#pantallas">Screens</a> <a href="#cuales">Which watches</a> <a href="#instalar">Install</a> <a href="#dudas">Questions</a>
+    </nav>
+    <a class="boton" href="#apps">The three apps</a>
+  </div>
+</header>
+
+<main id="arriba">
+<section class="oscuro portada">
+  <div class="envol">
+    <div>
+      <nav class="cual" aria-label="Where do you want to see your glucose?">
+        <a href="/en/glucose-dash/">On the GPS<small>Garmin Edge and Karoo</small></a> <a href="/en/glucose-dash/reloj/" aria-current="page">On the watch<small>Garmin watches</small></a>
+      </nav>
+      <p class="ceja">Garmin watches · <span class="beta">BETA</span> · now in the Garmin store</p>
+      <h1>Your glucose, <em>on your wrist.</em></h1>
+      <p class="entra">Three free apps for your Garmin watch. You can use one or all three. Pick based on when you want to see it: training, all day, or only when you look for it.</p>
+      <div class="botones"><a class="boton grande" href="#apps">See the three apps</a><a class="boton linea" href="#cuales">Does it work on my watch?</a></div>
+      <p class="precio"><b>Free.</b> No accounts, no subscription and no servers of mine in between.</p>
+    </div>
+    <div class="hr"><img src="/glucose-dash/img/e_anillo.jpg" alt="Watch face with a coloured ring showing the last 3 hours of glucose" width="362" height="362"></div>
+  </div>
+</section>
+<section id="apps">
+  <div class="envol">
+    <div class="cab"><p class="ceja">The three apps</p><h2>When do you want to see it?</h2></div>
+    <div class="tres">
+      <div class="paso">
+        <p class="ceja">For training</p>
+        <h3>Glucose Dash Watch</h3>
+        <p>A data field for any activity: cycling, running, hiking. It vibrates to warn you if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
+        <p class="compat">On the watch: activity settings → Data Screens → choose a field → Connect IQ.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Watch app in the store ↗</a></div>
+      </div>
+      <div class="paso">
+        <p class="ceja">For all day</p>
+        <h3>Glucose Dash Face</h3>
+        <p>The time and your glucose with just a look at your wrist. 11 designs, which you switch in the settings (on watches with less memory, 7), and its own always-on display on AMOLED watches that allow it. If you're very low or very high, the whole screen changes colour. It doesn't vibrate, because Garmin doesn't let watch faces do that.</p>
+        <p class="compat">On the watch: press and hold on the watch face and pick it.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Watch face in the store ↗</a><a class="boton linea" href="/en/glucose-dash/esferas/">See the 11 designs</a></div>
+      </div>
+      <div class="paso">
+        <p class="ceja">If you don't want to change your watch face</p>
+        <h3>Glucose Dash Glance</h3>
+        <p>Your glucose in the glance list. You can also log what you eat from there. It also sends it to your Face It watch faces and to others that show data from other apps.</p>
+        <p class="compat">On the watch: go to your glances and add it to the list.</p>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See its page</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="oscuro" id="pantallas">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Screens</p><h2>This is how it looks.</h2><p class="entra">Screenshots from the Garmin simulator, with sample data.</p></div>
+    <div class="carrusel" data-carrusel>
+      <div class="pista" tabindex="0" aria-label="Glucose Dash on Garmin watches">
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_campo.jpg" alt="Garmin watch with glucose 142 dropping, change over 5 and 15 minutes and a 3-hour graph" loading="lazy" width="500" height="488"><h3>Watch · full screen</h3><p>In your activity: your glucose, how much it's changed over 5 and 15 minutes, 3 hours of graph, plus low, high and % in range.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/r_hueco.jpg" alt="Watch with glucose 63 in several slots" loading="lazy" width="400" height="400" style="border-radius:50%"><h3>Watch · in a slot</h3><p>Next to your other activity data.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/r_aviso.jpg" alt="Full-screen purple alert: very high, 262" loading="lazy" width="400" height="400" style="border-radius:50%"><h3>Watch · the alert</h3><p>Full screen. You turn it on in the activity alerts.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_manda.jpg" alt="Watch face with the time 10:42 and glucose 142 in large, dropping" loading="lazy" width="500" height="488"><h3>Watch face · Glucose first</h3><p>Glucose is the biggest thing. The time sits on top.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_anillo.jpg" alt="Watch face with a coloured ring showing the last 3 hours of glucose" loading="lazy" width="500" height="488"><h3>Watch face · 3-hour ring</h3><p>The edge of the watch is your last 3 hours, with the colour of each reading.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_clasica.jpg" alt="Watch face with the time in large, glucose 142, graph and steps" loading="lazy" width="500" height="488"><h3>Watch face · Classic</h3><p>The time in large, the glucose below, the graph and your steps.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_deportiva.jpg" alt="Sport watch face with the time, glucose 142, 72% in range and low 62" loading="lazy" width="500" height="488"><h3>Watch face · Sport</h3><p>Time and glucose on one line, a big graph, % in range and low.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_vistazo.jpg" alt="Watch glance list with glucose 142, dropping 28" loading="lazy" width="500" height="488"><h3>Glance · in the list</h3><p>Your glucose as you scroll through the glances, with whatever watch face you have.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_abierto.jpg" alt="Open glance with glucose 142 and the 3-hour graph" loading="lazy" width="500" height="488"><h3>Glance · when opened</h3><p>The glucose in large and the last 3 hours.</p></div>
+        <div class="ficha reloj"><img src="/glucose-dash/img/w_edge.jpg" alt="Edge with the Glucose Dash glance: glucose 142 and graph" loading="lazy" width="500" height="488"><h3>Glance · on the Edge</h3><p>Also on Edge 540 and newer, without starting an activity.</p></div>
+      </div>
+      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
+    </div>
+  </div>
+</section>
+<section id="cuales">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Which watches</p><h2>Does it work on yours?</h2></div>
+    <ul class="relojes-l">
+      <li><b>All three:</b> Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, fēnix 7, 8, 9 and E, epix (Gen 2), Enduro 3 and 4, Venu 2, 3, 4, Sq 2 and X1, vívoactive 5 and 6, Instinct 3 AMOLED and more. New since 24 December: Forerunner 70 and Approach S50, S70 and S72.</li>
+      <li><b>Watch and Watch face, but not the Glance:</b> fēnix 5 Plus and 6 Pro and Forerunner 245 Music, 745 and 945.</li>
+      <li><b>Watch face only:</b> fēnix 6 and 6S, Forerunner 55 and 245, Venu, Venu Sq and vívoactive 4 and 4S.</li>
+    </ul>
+    <p class="nota">In the store you can check if yours is there. The Glance also works on the Edge 540 and later. Is your watch not a Garmin? In <a href="/en/glucosa-gps/">my guide</a> I tell you how to see your glucose on an Apple Watch, a Samsung, an Amazfit or a Xiaomi.</p>
+  </div>
+</section>
+<section id="instalar" style="padding-top:0">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Install</p><h2>How to set it up.</h2></div>
+    <div class="paso" style="max-width:760px">
+      <ol>
+        <li>On your phone, install it from <b>Connect IQ</b> and sync your watch.</li>
+        <li>In its <b>settings</b>, pick your glucose source and type in your details: Nightscout, LibreLinkUp, Dexcom Share or xDrip+ / Juggluco.</li>
+        <li>On the watch:
+          <ul><li><b>Watch:</b> activity settings → Data Screens → pick a field → Connect IQ.</li>
+          <li><b>Watch face:</b> press and hold on the watch face and choose it.</li>
+          <li><b>Glance:</b> go into the glances and add it to the list.</li></ul></li>
+        <li>Keep your phone close, with Garmin Connect.</li>
+      </ol>
+      <p class="compat">On the watch face and the glance, glucose arrives every 5 minutes, which is the minimum Garmin allows.</p>
+    </div>
+    <p class="nota">They're new. If you try one on your watch, tell me how it goes at <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
+    <div class="sanitario"><b>It's not a medical device.</b> It shows your sensor data for information only. Don't make treatment decisions with it: always check your sensor, your meter or the official app.</div>
+  </div>
+</section>
+<section id="dudas" style="padding-top:0">
+  <div class="envol">
+    <div class="cab"><p class="ceja">Questions</p><h2>About the watch.</h2></div>
+    <div class="dudas">
+      <details><summary>Which one do I install?</summary><p>If you want it while you train, Watch. If you want to see it all day, Watch face. If you don't want to change your watch face, Glance. You can use all three at once.</p></details>
+      <details><summary>I've installed it and nothing shows up</summary><p>It is almost always the source: it comes set to Nightscout. On your phone, open the app settings in Connect IQ or Garmin Connect, pick yours and fill in your details. Then wait: the first reading can take up to 5 minutes.</p></details>
+      <details><summary>I have a FreeStyle Libre, what do I choose?</summary><p>Choose <b>LibreLinkUp</b>, which is a different app from LibreLink. In LibreLink, under Connect, invite a LibreLinkUp account; open LibreLinkUp, accept the invitation and the terms, and check you can see your glucose there. In the Glucose Dash settings, enter the email and password of that LibreLinkUp account.</p></details>
+      <details><summary>Does it work without the phone?</summary><p>No. The sensor talks to your phone, and the phone passes the glucose to the watch through Garmin Connect. Take it with you.</p></details>
+      <details><summary>Does it work if I have an iPhone?</summary><p>Yes, with LibreLinkUp, Dexcom Share or Nightscout. Reading directly from xDrip+ or Juggluco only works with Android.</p></details>
+      <details><summary>The backlight doesn't come on when I turn my wrist</summary><p>The watch turns the light on, not the watch face: Garmin doesn't let a watch face control it. On <a href="/en/glucose-dash/esferas/">the watch faces page</a> I tell you what to look at.</p></details>
+      <details><summary>Does it use more battery?</summary><p>A bit more than a normal watch face, because it asks for glucose every 5 minutes through the phone. I haven't measured it on a real watch. If you notice it, tell me.</p></details>
+    </div>
+    <p class="nota">Is yours not here? Have a look at <a href="/en/glucose-dash/#dudas">all the Glucose Dash questions</a> or <a href="/en/glucose-dash/#propuestas">tell me what I could improve</a>.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="envol"><p><a href="/en/glucosa-gps/libre-garmin/">Libre on the Garmin</a> · <a href="/en/glucosa-gps/libre-karoo/">Libre on the Karoo</a></p>
+    <p>Made by Pablo Muelas, @pablomuelascc: cycling with type 1 diabetes.</p>
+    <p>The Karoo app is based on <a href="https://github.com/mschache/pangu-dash">Pangu Dash</a>, which is open source (Apache 2.0 licence). Glucose Dash is not an official app of Pangu Dash, Hammerhead or Garmin.</p>
+    <ul>
+      <li><a href="https://www.instagram.com/pablomuelascc/">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@pablomuelascc">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@pablomuelascc">TikTok</a></li>
+      <li><a href="https://www.strava.com/athletes/92446924">Strava</a></li>
+      <li><a href="/en/glucose-dash/privacidad/">App privacy</a></li>
+      <li><a href="/en/">pablomuelas.cc</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+[].forEach.call(document.querySelectorAll("[data-carrusel]"),function(c){
+  var p=c.querySelector(".pista");function va(n){var f=p.querySelector(".ficha");p.scrollBy({left:n*(f.offsetWidth+18),behavior:"smooth"})}
+  c.querySelector("[data-ant]").addEventListener("click",function(){va(-1)});c.querySelector("[data-sig]").addEventListener("click",function(){va(1)});
+});
+</script>
+</body>
+</html>

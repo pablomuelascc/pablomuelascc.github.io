@@ -449,8 +449,14 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .tres .paso{color:var(--tinta);display:flex;flex-direction:column;gap:10px}
 .tres .paso .ceja{color:var(--lima-txt)}
 .tres .paso .botones{margin:auto 0 0;padding-top:8px}
-#relojes .nota a{color:var(--lima)}
-#relojes .nota{font-size:1rem;margin-top:20px;max-width:80ch}
+.cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;padding:5px;border:1px solid #2a3a68;border-radius:12px;margin-bottom:26px}
+.cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.cual a small{font:500 .74rem/1.2 var(--f-dat);text-transform:none;color:var(--suave)}
+.cual a:hover{background:var(--tinta2)}.cual a[aria-current]{background:var(--lima);color:var(--tinta)}.cual a[aria-current] small{color:var(--tinta)}
+.cual a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.alreloj .envol{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center}
+.alreloj .cab{margin:0}.alreloj img{width:100%;height:auto;border-radius:50%}
+@media (max-width:760px){.alreloj .envol{grid-template-columns:1fr;gap:24px}.alreloj img{max-width:220px}}
 #mini .paso{margin-top:32px;max-width:760px}
 </style>
 
@@ -461,7 +467,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   <div class="envol">
     <a class="volver" href="/en/" title="Go to the pablomuelas.cc home page">← @pablomuelascc</a> <a class="marca" href="#arriba">Glucose <b>Dash</b></a>
     <nav aria-label="Sections">
-      <a href="#como">How to use</a> <a href="#paneles">Panels</a> <a href="#comidas">Food</a> <a href="#mini">Mini</a> <a href="#relojes">Watches</a> <a href="#movil">Phone</a> <a href="#instalar">Install</a> <a href="#primeros">Getting started</a> <a href="#dudas">Questions</a>
+      <a href="#como">How to use</a> <a href="#paneles">Panels</a> <a href="#comidas">Food</a> <a href="#mini">Mini</a> <a href="/en/glucose-dash/reloj/">On the watch</a> <a href="#movil">Phone</a> <a href="#instalar">Install</a> <a href="#primeros">Getting started</a> <a href="#dudas">Questions</a>
     </nav>
     <a class="boton" href="#gps" data-probar="k">Try it here</a>
   </div>
@@ -471,14 +477,17 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 <section class="oscuro portada">
   <div class="envol">
     <div>
-      <p class="ceja">Hammerhead Karoo · Garmin Edge · Garmin watches · <span class="beta">BETA</span></p>
+      <nav class="cual" aria-label="Where do you want to see your glucose?">
+        <a href="/en/glucose-dash/" aria-current="page">On the GPS<small>Garmin Edge and Karoo</small></a> <a href="/en/glucose-dash/reloj/">On the watch<small>Garmin watches</small></a>
+      </nav>
+      <p class="ceja">Hammerhead Karoo · Garmin Edge · <span class="beta">BETA</span></p>
       <h1>Ride with <em>your glucose in sight.</em></h1>
       <p class="entra">Your glucose, power, heart rate and speed in full colour on your GPS, with alerts that beep and one tap to log what you eat.</p>
       <div class="botones">
         <a class="boton grande" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Try it here: tap the GPS</a> <a class="boton linea" href="#instalar">Install it</a>
       </div>
       <p class="precio"><b>Free.</b> No accounts, no subscription and no servers of mine in between.</p>
-      <p class="precio"><b>Already in the Garmin store:</b> <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a>, <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food</a> and <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>. And <a href="#relojes">three for watches</a>.</p>
+      <p class="precio"><b>Now in the Garmin store:</b> <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a>, <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food</a> and <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</p>
       <p class="precio"><b>Questions?</b> Have a look at <a href="#dudas">the questions about the app</a>.</p>
       <p class="quien">I'm Pablo, <a href="/en/">@pablomuelascc</a>. I ride with type 1 diabetes and I wanted to see my glucose without getting my phone out and log every gel without stopping. I made this app for myself and now anyone can use it.</p>
     </div>
@@ -724,52 +733,15 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   </div>
 </section>
 
-<section class="oscuro" id="relojes">
+<section class="oscuro alreloj" id="relojes">
   <div class="envol">
     <div class="cab">
-      <p class="ceja">Garmin watches · <span class="beta">BETA</span> · now in the Garmin store</p>
-      <h2>Your glucose, on your wrist too.</h2>
-      <p class="entra">Three free apps for your Garmin watch. You can use one or all three. Pick based on when you want to see it: training, all day, or only when you look for it.</p>
+      <p class="ceja">Garmin watches</p>
+      <h2>Want it on your wrist?</h2>
+      <p class="entra">For the watch there are three different apps, also free: one for training, a watch face for the whole day and a glance. They have their own page.</p>
+      <div class="botones" style="margin-bottom:0"><a class="boton" href="/en/glucose-dash/reloj/">See the watch apps</a></div>
     </div>
-    <div class="carrusel" data-carrusel>
-      <div class="pista" tabindex="0" aria-label="Glucose Dash on Garmin watches">
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_campo.jpg" alt="Garmin watch with glucose 142 dropping, change over 5 and 15 minutes and a 3-hour graph" loading="lazy" width="500" height="488"><h3>Watch · full screen</h3><p>In your activity: your glucose, how much it's changed over 5 and 15 minutes, 3 hours of graph, plus low, high and % in range.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_manda.jpg" alt="Watch face with the time 10:42 and glucose 142 in large, dropping" loading="lazy" width="500" height="488"><h3>Watch face · Glucose first</h3><p>Glucose is the biggest thing. The time sits on top.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_anillo.jpg" alt="Watch face with a coloured ring showing the last 3 hours of glucose" loading="lazy" width="500" height="488"><h3>Watch face · 3-hour ring</h3><p>The edge of the watch is your last 3 hours, with the colour of each reading.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_clasica.jpg" alt="Watch face with the time in large, glucose 142, graph and steps" loading="lazy" width="500" height="488"><h3>Watch face · Classic</h3><p>The time in large, the glucose below, the graph and your steps.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_deportiva.jpg" alt="Sport watch face with the time, glucose 142, 72% in range and low 62" loading="lazy" width="500" height="488"><h3>Watch face · Sport</h3><p>Time and glucose on one line, a big graph, % in range and low.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_vistazo.jpg" alt="Watch glance list with glucose 142, dropping 28" loading="lazy" width="500" height="488"><h3>Glance · in the list</h3><p>Your glucose as you scroll through the glances, with whatever watch face you have.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_abierto.jpg" alt="Open glance with glucose 142 and the 3-hour graph" loading="lazy" width="500" height="488"><h3>Glance · when opened</h3><p>The glucose in large and the last 3 hours.</p></div>
-        <div class="ficha reloj"><img src="/glucose-dash/img/w_edge.jpg" alt="Edge with the Glucose Dash glance: glucose 142 and graph" loading="lazy" width="500" height="488"><h3>Glance · on the Edge</h3><p>Also on Edge 540 and newer, without starting an activity.</p></div>
-      </div>
-      <div class="mandos"><button type="button" data-ant aria-label="Previous">←</button><button type="button" data-sig aria-label="Next">→</button><span>Swipe to see more</span></div>
-    </div>
-    <div class="tres">
-      <div class="paso">
-        <p class="ceja">For training</p>
-        <h3>Glucose Dash Watch</h3>
-        <p>A data field for any activity: cycling, running, hiking. It vibrates to warn you if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
-        <p class="compat">On the watch: activity settings → Data Screens → choose a field → Connect IQ.</p>
-        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Watch in the store ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">See its page</a></div>
-      </div>
-      <div class="paso">
-        <p class="ceja">For all day</p>
-        <h3>Glucose Dash Face</h3>
-        <p>The time and your glucose with just a look at your wrist. 11 designs, which you switch in the settings (on watches with less memory, 7), and its own always-on display on AMOLED watches that allow it. If you're very low or very high, the whole screen changes colour. It doesn't vibrate, because Garmin doesn't let watch faces do that.</p>
-        <p class="compat">On the watch: press and hold on the watch face and pick it.</p>
-        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Watch face in the store ↗</a><a class="boton linea" href="/en/glucose-dash/esferas/">See the 11 designs</a></div>
-      </div>
-      <div class="paso">
-        <p class="ceja">If you don't want to change your watch face</p>
-        <h3>Glucose Dash Glance</h3>
-        <p>Your glucose in the glance list. You can also log what you eat from there. It also sends it to your Face It watch faces and to others that show data from other apps.</p>
-        <p class="compat">On the watch: go to your glances and add it to the list.</p>
-        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See its page</a></div>
-      </div>
-    </div>
-    <p class="entra nota">Install them from <b>Connect IQ</b> on your phone and choose your source in their settings: Nightscout, LibreLinkUp, Dexcom Share or xDrip+ / Juggluco. Your phone needs to be nearby, with Garmin Connect. On the watch face and the glance, glucose updates every 5 minutes. That's the shortest Garmin allows.</p>
-    <p class="entra nota"><b>Watches:</b> Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, fēnix 7, 8, 9 and E, epix (Gen 2), Enduro 3 and 4, Venu 2, 3, 4, Sq 2 and X1, vívoactive 5 and 6, Instinct 3 AMOLED and more. New since 24 December: Forerunner 70 and Approach S50, S70 and S72. On the fēnix 5 Plus and 6 Pro and the Forerunner 245 Music, 745 and 945, the data field and the watch face work, but not the glance. And only the watch face on the fēnix 6 and 6S, Forerunner 55 and 245, Venu, Venu Sq and vívoactive 4 and 4S. Check the store to see if yours is there.</p>
-    <p class="entra nota">They're new and the screenshots are from the Garmin simulator, with sample data. If you try one on your watch, tell me how it goes at <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
+    <a href="/en/glucose-dash/reloj/" tabindex="-1" aria-hidden="true"><img src="/glucose-dash/img/e_anillo.jpg" alt="" loading="lazy" width="362" height="362"></a>
   </div>
 </section>
 
@@ -924,7 +896,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="dudas">
       <h3>Before you install</h3>
       <details><summary>Does it work on my GPS?</summary><p>On Garmin, <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> and <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Food</a> work on the Edge 840, 850, 1040, 1050, 1060, Explore 2 and Explore 3 / 3 Plus. <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a> works on those and also on the 520 Plus, 530, 540, 550, 820, 830, 1030 / 1030 Plus / Bontrager, Explore, Explore 820 and MTB. It's not possible on the Edge 1000, 130 or 130 Plus. On the Hammerhead Karoo both work: the full one and the Mini.</p></details>
-      <details><summary>And on a Garmin watch (Forerunner, fēnix, Venu…)?</summary><p>Yes, it's just come out. <a href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Glucose Dash Watch</a> is a data field for your activities, <a href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Glucose Dash Face</a> shows it all day next to the time and <a href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glucose Dash Glance</a> puts it in your glance list. They work on the Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, and on lots of fēnix, epix, Enduro and Venu models; check the store to see if yours is there. <a href="#relojes">See all three here</a>. They're new: if something doesn't work, let me know.</p></details>
+      <details><summary>And on a Garmin watch (Forerunner, fēnix, Venu…)?</summary><p>Yes, it's just come out. <a href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Glucose Dash Watch</a> is a data field for your activities, <a href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Glucose Dash Face</a> shows it all day next to the time and <a href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glucose Dash Glance</a> puts it in your glance list. They work on the Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, and on lots of fēnix, epix, Enduro and Venu models; check the store to see if yours is there. <a href="/en/glucose-dash/reloj/">See all three here</a>. They're new: if something doesn't work, let me know.</p></details>
       <details><summary>Does it work with Bryton, Wahoo, iGPSPORT, Magene or Coospo?</summary><p>No, those GPS units don't let you install other people's apps. What you can do is have them mirror your phone notifications, with an app that sends you your glucose as an alert. Check the options for yours in the <a href="/en/glucosa-gps/">guide to glucose on your GPS</a>.</p></details>
       <details><summary>Which one do I install: Glucose Dash, Mini or Food?</summary><p>If you already have your data screens and just want to see your glucose, go for the Mini: it's the simplest and you switch screens as usual, with the buttons. If you want power, heart rate, glucose and panels on a single touch screen, Glucose Dash. And Food is separate, for logging what you eat: you can use it with either of the two.</p></details>
       <details><summary>Does it work if I have an iPhone?</summary><p>Yes. On Garmin and Karoo it works the same with an iPhone: with LibreLinkUp, Dexcom Share or Nightscout. The only things that are Android only are the phone app, the one that shows you what each food did to you, and reading directly from xDrip+ or Juggluco.</p></details>
