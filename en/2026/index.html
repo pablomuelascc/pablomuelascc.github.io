@@ -314,7 +314,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     const det = $("det"); det.replaceChildren();
     const b = document.createElement("b"); b.textContent = fecha(f); det.append(b);
     porDia[f].forEach(s => { const p = document.createElement("p"); p.textContent = linea(s) + " ";
-      if (s.slug) { const a = document.createElement("a"); a.href = s.slug + "/en/"; a.className = "st"; a.textContent = "See the ride page →"; p.append(a, " "); }
+      if (s.slug) { const a = document.createElement("a"); a.href = s.slug + "/"; a.className = "st"; a.textContent = "See the ride page →"; p.append(a, " "); }
       if (stravaUrl(s)) p.append(enlace(s, "See on Strava ↗")); det.append(p); const c = curva(s); if (c) det.append(c); });
   }
   // etiquetas de comida en el hueco vacío más cercano a su toma (la misma lógica que coloca_etiquetas de anio_fichas.py)
@@ -504,7 +504,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
       const c = [fecha(s.f).replace(/ de \w+$/, " " + MES[+s.f.slice(5, 7) - 1]), n1(s.km), n0(s.desn) + " m", hm(s.horas), null, s.media != null ? `${s.media}` : "—", s.g0 ?? "—", s.g1 ?? "—"];
       c.forEach((v, i) => { const td = document.createElement("td");
         if (i === 4) { const p = document.createElement("span"); p.className = "pill"; p.style.background = `var(${tono(s.rango)})`; p.textContent = s.rango != null ? n0(s.rango) + "%" : "—"; if (s.sin_g) p.title = s.sin_g; td.append(p); }
-        else if (i === 0) { if (s.slug) { const a = document.createElement("a"); a.href = s.slug + "/en/"; a.className = "st"; a.textContent = v; td.append(a); } else td.append(enlace(s, v)); }
+        else if (i === 0) { if (s.slug) { const a = document.createElement("a"); a.href = s.slug + "/"; a.className = "st"; a.textContent = v; td.append(a); } else td.append(enlace(s, v)); }
         else td.textContent = v;
         tr.append(td); });
       tb.append(tr);

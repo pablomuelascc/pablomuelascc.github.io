@@ -665,7 +665,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       </ul>
       <p class="entra">A bit earlier (Glucose Dash 1.1.4, Food 1.0.5 and Mini 1.0.7): if Garmin Connect doesn't answer, rides and food no longer get stuck on their way to the phone. What you log in Food with no signal goes up to Nightscout later, even if you've already saved the ride. And what you eat waits up to 30 days for you to open the phone app. For that last part you need the next version of the phone app, which isn't on Google Play yet: with the current one, open it within 2 days.</p>
       <p class="entra">December updates (Glucose Dash 1.1.3, Food 1.0.4 and Mini 1.0.6): they get into LibreLinkUp even if Abbott asks for a new version of its app. The Edge saves every ride and every intake to send them to the phone app again if they didn't arrive (some of you still aren't getting the ride: I'm looking into it). If LibreLinkUp or Dexcom fail, it tells you what to do. And the Mini also sends the ride to the phone app on the new Edge units (the ones that get glucose every minute).</p>
-      <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">The four data fields</a></div>
+      <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Food ↗</a><a class="boton linea" href="/en/glucose-dash/campos-de-datos/">The three fields for the Edge</a></div>
     </div>
     <div class="carrusel" data-carrusel>
       <div class="pista" tabindex="0" aria-label="Screens on a Garmin Edge">
@@ -1090,10 +1090,10 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     if(S.m==="glu"){num=S.sin?"—":g;uni="mg/dL";capl="LAST READ";capv=S.edad+" min";
       t1=tile("5 min",(trend(5)>0?"+":"")+Math.round(trend(5)),"mg/dL");t2=tile("15 min",(trend(15)>0?"+":"")+Math.round(trend(15)),"mg/dL")}
     else if(S.m==="pot"){num=S.p;uni="W";zn=zonaP(S.p);z=ZP[zn][0];capl="FTP · AVG";capv=Math.round(S.p/FTP*100)+"% 198W";
-      t1=tile("Cadence",S.cad,"rpm");t2=tile("Heart rate",Math.round(S.hr),"ppm")}
+      t1=tile("Cadence",S.cad,"rpm");t2=tile("Heart rate",Math.round(S.hr),"bpm")}
     else if(S.m==="vel"){num=coma(S.v,1);uni="km/h";zn=zonaP(S.p);z=ZP[zn][0];capl="AVG · MAX";capv="31,0 61,9";
-      t1=tile("Power",S.p,"W");t2=tile("Heart rate",Math.round(S.hr),"ppm")}
-    else{num=Math.round(S.hr);uni="ppm";zn=zonaH(S.hr);z="Z"+(zn+1);capl="MAX · AVG";capv=Math.round(S.hr/HRMAX*100)+"% 146";
+      t1=tile("Power",S.p,"W");t2=tile("Heart rate",Math.round(S.hr),"bpm")}
+    else{num=Math.round(S.hr);uni="bpm";zn=zonaH(S.hr);z="Z"+(zn+1);capl="MAX · AVG";capv=Math.round(S.hr/HRMAX*100)+"% 146";
       t1=tile("Power",S.p,"W");t2=tile("Speed",coma(S.v,1),"km/h")}
     $("d-num").textContent=num;$("d-uni").textContent=uni;$("d-capl").textContent=capl;$("d-capv").textContent=capv;
     $("d-t1").innerHTML=t1;$("d-t2").innerHTML=t2;
@@ -1273,7 +1273,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   function grafica(s,conBolas,Wd){
     var W=Wd||320,H=150,L=24,Rr=6,T=8,B=20,g=s.g,mn=Math.min.apply(0,g),mx=Math.max.apply(0,g),lo=Math.min(55,mn-5),hi=Math.max(200,mx+8);
     function X(k){return L+k/s.km*(W-L-Rr)}function Y(v){return T+(1-(v-lo)/(hi-lo))*(H-T-B)}
-    var amax=Math.max.apply(0,s.alt),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Glucosa por kilómetro">';
+    var amax=Math.max.apply(0,s.alt),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Glucose per kilometre">';
     var pf="M"+X(0)+","+(H-B);s.alt.forEach(function(a,i){pf+=" L"+X(i/2).toFixed(1)+","+(H-B-a/amax*(H-T-B)*.55).toFixed(1)});pf+=" L"+X(s.km)+","+(H-B)+"Z";
     o+='<path d="'+pf+'" fill="#ffffff" opacity=".1"/>';
     [70,180].forEach(function(v){o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#9fb0c8" stroke-dasharray="3 3" stroke-width=".8"/><text x="'+(L-4)+'" y="'+(Y(v)+3)+'" fill="#9fb0c8" font-size="8" text-anchor="end">'+v+'</text>'});
@@ -1285,12 +1285,12 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   }
   function frase(s,t){
     var h=t.tm>=60?Math.floor(t.tm/60)+" h "+(t.tm%60<10?"0":"")+t.tm%60:t.tm+" min";
-    return "After "+h+" into the ride, I was at "+t.ant+", 30 min later it "+(t.d30>=0?"went up":"went down")+" ("+sg(t.d30)+"). In that half hour I was riding at "+t.w+" W average and "+t.hr+" ppm"+(t.sube>=15?", and I climbed "+t.sube+" m.":", almost flat.");
+    return "After "+h+" into the ride, I was at "+t.ant+", 30 min later it "+(t.d30>=0?"went up":"went down")+" ("+sg(t.d30)+"). In that half hour I was riding at "+t.w+" W average and "+t.hr+" bpm"+(t.sube>=15?", and I climbed "+t.sube+" m.":", almost flat.");
   }
   function hh(m){return Math.floor(m/60)+":"+(m%60<10?"0":"")+m%60}
   function vSalida(){
     var s=SAL[st.s],t=s.T[st.t];
-    return "<button class=\"m-back\" data-act=\"anio\">← My rides<\/button><div class=\"m-h\">"+s.f+"<\/div><p class=\"m-sub\">From "+s.de+' a '+s.a+' · Nightscout</p>'+
+    return "<button class=\"m-back\" data-act=\"anio\">← My rides<\/button><div class=\"m-h\">"+s.f+"<\/div><p class=\"m-sub\">From "+s.de+' to '+s.a+' · Nightscout</p>'+
       '<div class="m-tiles">'+[["distance",coma(s.km,1)+" km"],["moving time",hm(s.min)],["climbing",miles(s.des)+" m"],["carbs",s.hc+" g"],["in range",s.rango+"%"],["at the finish",s.llegar]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
       "<div class=\"m-panel\"><div class=\"t\">Glucose on the ride<span>mg/dL<\/span><\/div>"+grafica(s,true)+'</div>'+
       "<p class=\"m-hint\">Tap a number on the chart.<\/p>"+
@@ -1347,7 +1347,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     if(st.orden==="peor")L.sort(function(a,b){return a.rango-b.rango});else if(st.orden==="mejor")L.sort(function(a,b){return b.rango-a.rango});else if(st.orden==="largas")L.sort(function(a,b){return b.km-a.km});
     return "<div class=\"m-h\" style=\"font-size:9cqw;margin-top:2cqw\">My 2026 on the bike<\/div>"+
       '<div class="m-tiles">'+[["rides",SAL.length],["distance",Math.round(km)+" km"],["climbing",miles(de)+" m"],["moving time",hm(mi)],["in range",Math.round(rg/mi)+"%"],["carbs",hc+" g"]].map(function(x){return '<div class="m-tile"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
-      '<input class="m-buscar" id="m-q" type="search" placeholder="Buscar: día, mes, comida, km…" value="'+st.q.replace(/"/g,"&quot;")+'" aria-label="Buscar salidas">'+
+      '<input class="m-buscar" id="m-q" type="search" placeholder="Buscar: día, mes, comida, km…" value="'+st.q.replace(/"/g,"&quot;")+'" aria-label="Search rides">'+
       '<div class="m-orden">'+[["recientes","most recent"],["peor","worst in range first"],["mejor","best range"],["largas","longest"]].map(function(x){return '<button data-orden="'+x[0]+'" class="'+(st.orden===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'+
       '<div id="m-res">'+lista(L,q)+'</div>';
   }
