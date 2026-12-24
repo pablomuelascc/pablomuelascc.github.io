@@ -70,7 +70,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .boton:hover{background:#d8f545}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .barra .boton{padding:9px 14px;font-size:.88rem}
-@media (max-width:1180px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+@media (max-width:1180px){.barra .envol{flex-wrap:wrap;row-gap:0}.barra .volver,.barra .boton{margin-block:9px}.barra .boton{margin-left:auto}
+.barra nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #1c2b57}
+.barra nav::-webkit-scrollbar{display:none}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+section[id],[id].paso{scroll-margin-top:118px}}
+@media (min-width:1181px){section[id],[id].paso{scroll-margin-top:64px}}
 
 /* portada */
 .oscuro{background:var(--tinta);color:#fff}
@@ -449,6 +453,12 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 .tres .paso{color:var(--tinta);display:flex;flex-direction:column;gap:10px}
 .tres .paso .ceja{color:var(--lima-txt)}
 .tres .paso .botones{margin:auto 0 0;padding-top:8px}
+.cualgps{background:var(--tinta2);border:1px solid #2a3a68;border-radius:12px;padding:14px 16px;margin:22px 0 4px;max-width:460px;display:grid;gap:8px}
+.cualgps label{font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
+.cualgps select{font:600 1rem/1.2 var(--f-txt);min-height:48px;padding:8px 12px;border-radius:8px;border:2px solid var(--lima);background:#fff;color:var(--tinta);width:100%}
+.cualgps select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cualgps p{color:#dfe6f1;font-size:.98rem}.cualgps p a{color:var(--lima);font-weight:700}
+.oscuro details{color:var(--tinta);max-width:75ch;margin-top:14px}
 .cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;padding:5px;border:1px solid #2a3a68;border-radius:12px;margin-bottom:26px}
 .cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 var(--f-tit);text-transform:uppercase}
 .cual a small{font:500 .74rem/1.2 var(--f-dat);text-transform:none;color:var(--suave)}
@@ -493,6 +503,25 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <p class="ceja">Hammerhead Karoo · Garmin Edge · <span class="beta">BETA</span></p>
       <h1>Pedalea viendo <em>tu glucosa.</em></h1>
       <p class="entra">Tu glucosa, potencia, pulso y velocidad a todo color en el GPS, con avisos que suenan y un toque para apuntar lo que comes.</p>
+      <div class="cualgps">
+        <label for="qgps">¿Qué GPS tienes?</label>
+        <select id="qgps">
+          <option value="">Elige el tuyo</option>
+          <option value="dash">Edge 840, 850, 1040, 1050 o 1060</option>
+          <option value="dash">Edge Explore 2 o Explore 3</option>
+          <option value="mini">Edge 530, 830 o 1030</option>
+          <option value="mini">Edge 540, 550 o MTB</option>
+          <option value="mini">Edge 520 Plus, 820 o Explore</option>
+          <option value="karoo">Hammerhead Karoo</option>
+          <option value="no">Edge 130, 1000 u otra marca</option>
+        </select>
+        <div role="status" aria-live="polite">
+          <p data-gps="dash" hidden>Te toca <b>Glucose Dash</b>, la completa: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">está en la tienda de Garmin ↗</a>. Luego mira <a href="#garmin">cómo se pone</a>.</p>
+          <p data-gps="mini" hidden>Te toca <b>Glucose Dash Mini</b>, solo con la glucosa: <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">está en la tienda de Garmin ↗</a>. Luego mira <a href="#mini">cómo se pone</a>.</p>
+          <p data-gps="karoo" hidden>Van las dos, la completa y la Mini. Se instalan <a href="#karoo">con un archivo, así</a>.</p>
+          <p data-gps="no" hidden>En ese no va mi app. En <a href="/glucosa-gps/">mi guía</a> te digo qué puedes hacer.</p>
+        </div>
+      </div>
       <div class="botones">
         <a class="boton grande" href="#gps" data-probar="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.75 1.75 0 0 1 1.75 1.75V11l.9-.3a1.6 1.6 0 0 1 1.1-.02l.2.07V9.6a1.6 1.6 0 0 1 3.2 0v1.2a1.6 1.6 0 0 1 3 .8v1.1a1.6 1.6 0 0 1 2.1 1.5v3.3a5.5 5.5 0 0 1-5.5 5.5h-2.3a5.5 5.5 0 0 1-4.2-1.95L4.2 15.5a1.5 1.5 0 0 1 2.2-2.05l.85.85V4.25A1.75 1.75 0 0 1 9 2.5Z"/></svg>Pruébala aquí: toca el GPS</a>
         <a class="boton linea" href="#instalar">Instalarla</a>
@@ -587,7 +616,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <p class="entra">Toda la parte de arriba se tiñe del color de tu zona. Al lado, una escalera de zonas se va encendiendo según aprietas: sabes en qué zona vas sin leer nada.</p>
     </div>
     <div class="colores">
-      <div class="color"><img src="img/k_top_glucosa.jpg" alt="Glucosa 137 mg/dL en verde, flecha bajando, -2 en 5 min y -6 en 15 min" loading="lazy" width="478" height="334"><h3>Glucosa</h3><p>Verde en rango, amarillo alto, naranja y rojo bajo. La flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</p></div>
+      <div class="color"><img src="img/k_top_glucosa.jpg" alt="Glucosa 137 mg/dL en verde, flecha bajando, -2 en 5 min y -6 en 15 min" loading="lazy" width="478" height="334"><h3>Glucosa</h3><p>Verde en rango, naranja y rojo bajo. La alta sale en morado en el Garmin y, de momento, en amarillo en el Karoo. La flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</p></div>
       <div class="color"><img src="img/k_top_potencia.jpg" alt="Potencia 237 W en zona 4, con el % del FTP y la media" loading="lazy" width="478" height="334"><h3>Potencia</h3><p>Tu zona en grande, el % de tu FTP, la media y cuánto aguantas a ese ritmo.</p></div>
       <div class="color"><img src="img/k_top_pulso.jpg" alt="Pulso 168 ppm en zona 3" loading="lazy" width="478" height="334"><h3>Pulso</h3><p>Zonas de pulso con el % del máximo y la media de la salida.</p></div>
       <div class="color"><img src="img/k_top_velocidad.jpg" alt="Velocidad 37,8 km/h con media y máxima" loading="lazy" width="478" height="334"><h3>Velocidad</h3><p>La de ahora, la media y la máxima.</p></div>
@@ -663,7 +692,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab">
       <p class="ceja">Garmin Edge</p>
       <h2>Lo mismo en tu Garmin.</h2>
-      <p class="entra">Dos campos de datos de Connect IQ, ya en la tienda de Garmin: Glucose Dash y Glucose Dash Comida (en inglés, «Food»). Para los Edge táctiles 1040, 1050, 1060, 840, 850, Explore 2, Explore 3 y Explore 3 Plus.</p>
+      <p class="entra">Dos campos de datos (los huecos de tus pantallas del Edge), ya en Connect IQ, la tienda de apps de Garmin: Glucose Dash y Glucose Dash Comida (en inglés, «Food»). Para los Edge táctiles 1040, 1050, 1060, 840, 850, Explore 2, Explore 3 y Explore 3 Plus.</p>
       <p class="entra">Desde la 1.1.0 tiene 15 paneles y eliges hasta 10 en los ajustes de Garmin Connect. Ya está en la tienda de Garmin. Los nuevos, abajo (capturas del simulador de Garmin, en millas).</p>
       <p class="entra">Lo último, ya en la tienda desde el 24 de diciembre: <b>Glucose Dash 1.2.0, Comida 1.1.0 y Mini 1.1.0</b>. Actualízalas desde Connect IQ.</p>
       <ul class="lista">
@@ -674,8 +703,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <li>La Mini avisa con pitido si estás bajo o bajando. Se quita en los ajustes.</li>
         <li>Glucose Dash y Comida funcionan ahora también en el Edge Explore 3 y Explore 3 Plus.</li>
       </ul>
-      <p class="entra">Un poco antes (Glucose Dash 1.1.4, Comida 1.0.5 y Mini 1.0.7): si Garmin Connect no contesta, las salidas y la comida ya no se quedan atascadas de camino al móvil; lo que apuntas sin cobertura en Comida sube a Nightscout más tarde, aunque ya hayas guardado la salida; y lo que comes espera hasta 30 días a que abras la app del móvil. Para esto último hace falta la próxima versión de la app del móvil, que aún no está en Google Play: con la de ahora, ábrela antes de 2 días.</p>
-      <p class="entra">Novedades de diciembre (Glucose Dash 1.1.3, Comida 1.0.4 y Mini 1.0.6): entran en LibreLinkUp aunque Abbott pida una versión nueva de su app; el Edge guarda cada salida y cada toma para volver a mandarlas a la app del móvil si no le llegaron (a varios aún no les llega la salida: lo estoy mirando); si LibreLinkUp o Dexcom fallan, te dice qué hacer; y la Mini también manda la salida a la app del móvil en los Edge nuevos (los que reciben la glucosa cada minuto).</p>
+      <details><summary>Qué cambió en las versiones de antes</summary><p>Un poco antes (Glucose Dash 1.1.4, Comida 1.0.5 y Mini 1.0.7): si Garmin Connect no contesta, las salidas y la comida ya no se quedan atascadas de camino al móvil; lo que apuntas sin cobertura en Comida sube a Nightscout más tarde, aunque ya hayas guardado la salida; y lo que comes espera hasta 30 días a que abras la app del móvil. Para esto último hace falta la próxima versión de la app del móvil, que aún no está en Google Play: con la de ahora, ábrela antes de 2 días.</p>
+      <p>Novedades de diciembre (Glucose Dash 1.1.3, Comida 1.0.4 y Mini 1.0.6): entran en LibreLinkUp aunque Abbott pida una versión nueva de su app; el Edge guarda cada salida y cada toma para volver a mandarlas a la app del móvil si no le llegaron (a varios aún no les llega la salida: lo estoy mirando); si LibreLinkUp o Dexcom fallan, te dice qué hacer; y la Mini también manda la salida a la app del móvil en los Edge nuevos (los que reciben la glucosa cada minuto).</p></details>
       <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida ↗</a><a class="boton linea" href="campos-de-datos/">Los tres campos para el Edge</a></div>
     </div>
     <div class="carrusel" data-carrusel>
@@ -849,10 +878,12 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <div class="paso" id="garmin">
         <h3>Garmin Edge</h3>
         <ol>
-          <li>En el móvil, abre la tienda <b>Connect IQ</b> e instala los dos campos: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a>. Si solo quieres la glucosa en tus pantallas de siempre, <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</li>
+          <li>En el móvil, abre <b>Connect IQ</b> (la tienda de apps de Garmin) e instala la que va en tu Edge:
+            <ul><li><b>840, 850, 1040, 1050, 1060, Explore 2 y Explore 3:</b> <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a>, y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a> si quieres apuntar lo que comes.</li>
+            <li><b>530, 830, 1030, 540, 550, 520 Plus, 820, Explore y MTB:</b> <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</li></ul></li>
           <li>Garmin Connect se los pasa al Edge al sincronizar.</li>
         </ol>
-        <p class="compat">Edge 1040, 1050, 1060, 840, 850, Explore 2 y Explore 3 / 3 Plus. El 540 y el 550 no, porque se manejan con botones: para ellos, y para los Edge más antiguos, está <a href="#mini">Glucose Dash Mini</a>. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
+        <p class="compat">La Mini va en todos ellos. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
       </div>
     </div>
   </div>
@@ -911,6 +942,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <details><summary>¿Funciona con Bryton, Wahoo, iGPSPORT, Magene o Coospo?</summary><p>No, esos GPS no dejan instalar apps de otros. Lo que puedes hacer es que copien las notificaciones del móvil, con una app que te mande la glucosa como aviso. Mira los caminos para el tuyo en la <a href="/glucosa-gps/">guía de la glucosa en el GPS</a>.</p></details>
       <details><summary>¿Cuál instalo: Glucose Dash, Mini o Comida?</summary><p>Si ya tienes tus pantallas de datos y solo quieres ver la glucosa, la Mini: es la más sencilla y cambias de pantalla como siempre, con los botones. Si quieres potencia, pulso, glucosa y paneles en una sola pantalla táctil, Glucose Dash. Y Comida va aparte, para apuntar lo que comes: puedes usarla junto a cualquiera de las dos.</p></details>
       <details><summary>¿Sirve si tengo iPhone?</summary><p>Sí. En el Garmin y en el Karoo funciona igual con iPhone: con LibreLinkUp, Dexcom Share o Nightscout. Lo que solo hay para Android es la app del móvil, la que te enseña qué te hizo cada alimento, y leer directamente de xDrip+ o Juggluco.</p></details>
+      <details><summary>¿Puedo verla en mmol/L?</summary><p>Sí. En los ajustes de la app eliges mg/dL o mmol/L.</p></details>
       <details><summary>¿El sensor se conecta directo al GPS, sin el móvil?</summary><p>No. El sensor habla con tu móvil, y el móvil le pasa la glucosa al GPS. Así que llévalo encima. En el Karoo, si tiene su propia SIM o WiFi, también puede leerla de internet.</p></details>
       <h3>Tu sensor</h3>
       <details><summary>Tengo FreeStyle Libre, ¿qué pongo?</summary><p>Elige <b>LibreLinkUp</b>, que es otra app distinta de LibreLink. Desde LibreLink, en Conectar, invita a una cuenta de LibreLinkUp; abre LibreLinkUp, acepta la invitación y las condiciones, y comprueba que ahí ves tu glucosa. En los ajustes de Glucose Dash pones el email y la contraseña de esa cuenta de LibreLinkUp.</p></details>
@@ -1439,6 +1471,10 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     {s:'#msc .m-nav [data-mt="mapa"]',w:3600},{s:'#msc .m-nav [data-mt="anio"]'},{s:'#msc [data-orden="peor"]',w:2200},
     {s:'#msc .m-nav [data-mt="salida"]'},{s:'#msc .bola[data-t="0"]',w:2400}]);
 })();
+</script>
+<script>
+/* «¿Qué GPS tienes?»: enseña la app que le toca */
+document.getElementById("qgps").addEventListener("change",function(){var v=this.value;[].forEach.call(document.querySelectorAll("[data-gps]"),function(p){p.hidden=p.dataset.gps!==v})});
 </script>
 <script>
 /* los botones «Probar» llevan al aparato (el GPS o el móvil), lo centran en pantalla y lo iluminan */

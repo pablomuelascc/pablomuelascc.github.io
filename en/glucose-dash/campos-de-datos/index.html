@@ -60,6 +60,12 @@ footer{font-size:.85rem;color:#545d68;border-top:1px solid #d3d8de;padding-top:1
 <!--idioma--><nav class="idioma" aria-label="Language"><a href="/glucose-dash/campos-de-datos/" lang="es" hreflang="es">Español</a><b aria-current="true">English</b></nav><!--/idioma-->
 <div class="wrap">
 <style>
+.barra{background:#00082e;color:#fff;margin:-28px calc(50% - 50vw) 0;padding:14px max(16px,calc(50vw - 380px)) 18px;display:flex;flex-direction:column;gap:14px}
+.barra .v{display:flex;gap:6px 18px;flex-wrap:wrap;font:600 .85rem "JetBrains Mono",monospace}.barra .v a{color:#dfe6f1;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}.barra .v a:hover{color:#c8e928}
+.cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;width:100%;padding:5px;border:1px solid #2a3a68;border-radius:12px}
+.cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.cual small{font:500 .74rem/1.2 "JetBrains Mono",monospace;text-transform:none;color:#9fb0c8}.cual a:hover{background:#0d1a44}.cual a[aria-current]{background:#c8e928;color:#00082e}.cual a[aria-current] small{color:#00082e}
+.barra a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .red{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.red img{border-radius:50%;border:0;background:#000}
 figcaption b{display:block;color:#00082e;font-size:.95rem}
 form{display:flex;flex-direction:column;gap:14px;background:#ebeff2;border-top:4px solid #c8e928;border-radius:4px;padding:16px}
@@ -68,7 +74,7 @@ label{display:flex;flex-direction:column;gap:6px;font-weight:700}label small{fon
 input,textarea{font:inherit;font-weight:400;width:100%;min-height:44px;padding:10px;border:1px solid #545d68;border-radius:4px;background:#fff;color:#00082e}textarea{min-height:120px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #678802;outline-offset:2px}
 form button{align-self:flex-start}form .btn.pri{background:#c8e928}.trampa{position:absolute;left:-9999px}
-</style><p class="who"><a href="/en/glucose-dash/">← Glucose Dash on the GPS</a><a href="/en/glucose-dash/reloj/">On the watch</a></p>
+</style><header class="barra"><div class="v"><a href="/en/">← @pablomuelascc</a></div><nav class="cual" aria-label="Where do you want to see your glucose?"><a href="/en/glucose-dash/" aria-current="true">On your GPS<small>Garmin Edge and Karoo</small></a><a href="/en/glucose-dash/reloj/">On your watch<small>Garmin watches</small></a></nav></header>
 <header><h1>Data fields for Garmin Edge</h1><p class="lead">Your glucose while you train, on your bike GPS.</p></header>
 <div class="resp"><p><b>A data field shows up during the activity</b>, next to your power, your heart rate or your speed. I have three for the Edge, all free. Pick the one that shows what you want to see.</p></div>
 <section><h2>Glucose Dash</h2><div class="fotos"><figure><img src="/glucose-dash/img/c_dash.jpg" alt="Edge 1040 with glucose 112 in green and the ride panel" width="282" height="470" loading="lazy"><figcaption>Big glucose</figcaption></figure><figure><img src="/glucose-dash/img/c_dash2.jpg" alt="Edge 1040 with big speed and the heart rate, power and glucose panel" width="282" height="470" loading="lazy"><figcaption>Heart rate, power and glucose together</figcaption></figure></div><p>The full one. Glucose, power, heart rate and speed on one screen, with 15 panels you choose: climb, route, food, training… It beeps if you're low, high or dropping fast.</p><p class="peq"><b>Works on:</b> Edge 840, 850, 1040, 1050, 1060, Explore 2 and Explore 3 / 3 Plus. It needs a 1-field screen.</p><div class="acc"><a class="btn pri" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Install on Connect IQ ↗</a></div></section>
@@ -96,6 +102,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();var i=f.idea.value.
 if(i.length<10){di(C.corta);f.idea.focus();return}if(f.web.value){di(C.ok);return}
 var d=new URLSearchParams();d.append(C.sensor,"Glucose Dash");d.append(C.modelo,C.donde+(a?" · "+a:""));d.append(C.eok,C.si);d.append(C.app,i+(c?" · contacto: "+c:""));
 b.disabled=true;di(C.yendo);fetch(C.url,{method:"POST",mode:"no-cors",body:d}).then(function(){f.reset();di(C.ok)}).catch(function(){di(C.mal)}).then(function(){b.disabled=false})})})();</script>
+<nav class="acc" aria-label="Keep going"><a class="btn" href="/en/glucose-dash/">← Glucose Dash on the GPS</a><a class="btn" href="/en/">Home</a></nav>
 <p class="nota">What you see on the Garmin is for looking at, not for making treatment decisions. If something doesn't match how you feel, do a finger-prick test. It doesn't replace your medical team.</p>
 <footer><span>Glucose Dash is my app: free, in beta and unofficial. The screenshots are from the Garmin simulator, with sample data. Garmin, FreeStyle Libre and Dexcom belong to their owners, and I have no connection with them.</span> <span>© 2026 Pablo Muelas (@pablomuelascc). The texts, data and photos on this page are mine: they can't be copied or reused without my permission.</span></footer>
 </div>

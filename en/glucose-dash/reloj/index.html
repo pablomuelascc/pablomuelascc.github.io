@@ -70,7 +70,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .boton:hover{background:#d8f545}
 .boton.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .barra .boton{padding:9px 14px;font-size:.88rem}
-@media (max-width:1180px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+@media (max-width:1180px){.barra .envol{flex-wrap:wrap;row-gap:0}.barra .volver,.barra .boton{margin-block:9px}.barra .boton{margin-left:auto}
+.barra nav{display:flex;order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #1c2b57}
+.barra nav::-webkit-scrollbar{display:none}.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+section[id],[id].paso{scroll-margin-top:118px}}
+@media (min-width:1181px){section[id],[id].paso{scroll-margin-top:64px}}
 
 /* portada */
 .oscuro{background:var(--tinta);color:#fff}
@@ -459,7 +463,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
 @media (max-width:760px){.alreloj .envol{grid-template-columns:1fr;gap:24px}.alreloj img{max-width:220px}}
 #mini .paso{margin-top:32px;max-width:760px}
 .hr{display:grid;justify-items:center}.hr img{width:min(100%,362px);border-radius:50%}
-.tres{margin-top:0}.relojes-l{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:80ch}.relojes-l li{border-left:4px solid var(--lima);padding-left:14px}
+.tres{margin-top:0}#libre{scroll-margin-top:130px}.relojes-l{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:80ch}.relojes-l li{border-left:4px solid var(--lima);padding-left:14px}
 </style>
 
 <!--idioma--><link rel="alternate" hreflang="es" href="https://pablomuelas.cc/glucose-dash/reloj/"><link rel="alternate" hreflang="en" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><link rel="alternate" hreflang="x-default" href="https://pablomuelas.cc/en/glucose-dash/reloj/"><style>.idioma{display:flex;justify-content:flex-end;gap:4px;max-width:1180px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 16px;font:700 .86rem/1 "Albert Sans",system-ui,sans-serif}.idioma a,.idioma b{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;text-decoration:none;color:#00082e;border:1px solid #c9d2dc;background:#fff}.idioma b{background:#00082e;color:#fff;border-color:#00082e}.idioma a:hover{border-color:#00082e}.idioma a:focus-visible{outline:3px solid #678802;outline-offset:2px}</style><!--/idioma--></head>
@@ -496,25 +500,25 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab"><p class="ceja">The three apps</p><h2>When do you want to see it?</h2></div>
     <div class="tres">
       <div class="paso">
-        <p class="ceja">For training</p>
+        <p class="ceja">Data field · for training</p>
         <h3>Glucose Dash Watch</h3>
-        <p>A data field for any activity: cycling, running, hiking. It vibrates to warn you if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
+        <p>You see it while you record an activity, next to your heart rate or your pace: cycling, running, hiking. It warns you with a vibration if you're low, high or dropping fast, and the glucose is saved in the activity.</p>
         <p class="compat">On the watch: activity settings → Data Screens → choose a field → Connect IQ.</p>
         <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Watch app in the store ↗</a></div>
       </div>
       <div class="paso">
-        <p class="ceja">For all day</p>
+        <p class="ceja">Watch face · for all day</p>
         <h3>Glucose Dash Face</h3>
-        <p>The time and your glucose with just a look at your wrist. 11 designs, which you switch in the settings (on watches with less memory, 7), and its own always-on display on AMOLED watches that allow it. If you're very low or very high, the whole screen changes colour. It doesn't vibrate, because Garmin doesn't let watch faces do that.</p>
-        <p class="compat">On the watch: press and hold on the watch face and pick it.</p>
+        <p>The time and your glucose just by looking at your wrist. 11 designs, which you change in the settings (on watches with less memory, 7), and its own always-on display on those with an AMOLED screen that allow it. If you're very low or very high, the whole screen changes colour. It doesn't vibrate, because Garmin doesn't allow watch faces to.</p>
+        <p class="compat">On the watch: press and hold the watch face, or the menu button if it isn't a touchscreen, and choose it.</p>
         <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Watch face in the store ↗</a><a class="boton linea" href="/en/glucose-dash/esferas/">See the 11 designs</a></div>
       </div>
       <div class="paso">
-        <p class="ceja">If you don't want to change your watch face</p>
+        <p class="ceja">Glance · for when you look for it</p>
         <h3>Glucose Dash Glance</h3>
-        <p>Your glucose in the glance list. You can also log what you eat from there. It also sends it to your Face It watch faces and to others that show data from other apps.</p>
+        <p>A glance (before, a widget) is each card that appears when you swipe the screen from your watch face. Here you have your glucose without changing watch face, and you log what you eat. It also passes it on to the watch faces you make with Face It.</p>
         <p class="compat">On the watch: go to your glances and add it to the list.</p>
-        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See its page</a></div>
+        <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glance in the store ↗</a><a class="boton linea" href="/en/glucose-dash/widget/">See the Glance</a></div>
       </div>
     </div>
   </div>
@@ -556,17 +560,20 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab"><p class="ceja">Install</p><h2>How to set it up.</h2></div>
     <div class="paso" style="max-width:760px">
       <ol>
-        <li>On your phone, install it from <b>Connect IQ</b> and sync your watch.</li>
-        <li>In its <b>settings</b>, pick your glucose source and type in your details: Nightscout, LibreLinkUp, Dexcom Share or xDrip+ / Juggluco.</li>
+        <li>On your phone, install it from <b>Connect IQ</b>, Garmin's app store, and sync the watch.</li>
+        <li>In its <b>settings</b>, choose where it gets the glucose from and enter your details:
+          <ul><li>If you use <b>FreeStyle Libre</b>, choose LibreLinkUp. <a href="#libre">Here's how to set it up</a>.</li>
+          <li>If you use <b>Dexcom</b>, choose Dexcom Share.</li>
+          <li>If you already use Nightscout, xDrip+ or Juggluco, choose yours.</li></ul></li>
         <li>On the watch:
           <ul><li><b>Watch:</b> activity settings → Data Screens → pick a field → Connect IQ.</li>
-          <li><b>Watch face:</b> press and hold on the watch face and choose it.</li>
+          <li><b>Watch face:</b> press and hold the watch face, or the menu button if it isn't a touchscreen, and choose it.</li>
           <li><b>Glance:</b> go into the glances and add it to the list.</li></ul></li>
         <li>Keep your phone close, with Garmin Connect.</li>
       </ol>
       <p class="compat">On the watch face and the glance, glucose arrives every 5 minutes, which is the minimum Garmin allows.</p>
     </div>
-    <p class="nota">They're new. If you try one on your watch, tell me how it goes at <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
+    <p class="nota">They're new and I've only tried them on the Garmin simulator, not on a real watch: don't rely only on their alerts. If you try one on your watch, tell me how it goes on <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
     <div class="sanitario"><b>It's not a medical device.</b> It shows your sensor data for information only. Don't make treatment decisions with it: always check your sensor, your meter or the official app.</div>
   </div>
 </section>
@@ -576,7 +583,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="dudas">
       <details><summary>Which one do I install?</summary><p>If you want it while you train, Watch. If you want to see it all day, Watch face. If you don't want to change your watch face, Glance. You can use all three at once.</p></details>
       <details><summary>I've installed it and nothing shows up</summary><p>It is almost always the source: it comes set to Nightscout. On your phone, open the app settings in Connect IQ or Garmin Connect, pick yours and fill in your details. Then wait: the first reading can take up to 5 minutes.</p></details>
-      <details><summary>I have a FreeStyle Libre, what do I choose?</summary><p>Choose <b>LibreLinkUp</b>, which is a different app from LibreLink. In LibreLink, under Connect, invite a LibreLinkUp account; open LibreLinkUp, accept the invitation and the terms, and check you can see your glucose there. In the Glucose Dash settings, enter the email and password of that LibreLinkUp account.</p></details>
+      <details id="libre" open><summary>I have a FreeStyle Libre, what do I choose?</summary><p>Choose <b>LibreLinkUp</b>, which is a different app from LibreLink. In LibreLink, under Connect, invite a LibreLinkUp account; open LibreLinkUp, accept the invitation and the terms, and check you can see your glucose there. In the Glucose Dash settings, enter the email and password of that LibreLinkUp account.</p></details>
       <details><summary>Does it work without the phone?</summary><p>No. The sensor talks to your phone, and the phone passes the glucose to the watch through Garmin Connect. Take it with you.</p></details>
       <details><summary>Does it work if I have an iPhone?</summary><p>Yes, with LibreLinkUp, Dexcom Share or Nightscout. Reading directly from xDrip+ or Juggluco only works with Android.</p></details>
       <details><summary>The backlight doesn't come on when I turn my wrist</summary><p>The watch turns the light on, not the watch face: Garmin doesn't let a watch face control it. On <a href="/en/glucose-dash/esferas/">the watch faces page</a> I tell you what to look at.</p></details>

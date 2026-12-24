@@ -667,6 +667,7 @@ const F = {
   xdripCL: { t: "xDrip+: CareLink fix (August 2026)", u: "https://github.com/NightscoutFoundation/xDrip/pull/4711" },
   guardianMon: { t: "Guardian Monitor (App Store)", u: "https://apps.apple.com/app/guardian-monitor/id1546989938" },
   gd: { t: "Glucose Dash (pablomuelas.cc)", u: "https://pablomuelas.cc/en/glucose-dash/" },
+  gdReloj: { t: "Glucose Dash on the watch (pablomuelas.cc)", u: "https://pablomuelas.cc/en/glucose-dash/reloj/" },
   nocEver: { t: "Nocturne: connecting Eversense", u: "https://nocturne.run/guides/connect-eversense-to-nocturne" },
   nocToken: { t: "Nocturne: address and token (Nightscout compatible)", u: "https://nocturne.run/guides/nocturne-url-and-api-tokens" },
   dexcomD2W: { t: "Dexcom Spain: which watches have “Direct to Watch”", u: "https://www.dexcom.com/es-es/faqs/que-relojes-inteligentes-tienen-compatibilidad-con-el-modo-directo-al-reloj" },
@@ -809,7 +810,7 @@ function rutas(s, e) {
       "From the Connect IQ store, install the one you want: Glucose Dash Watch (for your activities, with a vibration alert), Glucose Dash Face (the time and your glucose all day) or Glucose Dash Glance (in the glance list).",
       gdElige, "On the watch, add Watch as a field on your activity data screens, pick Face as your watch face or add Glance to the glance list."],
     { nota: "They're my apps, free and in beta. They've just come out and I've only tested them in the Garmin simulator, not on a real watch: if something doesn't work, you have the other ways below. On the watch face and the glance, glucose arrives every 5 minutes. They work on many Forerunner, fēnix, epix, Enduro, Venu and vívoactive models; in the store you can see if yours is there.",
-      f: [F.gd] }));
+      f: [F.gdReloj] }));
   if (e === "edge" || e === "garmin") {
     if (libre) L.push({ id: "libre_nube", nivel: "ok", android: false, internet: true,
       t: "LibreLinkUp + a Connect IQ app",

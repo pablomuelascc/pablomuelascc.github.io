@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Widget de glucosa para Garmin", "url": "https://pablomuelas.cc/glucose-dash/widget/", "applicationCategory": "SportsApplication", "operatingSystem": "Garmin Connect IQ", "description": "Tu glucosa en la lista de vistazos de tu reloj Garmin o tu Edge, gratis: la de ahora, la de hoy, después del entreno y un botón para apuntar lo que comes.", "inLanguage": "es", "author": {"@type": "Person", "name": "Pablo Muelas", "url": "https://pablomuelas.cc/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Glucose Dash Vistazo", "url": "https://pablomuelas.cc/glucose-dash/widget/", "applicationCategory": "SportsApplication", "operatingSystem": "Garmin Connect IQ", "description": "Tu glucosa en la lista de vistazos de tu reloj Garmin o tu Edge, gratis: la de ahora, la de hoy, después del entreno y un botón para apuntar lo que comes.", "inLanguage": "es", "author": {"@type": "Person", "name": "Pablo Muelas", "url": "https://pablomuelas.cc/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f7.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/f1.woff2"><link rel="stylesheet" href="/fonts/fuentes.css">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}html,body{overflow-x:clip}
@@ -60,6 +60,12 @@ footer{font-size:.85rem;color:#545d68;border-top:1px solid #d3d8de;padding-top:1
 <!--idioma--><nav class="idioma" aria-label="Idioma"><b aria-current="true">Español</b><a href="/en/glucose-dash/widget/" lang="en" hreflang="en">English</a></nav><!--/idioma-->
 <div class="wrap">
 <style>
+.barra{background:#00082e;color:#fff;margin:-28px calc(50% - 50vw) 0;padding:14px max(16px,calc(50vw - 380px)) 18px;display:flex;flex-direction:column;gap:14px}
+.barra .v{display:flex;gap:6px 18px;flex-wrap:wrap;font:600 .85rem "JetBrains Mono",monospace}.barra .v a{color:#dfe6f1;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}.barra .v a:hover{color:#c8e928}
+.cual{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;width:100%;padding:5px;border:1px solid #2a3a68;border-radius:12px}
+.cual a{display:grid;gap:3px;padding:11px 12px;border-radius:8px;text-align:center;text-decoration:none;color:#dfe6f1;font:800 1.2rem/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.cual small{font:500 .74rem/1.2 "JetBrains Mono",monospace;text-transform:none;color:#9fb0c8}.cual a:hover{background:#0d1a44}.cual a[aria-current]{background:#c8e928;color:#00082e}.cual a[aria-current] small{color:#00082e}
+.barra a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .red{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.red img{border-radius:50%;border:0;background:#000}
 figcaption b{display:block;color:#00082e;font-size:.95rem}
 form{display:flex;flex-direction:column;gap:14px;background:#ebeff2;border-top:4px solid #c8e928;border-radius:4px;padding:16px}
@@ -68,8 +74,8 @@ label{display:flex;flex-direction:column;gap:6px;font-weight:700}label small{fon
 input,textarea{font:inherit;font-weight:400;width:100%;min-height:44px;padding:10px;border:1px solid #545d68;border-radius:4px;background:#fff;color:#00082e}textarea{min-height:120px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #678802;outline-offset:2px}
 form button{align-self:flex-start}form .btn.pri{background:#c8e928}.trampa{position:absolute;left:-9999px}
-</style><p class="who"><a href="/glucose-dash/reloj/">← Glucose Dash en el reloj</a><a href="/glucose-dash/esferas/">Esferas</a></p>
-<header><h1>Widget de glucosa para Garmin</h1><p class="lead">Glucose Dash Vistazo: tu glucosa sin cambiar de esfera.</p></header>
+</style><header class="barra"><div class="v"><a href="/">← @pablomuelascc</a></div><nav class="cual" aria-label="Dónde quieres ver la glucosa"><a href="/glucose-dash/">En el GPS<small>Garmin Edge y Karoo</small></a><a href="/glucose-dash/reloj/" aria-current="true">En el reloj<small>Relojes Garmin</small></a></nav></header>
+<header><h1>Glucose Dash Vistazo</h1><p class="lead">El widget de glucosa para Garmin: la ves sin cambiar de esfera.</p></header>
 <div class="resp"><p><b>Tu glucosa sin cambiar de esfera y sin empezar una actividad.</b> Es lo que Garmin llama ahora «vistazo» (antes, widget): lo encuentras al pasar la lista de vistazos.</p>
 <div class="acc"><a class="btn pri" style="color:#00082e" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Instalar en Connect IQ ↗</a></div></div>
 <section><h2>Lo que ves</h2><div class="fotos red"><figure><img src="/glucose-dash/img/v_lista.jpg" alt="Lista de vistazos con la glucosa 128 bajando" width="400" height="400" loading="lazy"><figcaption><b>En la lista</b>Tu glucosa de un vistazo.</figcaption></figure><figure><img src="/glucose-dash/img/v_repaso.jpg" alt="Repaso con la glucosa 129, la última comida y la batería" width="400" height="400" loading="lazy"><figcaption><b>Repaso</b>Cambio, última comida y batería.</figcaption></figure><figure><img src="/glucose-dash/img/v_comer.jpg" alt="Lista de comidas: gel, barrita, plátano" width="400" height="400" loading="lazy"><figcaption><b>Comer</b>Apunta lo que comes.</figcaption></figure><figure><img src="/glucose-dash/img/v_hoy.jpg" alt="Glucosa de hoy: 63 % en rango, mínima y máxima" width="400" height="400" loading="lazy"><figcaption><b>Hoy</b>% en rango, mínima y máxima.</figcaption></figure><figure><img src="/glucose-dash/img/v_despues.jpg" alt="Glucosa a los 30, 60 y 120 minutos de acabar" width="400" height="400" loading="lazy"><figcaption><b>Después del entreno</b>Cómo ha ido al acabar.</figcaption></figure></div></section>
@@ -97,6 +103,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();var i=f.idea.value.
 if(i.length<10){di(C.corta);f.idea.focus();return}if(f.web.value){di(C.ok);return}
 var d=new URLSearchParams();d.append(C.sensor,"Glucose Dash");d.append(C.modelo,C.donde+(a?" · "+a:""));d.append(C.eok,C.si);d.append(C.app,i+(c?" · contacto: "+c:""));
 b.disabled=true;di(C.yendo);fetch(C.url,{method:"POST",mode:"no-cors",body:d}).then(function(){f.reset();di(C.ok)}).catch(function(){di(C.mal)}).then(function(){b.disabled=false})})})();</script>
+<nav class="acc" aria-label="Seguir"><a class="btn" href="/glucose-dash/reloj/">← Las tres apps de reloj</a><a class="btn" href="/glucose-dash/esferas/">Esferas</a><a class="btn" href="/">Inicio</a></nav>
 <p class="nota">Lo que ves en el Garmin es para mirar, no para decidir tratamientos. Si algo no te cuadra con cómo te encuentras, mídete en el dedo. No sustituye a tu equipo médico.</p>
 <footer><span>Glucose Dash es mi app: gratis, en beta y no oficial. Las capturas son del simulador de Garmin, con datos de ejemplo. Garmin, FreeStyle Libre y Dexcom son de sus dueños, y yo no tengo relación con ellos.</span>
 <span>© 2026 Pablo Muelas (@pablomuelascc). Los textos, los datos y las fotos de esta página son míos: no se pueden copiar ni reutilizar sin mi permiso.</span></footer>
