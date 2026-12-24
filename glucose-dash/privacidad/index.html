@@ -36,9 +36,12 @@ a:focus-visible{outline:2px solid #678802;outline-offset:2px}
 <body>
 <main>
 <h1>Privacidad de Glucose Dash</h1>
-<p class="fecha">Última actualización: 22 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 24 de diciembre de 2026 · <a href="#english">In English</a></p>
 
 <p>Glucose Dash es una app gratuita que hago yo, Pablo Muelas (<a href="https://www.instagram.com/pablomuelascc/">@pablomuelascc</a>), para Hammerhead Karoo, Garmin Edge, relojes Garmin y móviles Android. <b>No tiene servidor propio:</b> yo no recibo ni guardo ningún dato tuyo.</p>
+
+<h2>Tus datos, dónde están</h2>
+<p>Glucose Dash no tiene un servidor propio que guarde tus datos y quien la hace no los recibe. Tus salidas, tu glucosa y tus comidas se guardan en tu móvil. Salen de él solo en los casos que se explican aquí: si conectas un servicio, si compartes algo y para pedir los mapas.</p>
 
 <h2>Qué datos usa</h2>
 <ul>
@@ -48,6 +51,8 @@ a:focus-visible{outline:2px solid #678802;outline-offset:2px}
   <li><b>Los datos de la salida</b> que ya tiene tu aparato: tiempo, distancia, potencia, pulso, posición y altitud.</li>
   <li><b>Health Connect</b> (solo en la app del móvil y solo si le das permiso): tus entrenamientos de los últimos 30 días, con su distancia, desnivel y recorrido.</li>
   <li><b>Strava</b> (solo si conectas tu cuenta): tus actividades nuevas, para añadirles tu glucosa.</li>
+  <li><b>intervals.icu</b> (solo si conectas tu cuenta): tus entrenos planificados, tu FTP, tu peso y tus zonas.</li>
+  <li><b>Tu ubicación</b> (solo mientras grabas una salida con el móvil).</li>
   <li><b>Rodillo y sensores</b> (solo si los usas): potencia, cadencia, pulso y velocidad del rodillo, potenciómetro, banda de pulso o sensor de cadencia, por Bluetooth.</li>
 </ul>
 
@@ -57,27 +62,40 @@ a:focus-visible{outline:2px solid #678802;outline-offset:2px}
   <li>En CareLink, entras en la página de Medtronic dentro de la app; la app solo guarda el permiso que te da Medtronic, no tu contraseña.</li>
   <li>En Garmin, las peticiones pasan por la app Garmin Connect de tu móvil, como en cualquier app de la tienda Connect IQ.</li>
   <li>Las comidas se guardan en el archivo de tu salida y, si usas Nightscout, en tu Nightscout.</li>
-  <li>Para dibujar el mapa de tus salidas, la app del móvil pide el fondo del mapa al servidor de mapas de Esri (el mismo que usa esta web). En esas peticiones va la zona aproximada que se ve en pantalla, nada más: ni tu glucosa, ni tus comidas, ni quién eres.</li>
-  <li>Las salidas que recoge la app del móvil se quedan <b>solo en tu móvil</b>. Pasan del Karoo por tu WiFi de casa, del Garmin por Garmin Connect, o por Bluetooth entre tu móvil y tu Karoo.</li>
+  <li>Las salidas que recoge la app del móvil se guardan en tu móvil. Pasan del Karoo por tu WiFi de casa, del Garmin por Garmin Connect, o por Bluetooth entre tu móvil y tu Karoo.</li>
   <li>La app del móvil guarda tus lecturas de glucosa de los últimos 40 días <b>en tu móvil</b>, para poder dibujar la glucosa de salidas pasadas.</li>
   <li>Si activas «Glucosa en directo», tu glucosa sale como notificación en tu móvil. Si tu reloj o tu GPS copia las notificaciones del móvil, también la verá.</li>
   <li>Lo que compartes (imágenes, el texto para Strava, el archivo FIT del rodillo) solo sale cuando tú lo mandas, a la app que tú eliges.</li>
 </ul>
 
-<h2>Health Connect</h2>
+<h2>Grabar con el móvil</h2>
+<p>Si grabas una salida con el móvil, la app usa su ubicación exacta (GPS) mientras dura la grabación, también con la pantalla apagada y con un aviso fijo a la vista. Fuera de una grabación no usa tu ubicación. En el rodillo se conecta por Bluetooth a tus sensores y guarda vatios, pulso, cadencia y velocidad. Todo se guarda en el móvil.</p>
+
+<h2>Mapas</h2>
+<p>Para dibujar mapas, la app pregunta a servidores públicos de terceros. No les manda tu nombre ni tu glucosa, pero, como cualquier página, ven tu dirección de internet y lo que se les pide:</p>
 <ul>
-  <li>La app <b>solo lee</b> de Health Connect: entrenamientos, distancia, desnivel y recorridos. No escribe nada.</li>
-  <li>Lo usa solo para enseñarte cada entrenamiento con tu glucosa en «Mis salidas». Se queda en tu móvil: no se manda a ningún servidor, ni a mí, ni a nadie.</li>
-  <li>Puedes quitar el permiso cuando quieras en los ajustes de Health Connect.</li>
-  <li>El uso de la información recibida de Health Connect cumple la <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Política de permisos de Health Connect</a>, incluidos los requisitos de uso limitado.</li>
+  <li><b>Esri</b>: las imágenes del mapa de la zona de tu salida, y del mapa para dibujar rutas.</li>
+  <li><b>OpenStreetMap (servidores Overpass)</b>: al preparar una ruta para el mundo 3D, los puntos por los que pasa, para traer casas, campos y calles. Si la ruta es una salida tuya, no se manda lo que queda cerca del principio y del final, a la distancia que elijas en Ajustes (700 m si no la cambias). Si es un GPX tuyo o una ruta que dibujas, va entera.</li>
+  <li><b>AWS (Amazon)</b>: el relieve de la zona de esa ruta.</li>
+  <li><b>BRouter</b>: al dibujar una ruta, los puntos que tocas en el mapa.</li>
+  <li><b>Nominatim (OpenStreetMap)</b>: lo que escribes al buscar un sitio.</li>
 </ul>
 
+<h2>intervals.icu</h2>
+<p>Es opcional. Si lo conectas, la app guarda en tu móvil tu identificador y tu clave de intervals.icu y los usa solo con ese servicio: trae tus entrenos planificados, tu FTP, tu peso y tus zonas, y sube cada sesión que grabas, con el recorrido, los vatios, el pulso, tu glucosa, lo que comiste, y cómo te has sentido y tu nota, si las pones. La subida viene encendida y puedes apagarla en Ajustes › intervals.icu, o desconectar la cuenta. Lo que ya se subió se borra en intervals.icu.</p>
+
+<h2>Health Connect</h2>
+<p>Es opcional y solo de lectura: entrenos, distancia, desnivel y recorrido de los últimos 30 días, para enseñarlos con tu glucosa. Se guardan en tu móvil. No se suben a Strava ni a intervals.icu, no se usan para publicidad ni se venden. Para dibujar el mapa de esa salida se piden a Esri las imágenes de la zona. Puedes quitar el permiso en Health Connect cuando quieras.</p>
+<p>El uso de la información recibida de Health Connect cumple la <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Política de permisos de Health Connect</a>, incluidos los requisitos de uso limitado.</p>
+
 <h2>Strava</h2>
-<ul>
-  <li>Si pulsas «Conectar con Strava», entras en tu cuenta en la página de Strava y le das permiso a la app para leer tus actividades y escribir en ellas. La app guarda ese permiso en tu móvil, no tu contraseña.</li>
-  <li>Cada actividad nueva desde que conectas recibe al final de su descripción un bloque con tu glucosa (tiempo en rango, media, mínima, máxima e hidratos). No toca las actividades anteriores ni cambia nada más.</li>
-  <li>Al pulsar «Desconectar Strava», la app borra el permiso y se lo retira a Strava.</li>
-</ul>
+<p>Es opcional. Si lo conectas, la app guarda en tu móvil un permiso de Strava (no tu contraseña), sube las sesiones que grabas y añade un resumen de tu glucosa al final de la descripción de tus actividades nuevas. Lo verá quien pueda ver esa actividad. Al desconectar se retira el permiso; lo ya escrito se borra en Strava.</p>
+
+<h2>Contraseñas</h2>
+<p>Las contraseñas, claves y permisos se guardan en la zona privada de la app en tu móvil, se usan solo con su servicio y no pasan a otro móvil en la copia de Android: tendrás que escribirlos otra vez.</p>
+
+<h2>Copias y registros</h2>
+<p>Si exportas tus salidas, el archivo las lleva enteras: también dónde empiezan y acaban, tu glucosa y tus comidas. El registro del rodillo lleva los nombres de tus sensores, el modelo de tu móvil, y los vatios, el pulso y las horas de tus sesiones. La app te avisa antes, y solo salen si los envías tú.</p>
 
 <h2 id="propuestas">Propuestas desde la web</h2>
 <p>Esto no es de la app, sino del formulario «¿Qué mejorarías?» de la página de Glucose Dash. Si lo rellenas, me llega lo que escribes: dónde usas la app, tu propuesta y, si quieres dejarlo, tu contacto. Pasa por un formulario de Google y lo guardo para mejorar la app.</p>
@@ -85,18 +103,50 @@ a:focus-visible{outline:2px solid #678802;outline-offset:2px}
 <h2>Lo que no hace</h2>
 <ul>
   <li>No tiene cuentas, ni publicidad, ni analítica, ni seguimiento.</li>
-  <li>No vende ni comparte tus datos con nadie, ni los usa para publicidad.</li>
+  <li>No vende tus datos ni los usa para publicidad. Solo salen en los casos explicados arriba.</li>
   <li>No manda nada a mí ni a ningún servidor mío.</li>
 </ul>
 
 <h2>Borrar tus datos</h2>
-<p>Están en tus aparatos: borra la app o sus datos y desaparecen. Lo que haya llegado a tu Nightscout, a tu archivo de la salida, a Garmin Connect o a Strava se gestiona en esos servicios.</p>
+<p>Están en tus aparatos: borra la app o sus datos y desaparecen. Lo que haya llegado a tu Nightscout, a tu archivo de la salida, a Garmin Connect, a Strava o a intervals.icu se gestiona en esos servicios.</p>
 
 <h2>No es un producto sanitario</h2>
-<p>Glucose Dash enseña tus datos solo como información. No tomes decisiones de tratamiento con ella.</p>
+<p>Glucose Dash es una app de deporte, no un producto sanitario. No diagnostica, trata, cura ni previene ninguna enfermedad. No la uses para decidir un tratamiento: consulta a un profesional sanitario.</p>
 
 <h2>Contacto</h2>
 <p>Por mensaje directo en <a href="https://www.instagram.com/pablomuelascc/">Instagram</a> o por correo a <a href="mailto:pablomuelascc@gmail.com">pablomuelascc@gmail.com</a>.</p>
+
+<section id="english" lang="en">
+<h2>In English: the phone app</h2>
+<h3>Where your data is</h3>
+<p>Glucose Dash has no server of its own that keeps your data, and its developer doesn't receive it. Your rides, glucose and food are saved on your phone. They leave it only in the cases explained here: if you connect a service, if you share something, and to ask for the maps.</p>
+<h3>Recording with the phone</h3>
+<p>If you record a ride with the phone, the app uses its precise location (GPS) while it records, also with the screen off and with a notification always in sight. It doesn't use your location outside a recording. On the trainer it connects to your sensors over Bluetooth and saves power, heart rate, cadence and speed. It's all saved on the phone.</p>
+<h3>Maps</h3>
+<p>To draw maps, the app asks public servers run by others. It doesn't send them your name or your glucose but, like any website, they see your internet address and what is asked for:</p>
+<ul>
+  <li><b>Esri</b>: the map pictures of the area of your ride, and of the map for drawing routes.</li>
+  <li><b>OpenStreetMap (Overpass servers)</b>: when a route is prepared for the 3D world, the points it goes through, to bring houses, fields and streets. If the route is one of your rides, what's near its start and end isn't sent, up to the distance you choose in Settings (700 m unless you change it). A GPX of yours or a route you draw is sent whole.</li>
+  <li><b>AWS (Amazon)</b>: the relief of that route's area.</li>
+  <li><b>BRouter</b>: when you draw a route, the points you tap on the map.</li>
+  <li><b>Nominatim (OpenStreetMap)</b>: what you type to search for a place.</li>
+</ul>
+<h3>intervals.icu</h3>
+<p>Optional. If you connect it, the app keeps your intervals.icu ID and key on your phone and uses them only with that service: it brings your planned workouts, FTP, weight and zones, and uploads each session you record, with the route, power, heart rate, your glucose, what you ate, and how you felt and your note if you add them. Uploading is on by default; you can turn it off in Settings › intervals.icu, or disconnect the account. What was already uploaded is deleted in intervals.icu.</p>
+<h3>Health Connect</h3>
+<p>Optional and read-only: workouts, distance, climbing and route of the last 30 days, to show them with your glucose. They're saved on your phone. They aren't uploaded to Strava or intervals.icu, used for ads or sold. To draw the map of that ride, the pictures of the area are asked from Esri. You can remove the permission in Health Connect at any time.</p>
+<p>The use of information received from Health Connect adheres to the <a href="https://support.google.com/googleplay/android-developer/answer/12991134">Health Connect Permissions policy</a>, including the Limited Use requirements.</p>
+<h3>Strava</h3>
+<p>Optional. If you connect it, the app keeps a Strava permission on your phone (not your password), uploads the sessions you record and adds a summary of your glucose at the end of the description of your new activities. Whoever can see that activity will see it. Disconnecting withdraws the permission; what was already written is deleted in Strava.</p>
+<h3>Passwords</h3>
+<p>Passwords, keys and permissions are kept in the app's private area on your phone, are used only with their own service, and don't move to another phone in Android's copy: you'll have to type them again.</p>
+<h3>Copies and logs</h3>
+<p>If you export your rides, the file has them whole: also where they start and end, your glucose and your food. The trainer log has the names of your sensors, your phone's model, and the power, heart rate and times of your sessions. The app warns you first, and they go out only if you send them.</p>
+<h3>Not a medical device</h3>
+<p>Glucose Dash is a sports app, not a medical device. It does not diagnose, treat, cure or prevent any disease. Don't use it to decide a treatment: consult a healthcare professional.</p>
+<h3>Contact</h3>
+<p><a href="mailto:pablomuelascc@gmail.com">pablomuelascc@gmail.com</a></p>
+</section>
 
 <footer><a href="../">← Guía de Glucose Dash</a> · <a href="/">pablomuelas.cc</a></footer>
 </main>
