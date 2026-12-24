@@ -654,9 +654,17 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab">
       <p class="ceja">Garmin Edge</p>
       <h2>Lo mismo en tu Garmin.</h2>
-      <p class="entra">Dos campos de datos de Connect IQ, ya en la tienda de Garmin: Glucose Dash y Glucose Dash Comida (en inglés, «Food»). Para los Edge táctiles 1040, 1050, 1060, 840, 850 y Explore 2.</p>
+      <p class="entra">Dos campos de datos de Connect IQ, ya en la tienda de Garmin: Glucose Dash y Glucose Dash Comida (en inglés, «Food»). Para los Edge táctiles 1040, 1050, 1060, 840, 850, Explore 2, Explore 3 y Explore 3 Plus.</p>
       <p class="entra">Desde la 1.1.0 tiene 15 paneles y eliges hasta 10 en los ajustes de Garmin Connect. Ya está en la tienda de Garmin. Los nuevos, abajo (capturas del simulador de Garmin, en millas).</p>
-      <p class="entra">Lo último, ya en la tienda: <b>Glucose Dash 1.1.5, Comida 1.0.6 y Mini 1.0.11</b>. Si LibreLinkUp falla, el aviso dice la causa de verdad, y la Mini gasta menos memoria en los Edge antiguos. Actualízalas desde Connect IQ.</p>
+      <p class="entra">Lo último, ya en la tienda desde el 24 de diciembre: <b>Glucose Dash 1.2.0, Comida 1.1.0 y Mini 1.1.0</b>. Actualízalas desde Connect IQ.</p>
+      <ul class="lista">
+        <li>Arreglado: la salida llegaba a la app del móvil con 0 km y 0 m de desnivel.</li>
+        <li>La glucosa alta sale en morado (antes, en amarillo) y la pantalla dice BAJA o ALTA con palabras.</li>
+        <li>Si la última lectura es vieja, te dice de cuándo es.</li>
+        <li>Avisos a pantalla completa en Glucose Dash y la Mini. Hay que activarlos en el Edge: ajustes del perfil de actividad → Alertas → añade una de Connect IQ. En los 520 Plus, 820 y Explore no los hay.</li>
+        <li>La Mini avisa con pitido si estás bajo o bajando. Se quita en los ajustes.</li>
+        <li>Glucose Dash y Comida funcionan ahora también en el Edge Explore 3 y Explore 3 Plus.</li>
+      </ul>
       <p class="entra">Un poco antes (Glucose Dash 1.1.4, Comida 1.0.5 y Mini 1.0.7): si Garmin Connect no contesta, las salidas y la comida ya no se quedan atascadas de camino al móvil; lo que apuntas sin cobertura en Comida sube a Nightscout más tarde, aunque ya hayas guardado la salida; y lo que comes espera hasta 30 días a que abras la app del móvil. Para esto último hace falta la próxima versión de la app del móvil, que aún no está en Google Play: con la de ahora, ábrela antes de 2 días.</p>
       <p class="entra">Novedades de diciembre (Glucose Dash 1.1.3, Comida 1.0.4 y Mini 1.0.6): entran en LibreLinkUp aunque Abbott pida una versión nueva de su app; el Edge guarda cada salida y cada toma para volver a mandarlas a la app del móvil si no le llegaron (a varios aún no les llega la salida: lo estoy mirando); si LibreLinkUp o Dexcom fallan, te dice qué hacer; y la Mini también manda la salida a la app del móvil en los Edge nuevos (los que reciben la glucosa cada minuto).</p>
       <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash ↗</a><a class="boton linea" href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida ↗</a></div>
@@ -716,7 +724,8 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <ul class="lista">
           <li>Cambia de color según estés en rango, alto o bajo.</li>
           <li>La glucosa queda en el archivo de la salida y la ves luego en intervals.icu.</li>
-          <li>Sin comidas ni avisos con pitido: para eso está Glucose Dash. Si tu Edge es un 840, 850, 1040, 1050, 1060 o Explore 2, puedes llevar también Glucose Dash Comida para apuntar lo que comes.</li>
+          <li>Te avisa con un pitido si estás bajo o bajando. Se quita en los ajustes.</li>
+          <li>No lleva comidas. Si tu Edge es un 840, 850, 1040, 1050, 1060, Explore 2 o Explore 3, puedes llevar también Glucose Dash Comida para apuntar lo que comes.</li>
         </ul>
         <p class="compat">Edge 520 Plus, 530, 540, 550, 820, 830, 840, 850, 1030 / 1030 Plus / Bontrager, 1040, 1050, 1060, Explore, Explore 820, Explore 2, Explore 3 / 3 Plus y MTB. En los Edge antiguos (520 Plus, 820, Explore 820, Explore, 530, 830, 1030) la glucosa llega cada 5 minutos, no cada minuto. El 130 y el 130 Plus no tienen memoria para el campo.</p>
         <div class="botones" style="margin-bottom:0"><a class="boton" href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini ↗</a></div>
@@ -757,20 +766,20 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <div class="paso">
         <p class="ceja">Para todo el día</p>
         <h3>Glucose Dash Esfera</h3>
-        <p>La hora y tu glucosa con solo mirar la muñeca. 4 diseños, que cambias en los ajustes. Si estás muy bajo o muy alto, se tiñe la pantalla entera; no vibra, porque Garmin no deja a las esferas.</p>
+        <p>La hora y tu glucosa con solo mirar la muñeca. 11 diseños, que cambias en los ajustes (en los relojes con menos memoria, 7), y pantalla siempre encendida propia en los AMOLED que lo permiten. Si estás muy bajo o muy alto, se tiñe la pantalla entera; no vibra, porque Garmin no deja a las esferas.</p>
         <p class="compat">En el reloj: mantén pulsado sobre la esfera y elígela.</p>
         <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Esfera en la tienda ↗</a></div>
       </div>
       <div class="paso">
         <p class="ceja">Si no quieres cambiar tu esfera</p>
         <h3>Glucose Dash Vistazo</h3>
-        <p>La glucosa en la lista de vistazos. Además se la pasa a tus esferas Face It y a otras que enseñan datos de otras apps.</p>
+        <p>La glucosa en la lista de vistazos. Desde ahí también apuntas lo que comes. Además se la pasa a tus esferas Face It y a otras que enseñan datos de otras apps.</p>
         <p class="compat">En el reloj: entra en los vistazos y añádelo a la lista.</p>
         <div class="botones"><a class="boton" href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Vistazo en la tienda ↗</a></div>
       </div>
     </div>
     <p class="entra nota">Instálalas desde <b>Connect IQ</b> en el móvil y, en sus ajustes, elige tu fuente: Nightscout, LibreLinkUp, Dexcom Share o xDrip+ / Juggluco. El móvil tiene que ir cerca, con Garmin Connect. En la esfera y el vistazo la glucosa llega cada 5 minutos, que es lo mínimo que deja Garmin.</p>
-    <p class="entra nota"><b>Relojes:</b> Forerunner 165, 170, 255, 265, 570, 955, 965 y 970, fēnix 7, 8, 9 y E, epix (Gen 2), Enduro 3 y 4, Venu 2, 3, 4, Sq 2 y X1, vívoactive 5 y 6, Instinct 3 AMOLED y más. En los fēnix 5 Plus y 6 Pro y los Forerunner 245 Music, 745 y 945 van el campo y la esfera, pero no el vistazo. En la tienda ves si está el tuyo.</p>
+    <p class="entra nota"><b>Relojes:</b> Forerunner 165, 170, 255, 265, 570, 955, 965 y 970, fēnix 7, 8, 9 y E, epix (Gen 2), Enduro 3 y 4, Venu 2, 3, 4, Sq 2 y X1, vívoactive 5 y 6, Instinct 3 AMOLED y más. Nuevos desde el 24 de diciembre: Forerunner 70 y Approach S50, S70 y S72. En los fēnix 5 Plus y 6 Pro y los Forerunner 245 Music, 745 y 945 van el campo y la esfera, pero no el vistazo. Y solo la esfera, en fēnix 6 y 6S, Forerunner 55 y 245, Venu, Venu Sq y vívoactive 4 y 4S. En la tienda ves si está el tuyo.</p>
     <p class="entra nota">Son nuevas y las capturas son del simulador de Garmin, con datos de ejemplo. Si pruebas alguna en tu reloj, cuéntame qué tal en <a href="https://www.instagram.com/pablomuelascc/" target="_blank" rel="noopener">@pablomuelascc</a>.</p>
   </div>
 </section>
@@ -871,7 +880,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
           <li>En el móvil, abre la tienda <b>Connect IQ</b> e instala los dos campos: <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Glucose Dash Comida</a>. Si solo quieres la glucosa en tus pantallas de siempre, <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a>.</li>
           <li>Garmin Connect se los pasa al Edge al sincronizar.</li>
         </ol>
-        <p class="compat">Edge 1040, 1050, 1060, 840, 850 y Explore 2. El 540 y el 550 no, porque se manejan con botones: para ellos, y para los Edge más antiguos, está <a href="#mini">Glucose Dash Mini</a>. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
+        <p class="compat">Edge 1040, 1050, 1060, 840, 850, Explore 2 y Explore 3 / 3 Plus. El 540 y el 550 no, porque se manejan con botones: para ellos, y para los Edge más antiguos, está <a href="#mini">Glucose Dash Mini</a>. La glucosa y las comidas quedan en el FIT y las ves luego en intervals.icu.</p>
       </div>
     </div>
   </div>
@@ -925,7 +934,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab"><p class="ceja">Dudas</p><h2>Lo que más me preguntáis.</h2></div>
     <div class="dudas">
       <h3>Antes de instalar</h3>
-      <details><summary>¿Vale para mi GPS?</summary><p>En Garmin, <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Comida</a> van en los Edge 840, 850, 1040, 1050, 1060 y Explore 2. <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a> va en esos y además en 520 Plus, 530, 540, 550, 820, 830, 1030 / 1030 Plus / Bontrager, Explore, Explore 820, Explore 3 / 3 Plus y MTB. En el Edge 1000, el 130 y el 130 Plus no se puede. En Hammerhead Karoo van las dos: la completa y la Mini.</p></details>
+      <details><summary>¿Vale para mi GPS?</summary><p>En Garmin, <a href="https://apps.garmin.com/apps/1d80a43a-c0c3-4a78-a02b-e0ec1d68eada" target="_blank" rel="noopener">Glucose Dash</a> y <a href="https://apps.garmin.com/apps/65ae32d1-417b-4f97-bf8d-2acda4b0f6d7" target="_blank" rel="noopener">Comida</a> van en los Edge 840, 850, 1040, 1050, 1060, Explore 2 y Explore 3 / 3 Plus. <a href="https://apps.garmin.com/apps/d549b62f-331e-4ca0-9734-3b75e14b643b" target="_blank" rel="noopener">Glucose Dash Mini</a> va en esos y además en 520 Plus, 530, 540, 550, 820, 830, 1030 / 1030 Plus / Bontrager, Explore, Explore 820 y MTB. En el Edge 1000, el 130 y el 130 Plus no se puede. En Hammerhead Karoo van las dos: la completa y la Mini.</p></details>
       <details><summary>¿Y en un reloj Garmin (Forerunner, fēnix, Venu…)?</summary><p>Sí, acaba de salir. <a href="https://apps.garmin.com/apps/04188f1a-10f3-46ac-aeaf-90844b42e279" target="_blank" rel="noopener">Glucose Dash Reloj</a> es un campo de datos para tus actividades, <a href="https://apps.garmin.com/apps/c7bd4d61-fcea-4a1b-946f-ccc6541248b2" target="_blank" rel="noopener">Glucose Dash Esfera</a> te la enseña todo el día junto a la hora y <a href="https://apps.garmin.com/apps/5a9382dd-1012-45fb-b923-383314ca8e58" target="_blank" rel="noopener">Glucose Dash Vistazo</a> la pone en la lista de vistazos. Van en Forerunner 165, 170, 255, 265, 570, 955, 965 y 970, y en muchos fēnix, epix, Enduro y Venu; en la tienda ves si está el tuyo. <a href="#relojes">Aquí las ves las tres</a>. Son nuevas: si algo no va, dímelo.</p></details>
       <details><summary>¿Funciona con Bryton, Wahoo, iGPSPORT, Magene o Coospo?</summary><p>No, esos GPS no dejan instalar apps de otros. Lo que puedes hacer es que copien las notificaciones del móvil, con una app que te mande la glucosa como aviso. Mira los caminos para el tuyo en la <a href="/glucosa-gps/">guía de la glucosa en el GPS</a>.</p></details>
       <details><summary>¿Cuál instalo: Glucose Dash, Mini o Comida?</summary><p>Si ya tienes tus pantallas de datos y solo quieres ver la glucosa, la Mini: es la más sencilla y cambias de pantalla como siempre, con los botones. Si quieres potencia, pulso, glucosa y paneles en una sola pantalla táctil, Glucose Dash. Y Comida va aparte, para apuntar lo que comes: puedes usarla junto a cualquiera de las dos.</p></details>
@@ -945,7 +954,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <details><summary>¿Cómo apunto lo que como?</summary><p>Con Glucose Dash Comida, en otra pantalla del GPS: tocas el alimento y se suma. Tú pones los nombres y los gramos en los ajustes. En el Karoo viene incluida en Glucose Dash.</p></details>
       <h3>La app del móvil</h3>
       <details><summary>¿Cómo la consigo?</summary><p>De momento es solo para Android y está en prueba en Google Play. Mándame por Instagram (@pablomuelascc) el correo de tu cuenta de Google y te apunto. Después abre el enlace que te paso en el navegador, no dentro de Instagram, pulsa «Convertirse en tester» y descárgala. Si no aparece, espera unos 15 minutos.</p></details>
-      <details><summary>Uso Garmin y mi salida no llega al móvil</summary><p>Es un fallo que estoy mirando: le pasa a varios. Mientras, actualiza las apps en el Edge y deja abierta la app del móvil, con el Edge cerca y Glucose Dash en pantalla: es cuando se pasan los datos. Tu salida no se pierde, sigue en Garmin Connect con la glucosa.</p></details>
+      <details><summary>Uso Garmin y mi salida no llega al móvil</summary><p>Es un fallo que estoy mirando: le pasa a varios. Mientras, actualiza las apps en el Edge y deja abierta la app del móvil, con el Edge cerca y Glucose Dash en pantalla: es cuando se pasan los datos. Tu salida no se pierde, sigue en Garmin Connect con la glucosa. Si te llegó con 0 km y 0 m de desnivel, era un fallo mío: está arreglado en Glucose Dash 1.2.0 y Mini 1.1.0, para las salidas nuevas.</p></details>
       <h3>Más dudas</h3>
       <details><summary>No me sale la glucosa</summary><p>Mira primero que tu fuente funciona en el móvil (que tu Nightscout, LibreLinkUp o Dexcom tengan lecturas recientes). En el Garmin, que el móvil esté cerca con Garmin Connect abierto en segundo plano. En el Karoo, desde la 1.0.5, pulsa «Probar la conexión» en los ajustes de glucosa y te dice qué falla. Si pasan 10 minutos sin lecturas, la app te avisa.</p></details>
       <details><summary>Me sale «LibreLinkUp: cierra sesión en su app y vuelve a entrar»</summary><p>Actualiza la app: desde Glucose Dash 1.1.3, Comida 1.0.4 y Mini 1.0.6 en Garmin, y la 1.0.4 en el Karoo, entra aunque Abbott pida una versión nueva de LibreLinkUp. Si sigue, cierra sesión en LibreLinkUp en el móvil, vuelve a entrar y acepta las condiciones si te las pide.</p></details>
@@ -953,7 +962,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <details><summary>¿Cuánto cuesta?</summary><p>Nada. Está en beta: si algo falla, cuéntamelo y lo arreglo. Y si le falta algo, <a href="#propuestas">propónmelo</a>.</p></details>
       <details><summary>¿Y si no uso Nightscout?</summary><p>Con LibreLinkUp, que no deja escribir nada, tus comidas se quedan en el archivo de la salida y, con la app del móvil, junto a cada salida.</p></details>
       <details><summary>¿Vale con Dexcom One+?</summary><p>Sí. En la app de Dexcom activa Share y añade al menos un seguidor. En Glucose Dash elige «Dexcom Share», con el usuario y la contraseña de quien lleva el sensor, y la región de fuera de Estados Unidos.</p></details>
-      <details><summary>Me sale «LibreLinkUp: demasiados datos» o «la entrada no cabe en este Edge»</summary><p>Pasa en los Edge antiguos (520 Plus, 820, Explore, 530, 830 y 1030), que tienen muy poca memoria para esto. Actualiza la Mini y, si tu LibreLinkUp sigue a varias personas, usa una cuenta que siga solo a una. Si aun así te sale, es cosa de la app, no de tu cuenta: mándame una foto del aviso, que estoy con ello.</p></details>
+      <details><summary>Me sale «LibreLinkUp: demasiados datos» o «la entrada no cabe en este aparato»</summary><p>Pasa en los Edge antiguos (520 Plus, 820, Explore, 530, 830 y 1030) y en algunos relojes antiguos, que tienen muy poca memoria para esto. Actualiza la app y, si tu LibreLinkUp sigue a varias personas, usa una cuenta que siga solo a una. Si aun así te sale, es cosa de la app, no de tu cuenta: mándame una foto del aviso, que estoy con ello.</p></details>
       <details><summary>¿Cómo sé si tengo la última versión en el Garmin?</summary><p>El Garmin no enseña el número. Abre la app Connect IQ en el móvil y busca Glucose Dash: si sale «Actualizar», hay una más nueva. Después sincroniza el Edge.</p></details>
     </div>
     <p class="nota">¿Tu duda va del sensor, de comer en bici o de las bajadas? Está en <a href="/preguntas/">todo lo que me preguntáis sobre la diabetes y la bici</a>.</p>
