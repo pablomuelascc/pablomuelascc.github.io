@@ -103,6 +103,17 @@ tr.sel td { background: color-mix(in srgb, var(--accent) 12%, transparent) }
 .play:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px }
 .grad { height: 10px; border-radius: 5px; max-width: 420px }
 .gradlab { display: flex; justify-content: space-between; max-width: 420px; font: 500 .7rem var(--mono); color: var(--muted) }
+.mesr { display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 16px }
+.mesr[hidden] { display: none }
+.mesr h3 { font: 700 1.5rem/1.1 var(--display) }
+.mesr p { max-width: 68ch }
+.mesr .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px }
+.mesr .cifras b { display: block; font: 700 1.55rem/1.1 var(--display) }
+.mesr .cifras span, .mesr .pie { font-size: .85rem; color: var(--muted) }
+.mesr .franja { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--line) }
+.mesr .pie { display: flex; flex-wrap: wrap; gap: 4px 16px }
+.mesr .pie i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px }
+.mesr ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 5px }
 a.st { color: var(--accent); text-decoration: none; font-weight: 600 }
 a.st:hover { text-decoration: underline }
 select#orden { font: 600 .85rem var(--body); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg) }
@@ -207,6 +218,8 @@ a.st,footer a{color:#00082e;text-decoration:underline;text-decoration-color:#678
   <section aria-labelledby="t-lista">
     <h2 id="t-lista">Todas las salidas</h2>
     <div class="fil" id="fil" role="group" aria-label="Filtrar por mes"></div>
+    <p class="muted" id="mes-pista">Toca un mes para ver cómo me fue.</p>
+    <div class="mesr" id="mes-res" role="status" aria-live="polite" hidden></div>
     <label class="barra muted" for="orden">Ordenar:
       <select id="orden"><option value="fecha">más recientes</option><option value="peor">peor rango primero</option>
       <option value="mejor">mejor rango primero</option><option value="km">más km</option></select></label>
@@ -493,8 +506,48 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   $("mas").addEventListener("click", () => { verTodas = true; lista(); });
   const meses = [...new Set(S.map(s => +s.f.slice(5, 7)))].sort((a, b) => a - b);
   [null, ...meses].forEach(m => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = m == null ? "Todo el año" : MESL[m - 1];
-    b.setAttribute("aria-pressed", String(m === filtro)); b.addEventListener("click", () => { filtro = m; verTodas = false; [...$("fil").children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); lista(); }); $("fil").append(b); });
+    b.setAttribute("aria-pressed", String(m === filtro)); b.addEventListener("click", () => { filtro = m; verTodas = false; [...$("fil").children].forEach(c => c.setAttribute("aria-pressed", String(c === b))); resumenMes(); lista(); }); $("fil").append(b); });
   $("orden").addEventListener("change", lista);
+  // resumen del mes elegido (26/12/2026)
+  function resumenMes() {
+    const caja = $("mes-res"); caja.replaceChildren(); caja.hidden = filtro == null; $("mes-pista").hidden = filtro != null;
+    if (filtro == null) return;
+    const del = m => S.filter(s => +s.f.slice(5, 7) === m);
+    const a = del(filtro), g = a.filter(s => s.rango != null), ant = del(filtro - 1), hoy = new Date();
+    const nuevo = (t, x, p) => { const e = document.createElement(t); if (x != null) e.textContent = x; (p || caja).append(e); return e; };
+    nuevo("h3", `Así fue ${MESL[filtro - 1]}`);
+    if (hoy.getFullYear() === año && hoy.getMonth() + 1 === filtro) { caja.firstChild.textContent = `Así va ${MESL[filtro - 1]}`; nuevo("p", "El mes no ha acabado: esto es lo que llevo hasta ahora.").className = "muted"; }
+    const cif = nuevo("div"); cif.className = "cifras";
+    const cifra = (v, t) => { const d = nuevo("div", null, cif); nuevo("b", v, d); nuevo("span", t, d); };
+    cifra(String(a.length), a.length > 1 ? "salidas" : "salida en bici");
+    cifra(n0(sum(a, "km")), "kilómetros"); cifra(n0(sum(a, "desn")) + " m", "de desnivel"); cifra(hm(sum(a, "horas")), "pedaleando");
+    const r = rangoDe(a); if (r != null) cifra(n0(r) + " %", "del tiempo en rango en bici");
+    const gmi = (D.gmi_meses || {})[String(filtro).padStart(2, "0")]; if (gmi != null) cifra(n1(gmi) + " %", "HbA1c estimada (todo el día)");
+    if (r != null) {
+      const hg = sum(g, "horas"), baja = g.reduce((t, s) => t + (s.bajo || 0) * s.horas, 0) / hg, alta = Math.max(0, 100 - r - baja);
+      const fr = nuevo("div"); fr.className = "franja"; fr.setAttribute("aria-hidden", "true"); const pie = nuevo("div"); pie.className = "pie";
+      [["baja (menos de 70)", baja, colG(60)], ["en rango", r, "var(--r1)"], ["alta (más de 180)", alta, colG(250)]].forEach(([t, v, c]) => {
+        const i = nuevo("i", null, fr); i.style.width = v + "%"; i.style.background = c;
+        const s = nuevo("span", null, pie); nuevo("i", null, s).style.background = c; s.append(t, " ", n1(v) + " %"); });
+    }
+    const ul = nuevo("ul");
+    const punto = (t, s) => { const li = nuevo("li", t, ul); if (s && s.slug) { li.append(" "); const e = nuevo("a", "Ver la salida →", li); e.href = s.slug + "/"; e.className = "st"; } };
+    if (g.length > 1) {
+      punto(`Salidas con todas las lecturas en rango: ${g.filter(s => s.rango === 100).length} de ${g.length}.`);
+      punto(`Salidas en las que bajé de 70: ${g.filter(s => s.bajo > 0).length} de ${g.length}.`);
+    }
+    if (a.length > 1) {
+      const l = top("km", a); punto(`La más larga: ${n1(l.km)} km, ${fecha(l.f)}.`, l);
+      const largas = g.filter(s => s.horas >= 0.75);
+      if (largas.length > 1) { const p = largas.reduce((x, s) => s.rango < x.rango ? s : x); if (p.rango < 100) punto(`La de peor glucosa: ${n0(p.rango)} % en rango, ${fecha(p.f)}.`, p); }
+    }
+    const c = a.filter(s => s.hc); if (c.length) punto(`Hidratos apuntados en el Karoo: ${n0(sum(c, "hc"))} g (salidas: ${c.length}), unos ${n0(sum(c, "hc") / sum(c, "horas"))} g por hora.`);
+    if (ant.length) {
+      const ra = rangoDe(ant), mes = MESL[filtro - 2];
+      punto(ra == null ? `En ${mes}: ${n0(sum(ant, "km"))} km.` : `Para comparar, en ${mes}: ${n0(sum(ant, "km"))} km y ${n0(ra)} % en rango.`);
+    }
+    if (g.length < a.length) punto(`Salidas sin datos del sensor, que no cuentan en la glucosa: ${a.length - g.length}.`);
+  }
   function lista() {
     const tb = $("filas"); tb.replaceChildren();
     const o = $("orden").value;
