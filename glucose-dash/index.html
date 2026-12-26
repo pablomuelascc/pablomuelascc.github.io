@@ -29,7 +29,7 @@
   --gris:#545d68;
   --linea:#d3d8de;
   --suave:#9fb0c8;      /* texto secundario sobre tinta */
-  --ok:#00c46a; --alto:#ffd400; --bajo:#ff5a3c; --naranja:#ff8a3d; --azul:#4aa3ff;
+  --ok:#00c46a; --alto:#b57bff; --bajo:#ff5a3c; --naranja:#ff8a3d; --azul:#4aa3ff;
   --f-tit:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
   --f-txt:"Albert Sans",system-ui,-apple-system,sans-serif;
   --f-dat:"JetBrains Mono",ui-monospace,monospace;
@@ -616,7 +616,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
       <p class="entra">Toda la parte de arriba se tiñe del color de tu zona. Al lado, una escalera de zonas se va encendiendo según aprietas: sabes en qué zona vas sin leer nada.</p>
     </div>
     <div class="colores">
-      <div class="color"><img src="img/k_top_glucosa.jpg" alt="Glucosa 137 mg/dL en verde, flecha bajando, -2 en 5 min y -6 en 15 min" loading="lazy" width="478" height="334"><h3>Glucosa</h3><p>Verde en rango, naranja y rojo bajo. La alta sale en morado en el Garmin y, de momento, en amarillo en el Karoo. La flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</p></div>
+      <div class="color"><img src="img/k_top_glucosa.jpg" alt="Glucosa 137 mg/dL en verde, flecha bajando, -2 en 5 min y -6 en 15 min" loading="lazy" width="478" height="334"><h3>Glucosa</h3><p>Verde en rango, naranja y rojo bajo. La alta sale en morado. La flecha de tendencia y cuánto ha cambiado en 5 y 15 minutos.</p></div>
       <div class="color"><img src="img/k_top_potencia.jpg" alt="Potencia 237 W en zona 4, con el % del FTP y la media" loading="lazy" width="478" height="334"><h3>Potencia</h3><p>Tu zona en grande, el % de tu FTP, la media y cuánto aguantas a ese ritmo.</p></div>
       <div class="color"><img src="img/k_top_pulso.jpg" alt="Pulso 168 ppm en zona 3" loading="lazy" width="478" height="334"><h3>Pulso</h3><p>Zonas de pulso con el % del máximo y la media de la salida.</p></div>
       <div class="color"><img src="img/k_top_velocidad.jpg" alt="Velocidad 37,8 km/h con media y máxima" loading="lazy" width="478" height="334"><h3>Velocidad</h3><p>La de ahora, la media y la máxima.</p></div>
@@ -629,7 +629,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     <div class="cab">
       <p class="ceja">Debajo del número</p>
       <h2>Elige tus paneles. Pasas de uno a otro con las flechas.</h2>
-      <p class="entra">La versión 1.0.2 suma seis paneles nuevos. Se encienden y se ordenan en Ajustes → Paneles del campo principal. La 1.0.3 mejora PULSO · POTENCIA · GLUCOSA: sin potenciómetro, las barras van por zonas de pulso, y te avisa si el pulso sube a la misma potencia. La 1.0.4 arregla la entrada en LibreLinkUp. La 1.0.5 trae el botón <b>«Probar la conexión»</b> en los ajustes de glucosa, que te dice si la lectura llega o qué falla, y pasa sola a la versión de LibreLinkUp que pida Abbott. La Mini lleva lo mismo.</p>
+      <p class="entra">La versión 1.0.2 suma seis paneles nuevos. Se encienden y se ordenan en Ajustes → Paneles del campo principal. La 1.0.3 mejora PULSO · POTENCIA · GLUCOSA: sin potenciómetro, las barras van por zonas de pulso, y te avisa si el pulso sube a la misma potencia. La 1.0.4 arregla la entrada en LibreLinkUp. La 1.0.5 trae el botón <b>«Probar la conexión»</b> en los ajustes de glucosa, que te dice si la lectura llega o qué falla, y pasa sola a la versión de LibreLinkUp que pida Abbott. La 1.0.6 pone la glucosa alta en morado y abre sola el panel que toca: Subida con el Climber del Karoo, con ruta o sin ella, Bajada en los descensos y Resumen también con la pausa automática. Además, si tu móvil manda la glucosa por Bluetooth, esa va primero. La Mini se actualiza a la vez con lo que le toca: la glucosa y sus colores.</p>
     </div>
     <div class="carrusel" data-carrusel>
       <div class="pista" tabindex="0" aria-label="Paneles del Karoo">
@@ -642,7 +642,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         <div class="ficha panel"><img src="img/k_bot_enmarcha.jpg" alt="Panel En marcha: una barra por toma, plátano y barrita, con los gramos que siguen actuando" loading="lazy" width="478" height="308"><h3>En marcha <span class="beta">NUEVO</span></h3><p>Una barra por toma con los hidratos que siguen actuando, hace cuánto comiste y tu glucosa en 30 minutos.</p></div>
         <div class="ficha panel"><img src="img/k_bot_hoy.jpg" alt="Panel Hoy: 94 % en rango, mínima 108, máxima 204, media 131 y la gráfica del día" loading="lazy" width="478" height="308"><h3>Hoy <span class="beta">NUEVO</span></h3><p>Tu glucosa desde las 00:00: % en rango, mínima, máxima, media, bajas y la gráfica del día.</p></div>
         <div class="ficha panel"><img src="img/k_bot_pulso_glucosa.jpg" alt="Panel de 3 horas con la glucosa arriba y el pulso sobre la potencia abajo" loading="lazy" width="478" height="308"><h3>Pulso · Potencia · Glucosa <span class="beta">NUEVO</span></h3><p>Las últimas 3 horas en dos carriles: la glucosa con su banda 70-180 arriba y el pulso sobre la potencia abajo.</p></div>
-        <div class="ficha panel"><img src="img/k_bot_resumen.jpg" alt="Panel Resumen: 48 km, 1 h 40, 864 m, NP 204 W, 125 g de hidratos y la glucosa de la salida" loading="lazy" width="478" height="308"><h3>Resumen <span class="beta">NUEVO</span></h3><p>La salida hasta ahora (distancia, tiempo, desnivel, NP, hidratos y g/h) y cómo ha ido tu glucosa. Se abre solo al pausar.</p></div>
+        <div class="ficha panel"><img src="img/k_bot_resumen.jpg" alt="Panel Resumen: 48 km, 1 h 40, 864 m, NP 204 W, 125 g de hidratos y la glucosa de la salida" loading="lazy" width="478" height="308"><h3>Resumen <span class="beta">NUEVO</span></h3><p>La salida hasta ahora (distancia, tiempo, desnivel, NP, hidratos y g/h) y cómo ha ido tu glucosa. Se abre solo al pausar, también con la pausa automática.</p></div>
         <div class="ficha panel"><img src="img/k_bot_companero.jpg" alt="Panel Compañero: la glucosa de María, 96 estable, con su gráfica de 3 horas" loading="lazy" width="478" height="308"><h3>Compañero <span class="beta">NUEVO</span></h3><p>La glucosa de otro ciclista (LibreLinkUp o Dexcom), con su nombre, su flecha y su gráfica.</p></div>
       </div>
       <div class="mandos"><button type="button" data-ant aria-label="Anterior">←</button><button type="button" data-sig aria-label="Siguiente">→</button><span>Desliza para verlos todos</span></div>
@@ -1014,7 +1014,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   var ZP=[["Z1","#7fe3c4"],["Z2","#19c39a"],["Z3","#ffe600"],["Z4","#ff8a5c"],["Z5","#ff5a3c"],["Z6","#e0201b"],["Z7","#c026d3"]];
   function zonaP(p){var f=p/FTP;return f<.55?0:f<.75?1:f<.9?2:f<1.05?3:f<1.2?4:f<1.5?5:6}
   function zonaH(h){var f=h/HRMAX;return f<.6?0:f<.7?1:f<.8?2:f<.9?3:4}
-  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g<=180?"#00c46a":"#ffd400"}
+  function colG(g){return g<54?"#ff3b30":g<70?"#ff5a3c":g<=180?"#00c46a":g<=250?"#b57bff":"#9a3cff"}
   function r(a,b){return a+Math.random()*(b-a)}
   function fmtT(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
   function hhmm(d){return (d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
@@ -1062,7 +1062,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     var g=Math.round(S.g),sl=pend(),F=S.flags;
     if(g<70&&!F.baja){F.baja=1;F.bajando=1;aviso("Baja · "+g,"Por debajo de 70 mg/dL.","#ff5a3c")}
     else if(g>=70&&sl<-1&&(g-70)/-sl<=20&&!F.bajando){F.bajando=1;aviso("Bajando: 70 en ~"+Math.max(1,Math.round((g-70)/-sl))+" min","Tendencia de 15 min: "+Math.round(trend(15))+" mg/dL.","#ff8a3d")}
-    if(g>180&&!F.alta){F.alta=1;aviso("Alta · "+g,"Por encima de 180 mg/dL.","#ffd400")}
+    if(g>180&&!F.alta){F.alta=1;aviso("Alta · "+g,"Por encima de 180 mg/dL.","#b57bff")}
     if(g>88&&sl>-.5){F.baja=0;F.bajando=0}
     if(g<170)F.alta=0;
   }
@@ -1122,7 +1122,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     for(var k=0;k<hist.length;k+=5)pts.push([k/(hist.length-1)*(W-26)+2,hist[k]]);
     pts.push([W-24,Math.round(S.g)]);
     var s='<svg viewBox="0 0 '+W+' '+(H+12)+'"><rect x="2" y="'+y(180)+'" width="'+(W-26)+'" height="'+(y(70)-y(180))+'" fill="#0e3a24" opacity=".6"/>'+
-      '<line x1="2" x2="'+(W-24)+'" y1="'+y(180)+'" y2="'+y(180)+'" stroke="#ffd400" stroke-dasharray="3 3" stroke-width="1"/><line x1="2" x2="'+(W-24)+'" y1="'+y(70)+'" y2="'+y(70)+'" stroke="#ff5a3c" stroke-dasharray="3 3" stroke-width="1"/>'+
+      '<line x1="2" x2="'+(W-24)+'" y1="'+y(180)+'" y2="'+y(180)+'" stroke="#b57bff" stroke-dasharray="3 3" stroke-width="1"/><line x1="2" x2="'+(W-24)+'" y1="'+y(70)+'" y2="'+y(70)+'" stroke="#ff5a3c" stroke-dasharray="3 3" stroke-width="1"/>'+
       '<text x="'+(W-2)+'" y="'+(+y(180)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">180</text><text x="'+(W-2)+'" y="'+(+y(70)+4)+'" fill="#cfd3da" font-size="10" text-anchor="end">70</text>'+
       '<polyline fill="none" stroke="#00c46a" stroke-width="2" points="'+pts.map(function(p){return p[0].toFixed(1)+","+y(p[1])}).join(" ")+'"/>';
     pts.forEach(function(p,i){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+y(p[1])+'" r="'+(i===pts.length-1?3.6:2)+'" fill="'+colG(p[1])+'"'+(i===pts.length-1?' stroke="#fff" stroke-width="1.5"':'')+'/>'});
@@ -1194,7 +1194,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
   /* --- toques en la pantalla --- */
   var ORD=["glu","pot","vel","hr"],NOMB={glu:"glucosa",pot:"potencia",vel:"velocidad",hr:"pulso"};
   function toco(){scr.classList.add("yatocado")}
-  function ponM(m){S.m=m;pinta();toco();$("estado").innerHTML="Número grande: <b>"+NOMB[m]+"</b>. "+(m==="glu"?"Verde en rango, amarillo alto, naranja y rojo bajo.":"El fondo se tiñe del color de tu zona.")}
+  function ponM(m){S.m=m;pinta();toco();$("estado").innerHTML="Número grande: <b>"+NOMB[m]+"</b>. "+(m==="glu"?"Verde en rango, morado alto, naranja y rojo bajo.":"El fondo se tiñe del color de tu zona.")}
   [].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){ponM(c.dataset.m)}});
   /* tocar en cualquier parte del campo (número, flecha, recuadros) pasa al siguiente; los botones de arriba eligen uno */
   scr.querySelector("#v-principal .top").addEventListener("click",function(e){if(e.target.closest(".chip"))return;ponM(ORD[(ORD.indexOf(S.m)+1)%4])});
@@ -1232,7 +1232,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     $("demo").scrollIntoView({behavior:"smooth",block:"center"});
     var k=b.dataset.ir;setTimeout(function(){
       if(k==="baja")aviso("Baja · 66","Por debajo de 70 mg/dL.","#ff5a3c");
-      else if(k==="alta")aviso("Alta · 192","Por encima de 180 mg/dL.","#ffd400");
+      else if(k==="alta")aviso("Alta · 192","Por encima de 180 mg/dL.","#b57bff");
       else if(k==="nuevo")aviso("Glucosa de nuevo","Vuelven a llegar las lecturas.","#00c46a");
       else document.querySelector('[data-prueba="'+k+'"]').click();
     },450);
