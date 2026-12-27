@@ -84,6 +84,15 @@ form button{align-self:flex-start}form .btn.pri{background:#c8e928}.trampa{posit
 <li>Si estás muy bajo o muy alto, se tiñe la pantalla entera. No vibra, porque Garmin no deja a las esferas.</li>
 <li>La glucosa se actualiza cada 5 minutos, que es lo mínimo que permite Garmin. Siempre pone hace cuánto llegó.</li>
 <li>En los relojes AMOLED que lo permiten, la hora y la glucosa se siguen viendo con la muñeca bajada.</li></ul></section>
+<section id="lazo"><h2>Si usas un lazo: insulina y carbohidratos activos</h2>
+<p>Nuevo en la versión 1.3.0. Si llevas AndroidAPS u otro lazo, la esfera puede enseñar tu <b>IOB</b> (insulina activa) y tu <b>COB</b> (carbohidratos activos) en los 16 diseños. Viene apagado.</p>
+<div class="fotos red"><figure><img src="/glucose-dash/img/e_lazo_tablero.jpg" alt="Esfera Tablero con la glucosa 142 y debajo la insulina activa, 1,25, y los carbohidratos activos, 15" width="362" height="362" loading="lazy"><figcaption><b>Tablero</b></figcaption></figure><figure><img src="/glucose-dash/img/e_lazo_anillo.jpg" alt="Esfera Anillo de 3 horas con la glucosa 142 y debajo la insulina activa, 1,25, y los carbohidratos activos, 15" width="362" height="362" loading="lazy"><figcaption><b>Anillo de 3 horas</b></figcaption></figure><figure><img src="/glucose-dash/img/e_lazo_manda.jpg" alt="Esfera La glucosa manda con la glucosa 142 y debajo la insulina activa, 1,25, y los carbohidratos activos, 15" width="362" height="362" loading="lazy"><figcaption><b>La glucosa manda</b></figcaption></figure></div>
+<ul><li><b>Con AndroidAPS:</b> enciende en AndroidAPS el módulo «Garmin» y su servidor, con el puerto que trae (28891). En los ajustes de la esfera, elige AndroidAPS como fuente.</li>
+<li><b>Con Nightscout:</b> vale si los datos los sube un lazo (Loop, OpenAPS o AndroidAPS). Los que salen de lo que apuntas a mano no se enseñan.</li>
+<li>En los dos casos, activa en los ajustes <b>«Ver insulina y carbohidratos activos»</b>.</li></ul>
+<p>La esfera no calcula nada: repite lo que dice tu lazo. Si pasan 10 minutos sin datos, desaparece.</p>
+<p><b>Está en pruebas</b>, y solo la he probado en el simulador de Garmin. Al principio, compara los números con los de tu app y no decidas nada mirando solo el reloj. Si no coinciden, dímelo aquí abajo.</p>
+<p class="peq">Con la pantalla en reposo no se ve. Tampoco está en los relojes con menos memoria: fēnix 5 Plus, 5S Plus, 5X, 5X Plus, 6, 6S, 6 Pro y 6S Pro; Forerunner 55, 245, 245 Music, 745, 945 y 945 LTE; Venu Sq (sin música) y Descent Mk2S.</p></section>
 <section><h2>Cómo se pone</h2><ol><li>En el móvil, instálala desde <b>Connect IQ</b> y sincroniza el reloj.</li>
 <li>En Connect IQ, abre sus <b>ajustes</b>: elige tu fuente de glucosa, escribe tus datos y elige el diseño.</li>
 <li>En el reloj, mantén pulsada la esfera (o el botón de menú) y elige Glucose Dash.</li><li>La primera lectura puede tardar 5 minutos.</li></ol></section>
@@ -95,7 +104,7 @@ form button{align-self:flex-start}form .btn.pri{background:#c8e928}.trampa{posit
 <details><summary>¿Está mi reloj?</summary><p>Va en Forerunner 55, 70, 165, 170, 245, 255, 265, 570, 745, 945, 955, 965 y 970; fēnix 5 Plus, 6, 7, 8, 9 y E; epix (Gen 2), Enduro, Venu, Venu Sq, vívoactive 4, 5 y 6, Instinct 3 AMOLED, Approach S50, S70 y S72 y más. En la tienda ves si está el tuyo.</p></details>
 <details><summary>¿Gasta más batería?</summary><p>Algo más que una esfera normal, porque pide la glucosa cada 5 minutos por el móvil. No lo he medido en un reloj real: si lo notas, dímelo aquí abajo.</p></details></section>
 <section><h2>De dónde sale la glucosa</h2><p>Tu sensor habla con el móvil, y el móvil se la pasa al Garmin. En los ajustes de la app, dentro de Connect IQ o Garmin Connect, eliges tu fuente:</p>
-<ul><li><b>LibreLinkUp</b>, si llevas FreeStyle Libre.</li><li><b>Dexcom Share</b>, si llevas Dexcom.</li><li><b>Nightscout</b>.</li><li><b>xDrip+ o Juggluco</b>, en un móvil Android.</li></ul>
+<ul><li><b>LibreLinkUp</b>, si llevas FreeStyle Libre.</li><li><b>Dexcom Share</b>, si llevas Dexcom.</li><li><b>Nightscout</b>.</li><li><b>xDrip+ o Juggluco</b>, en un móvil Android.</li><li><b>AndroidAPS</b>, en un móvil Android (<a href="#lazo">cómo se enciende</a>).</li></ul>
 <p>El móvil tiene que ir cerca, con Garmin Connect. ¿No sabes cuál es la tuya? <a href="/glucosa-gps/">Aquí te lo digo según tu sensor y tu aparato</a>.</p></section>
 <section id="propuestas"><h2>¿Qué mejorarías?</h2><p>La hago yo, y muchas cosas han salido de lo que me contáis. Dime qué le falta, qué te estorba o qué te gustaría ver. Las leo todas.</p>
 <form id="propon"><label>Tu propuesta<textarea name="idea" required minlength="10" maxlength="1000" placeholder="Por ejemplo: un diseño con la fecha más grande"></textarea></label>
