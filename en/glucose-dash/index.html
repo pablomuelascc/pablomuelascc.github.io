@@ -1270,7 +1270,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
         w:Math.round(150+R()*65),hr:Math.round(125+R()*35),sube:Math.round(R()*220),tm:tm,hora:s.ini+tm}});
   });
 
-  var st={tab:"salida",s:0,t:0,c:-1,orden:"recientes",q:""};
+  var st={tab:"ride",s:0,t:0,c:-1,orden:"recientes",q:""};
 
   function grafica(s,conBolas,Wd){
     var W=Wd||320,H=150,L=24,Rr=6,T=8,B=20,g=s.g,mn=Math.min.apply(0,g),mx=Math.max.apply(0,g),lo=Math.min(55,mn-5),hi=Math.max(200,mx+8);
@@ -1383,7 +1383,7 @@ footer ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;g
     if(a==="redibuja"){dibujaMapa();return}
     if(b.dataset.c!=null){var i=+b.dataset.c;st.c=st.c===i?-1:i;var y2=cuerpo.scrollTop;pinta();cuerpo.scrollTop=y2;if(st.c>=0)est.innerHTML="<b>"+CM[i].n+"</b>: "+sg(CM[i].m)+" mg/dL after half an hour, on average.";return}
     if(b.dataset.orden){st.orden=b.dataset.orden;pinta();return}
-    if(b.dataset.s!=null){st.s=+b.dataset.s;st.t=0;ir("salida","Opened the ride from <b>"+SAL[st.s].f.toLowerCase()+"<\/b>. Tap a number on the chart.")}
+    if(b.dataset.s!=null){st.s=+b.dataset.s;st.t=0;ir("ride","Opened the ride from <b>"+SAL[st.s].f.toLowerCase()+"<\/b>. Tap a number on the chart.")}
   }
   msc.addEventListener("click",accion);
   msc.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".bola")){e.preventDefault();accion(e)}});

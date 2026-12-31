@@ -277,7 +277,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   }
   // totales
   const T = [
-    [S.length, "salidas"], [n0(sum(S, "km")), "kilómetros"], [n0(sum(S, "desn")) + " m", "de desnivel"],
+    [S.length, S.length === 1 ? "salida" : "salidas"], [n0(sum(S, "km")), "kilómetros"], [n0(sum(S, "desn")) + " m", "de desnivel"],
     [hm(sum(S, "horas")).replace(/ \d+$/, "") , "pedaleando"],
     [rangoDe(S) != null ? n0(rangoDe(S)) + " %" : "—", "del tiempo en rango en bici", "ok"],
     [gm.length ? n1(gm.reduce((a, b) => a + b, 0) / gm.length) + " %" : "—", "HbA1c estimada del año"],
@@ -452,7 +452,8 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   }
   if (S.length) muestra(S[S.length - 1].f);
   const alFinal = () => { const u = cal.querySelector(".d.sel"), cb = cal.parentElement;      // en el móvil, empezar por lo último y no por enero
-    if (u) cb.scrollLeft = u.offsetLeft - cb.offsetLeft - cb.clientWidth + 60; const mb = $("meses").parentElement; mb.scrollLeft = mb.scrollWidth; };
+    if (u) cb.scrollLeft = u.offsetLeft - cb.offsetLeft - cb.clientWidth + 60; const mb = $("meses").parentElement; const um = Math.max(1, ...S.map(s => +s.f.slice(5, 7)));   // el último mes con salidas a la vista
+    mb.scrollLeft = mb.scrollWidth * Math.min(1, (um + .7) / 12) - mb.clientWidth; };
   requestAnimationFrame(alFinal);
 
   // mes a mes
@@ -497,7 +498,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
   const sem = new Set(S.map(s => { const d = new Date(s.f + "T12:00:00"); const j = new Date(d); j.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(j); }));
   let racha = 0, mejor = 0, prev = null; [...sem].sort().forEach(k => { const t = new Date(k + "T12:00:00").getTime(); racha = prev && t - prev < 8 * 864e5 ? racha + 1 : 1; mejor = Math.max(mejor, racha); prev = t; });
   if (mejor) R.push(["Semanas seguidas saliendo", String(mejor), "mi racha más larga del año"]);
-  const hc = sum(S, "hc"); if (hc) R.push(["Hidratos apuntados en el Karoo", n0(hc) + " g", `en ${S.filter(s => s.hc).length} salidas`]);
+  const hc = sum(S, "hc"); if (hc) R.push(["Hidratos apuntados en el Karoo", n0(hc) + " g", `en ${S.filter(s => s.hc).length} ${S.filter(s => s.hc).length === 1 ? "salida" : "salidas"}`]);
   R.forEach(([t, v, d, sal]) => { const e = document.createElement("div"); e.className = "rec"; const a = document.createElement("span"); a.textContent = t; const b = document.createElement("b"); b.textContent = v; const p = document.createElement("p"); p.textContent = d + " ";
     if (sal && stravaUrl(sal)) p.append(enlace(sal, "Strava ↗")); e.append(a, b, p); $("recs").append(e); });
 
@@ -655,7 +656,7 @@ const D = {"año":2026,"salidas":{"i116980847":{"f":"2026-01-10","h":"09:04","km
     const delT = S.filter(s => mesMapa == null || +s.f.slice(5, 7) === mesMapa);
     const cab = $("mapa-cab"); cab.replaceChildren(document.createTextNode(mesMapa == null ? String(año) : MESL[mesMapa - 1]));
     const sm = document.createElement("small"); const r = rangoDe(delT);
-    sm.textContent = `${delT.length} salidas · ${n0(sum(delT, "km"))} km` + (r != null ? ` · ${n0(r)} % en rango` : ""); cab.append(sm);
+    sm.textContent = `${delT.length} ${delT.length === 1 ? "salida" : "salidas"} · ${n0(sum(delT, "km"))} km` + (r != null ? ` · ${n0(r)} % en rango` : ""); cab.append(sm);
     const fondo = () => { cx.clearRect(0, 0, MP.w, MP.h); resto.forEach(s => trazo(s, 1e9, true)); };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!animar || reduce) { fondo(); del.forEach(s => trazo(s, 1e9, false)); return; }
