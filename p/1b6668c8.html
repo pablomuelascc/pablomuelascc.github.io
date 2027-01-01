@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Un momento…</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#74102f;color:#fff;font:600 20px/1.5 system-ui,sans-serif;text-align:center}p{padding:24px;max-width:34ch}</style></head><body><p id="p">Abriendo…</p>
+<script>(async()=>{const p=document.getElementById('p');try{
+const h=location.hash.slice(1);if(!h){p.textContent='Este enlace está incompleto. Ábrelo desde el mensaje original.';return}
+const r=await fetch('/p/1b6668c8.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+const t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(t);document.close()}catch{p.textContent='No se ha podido abrir. Comprueba que el enlace está entero y que tienes conexión.'}})()</script></body></html>
